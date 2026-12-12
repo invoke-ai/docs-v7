@@ -1,0 +1,895 @@
+<!DOCTYPE html><html lang="de" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-l37l4sch"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Unterstützte Modellformate | InvokeAI Documentation</title><link rel="canonical" href="https://invoke.ai/de/users-guide/models/model-format-support/"/><link rel="alternate" hreflang="en" href="https://invoke.ai/users-guide/models/model-format-support/"/><link rel="alternate" hreflang="de" href="https://invoke.ai/de/users-guide/models/model-format-support/"/><link rel="alternate" hreflang="es" href="https://invoke.ai/es/users-guide/models/model-format-support/"/><link rel="alternate" hreflang="hi" href="https://invoke.ai/hi/users-guide/models/model-format-support/"/><link rel="alternate" hreflang="x-default" href="https://invoke.ai/users-guide/models/model-format-support/"/><link rel="sitemap" href="/sitemap-index.xml"/><script async src="https://plausible.tracking.events/js/pa-BHcumuOemKz4XIQeWkTn4.js"></script><script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.2"/><meta name="generator" content="Starlight v0.42.7"/><meta property="og:title" content="Unterstützte Modellformate"/><meta property="og:type" content="article"/><meta property="og:url" content="https://invoke.ai/de/users-guide/models/model-format-support/"/><meta property="og:locale" content="de"/><meta property="og:description" content="Welche Dateiformate und Quantisierungen InvokeAI für jede Modellfamilie, jeden Text-Encoder, jedes VAE und jeden Adapter lädt."/><meta property="og:site_name" content="InvokeAI Documentation"/><meta name="description" content="Welche Dateiformate und Quantisierungen InvokeAI für jede Modellfamilie, jeden Text-Encoder, jedes VAE und jeden Adapter lädt."/><meta property="og:image" content="https://invoke.ai/coverimage.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://invoke.ai/coverimage.png"/><meta name="docs-topic" content="models" data-title="Modelle"/><script>
+  document.documentElement.dataset.theme = 'dark';
+</script><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/middleware.BrarnIPv.css"><style>@layer starlight.components{:root{--sl-badge-default-border:var(--sl-color-accent);--sl-badge-default-bg:var(--sl-color-accent-low);--sl-badge-default-text:#fff;--sl-badge-note-border:var(--sl-color-blue);--sl-badge-note-bg:var(--sl-color-blue-low);--sl-badge-note-text:#fff;--sl-badge-danger-border:var(--sl-color-red);--sl-badge-danger-bg:var(--sl-color-red-low);--sl-badge-danger-text:#fff;--sl-badge-success-border:var(--sl-color-green);--sl-badge-success-bg:var(--sl-color-green-low);--sl-badge-success-text:#fff;--sl-badge-caution-border:var(--sl-color-orange);--sl-badge-caution-bg:var(--sl-color-orange-low);--sl-badge-caution-text:#fff;--sl-badge-tip-border:var(--sl-color-purple);--sl-badge-tip-bg:var(--sl-color-purple-low);--sl-badge-tip-text:#fff}[data-theme=light]:root{--sl-badge-default-bg:var(--sl-color-accent-high);--sl-badge-note-bg:var(--sl-color-blue-high);--sl-badge-danger-bg:var(--sl-color-red-high);--sl-badge-success-bg:var(--sl-color-green-high);--sl-badge-caution-bg:var(--sl-color-orange-high);--sl-badge-tip-bg:var(--sl-color-purple-high)}.sl-badge:where(.astro-uilfdb55){border:1px solid var(--sl-color-border-badge);font-family:var(--sl-font-system-mono);color:var(--sl-color-text-badge);background-color:var(--sl-color-bg-badge);overflow-wrap:anywhere;border-radius:.25rem;line-height:normal;display:inline-block}.sidebar-content .sl-badge:where(.astro-uilfdb55){line-height:1;font-size:var(--sl-text-xs);padding:.125rem .375rem}.sidebar-content a[aria-current=page]>.sl-badge:where(.astro-uilfdb55){--sl-color-bg-badge:transparent;--sl-color-border-badge:currentColor;color:inherit}.default:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-default-bg);--sl-color-border-badge:var(--sl-badge-default-border);--sl-color-text-badge:var(--sl-badge-default-text)}.note:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-note-bg);--sl-color-border-badge:var(--sl-badge-note-border);--sl-color-text-badge:var(--sl-badge-note-text)}.danger:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-danger-bg);--sl-color-border-badge:var(--sl-badge-danger-border);--sl-color-text-badge:var(--sl-badge-danger-text)}.success:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-success-bg);--sl-color-border-badge:var(--sl-badge-success-border);--sl-color-text-badge:var(--sl-badge-success-text)}.tip:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-tip-bg);--sl-color-border-badge:var(--sl-badge-tip-border);--sl-color-text-badge:var(--sl-badge-tip-text)}.caution:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-caution-bg);--sl-color-border-badge:var(--sl-badge-caution-border);--sl-color-text-badge:var(--sl-badge-caution-text)}.small:where(.astro-uilfdb55){font-size:var(--sl-text-xs);padding:.125rem .25rem}.medium:where(.astro-uilfdb55){font-size:var(--sl-text-sm);padding:.175rem .35rem}.large:where(.astro-uilfdb55){font-size:var(--sl-text-base);padding:.225rem .45rem}.sl-markdown-content :is(h1,h2,h3,h4,h5,h6) .sl-badge:where(.astro-uilfdb55){vertical-align:middle}}
+@layer starlight.components{.card:where(.astro-w32babsa){--sl-card-border:var(--sl-color-purple);--sl-card-bg:var(--sl-color-purple-low);border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-black);flex-direction:column;gap:clamp(.5rem,.125rem + 1vw,1rem);padding:clamp(1rem,.125rem + 3vw,2.5rem)}.card:where(.astro-w32babsa):nth-child(4n+1){--sl-card-border:var(--sl-color-orange);--sl-card-bg:var(--sl-color-orange-low)}.card:where(.astro-w32babsa):nth-child(4n+3){--sl-card-border:var(--sl-color-green);--sl-card-bg:var(--sl-color-green-low)}.card:where(.astro-w32babsa):nth-child(4n+4){--sl-card-border:var(--sl-color-red);--sl-card-bg:var(--sl-color-red-low)}.card:where(.astro-w32babsa):nth-child(4n+5){--sl-card-border:var(--sl-color-blue);--sl-card-bg:var(--sl-color-blue-low)}.title:where(.astro-w32babsa){font-weight:600;font-size:var(--sl-text-h4);color:var(--sl-color-white);line-height:var(--sl-line-height-headings);align-items:center;gap:1rem}.card:where(.astro-w32babsa) .icon:where(.astro-w32babsa){border:1px solid var(--sl-card-border);background-color:var(--sl-card-bg);border-radius:.25rem;flex-shrink:0;padding:.2em}.card:where(.astro-w32babsa) .body:where(.astro-w32babsa){font-size:clamp(var(--sl-text-sm), calc(.5rem + 1vw), var(--sl-text-body));margin:0}}
+@layer starlight.components{.card-grid:where(.astro-fxrrbeuv){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-fxrrbeuv)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-fxrrbeuv){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-fxrrbeuv){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-fxrrbeuv)>:nth-child(2n){transform:translateY(var(--stagger-height))}}}
+@layer starlight.components{svg:where(.astro-h34usyis){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs:where(.astro-ehqz4gzw){display:block}.tablist-wrapper:where(.astro-ehqz4gzw){overflow-x:auto}:where(.astro-ehqz4gzw)[role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab:where(.astro-ehqz4gzw){display:flex}.tab:where(.astro-ehqz4gzw)>:where(.astro-ehqz4gzw)[role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab:where(.astro-ehqz4gzw) :where(.astro-ehqz4gzw)[role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper:where(.astro-ehqz4gzw)~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-link-card:where(.astro-ia53jsej){border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a:where(.astro-ia53jsej){line-height:var(--sl-line-height-headings);text-decoration:none}a:where(.astro-ia53jsej):before{content:"";position:absolute;inset:0}.stack:where(.astro-ia53jsej){flex-direction:column;gap:.5rem}.title:where(.astro-ia53jsej){color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description:where(.astro-ia53jsej){color:var(--sl-color-gray-3);line-height:1.5}.icon:where(.astro-ia53jsej){color:var(--sl-color-gray-3)}.sl-link-card:where(.astro-ia53jsej):hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card:where(.astro-ia53jsej):hover .icon:where(.astro-ia53jsej){color:var(--sl-color-white)}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+@layer starlight.components{starlight-file-tree:where(.astro-3jcnvmve){--x-space:1.5rem;--y-space:.125rem;--y-pad:0;border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-gray-6);font-size:var(--sl-text-xs);font-family:var(--__sl-font-mono);padding:1rem;display:block;overflow-x:auto}starlight-file-tree:where(.astro-3jcnvmve) .directory>details{padding:0;background:0 0;border:0;padding-inline-start:var(--x-space)}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary{padding:var(--y-pad) .625rem;color:var(--sl-color-white);border:0;max-width:100%;margin-inline-start:calc(-1 * var(--x-space));font-weight:400}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary::marker,starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary::-webkit-details-marker{color:var(--sl-color-gray-3)}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary:hover,starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary:hover .tree-icon{cursor:pointer;color:var(--sl-color-text-accent);fill:currentColor}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary:hover~ul{border-color:var(--sl-color-gray-4)}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary:hover .highlight .tree-icon{color:var(--sl-color-text-invert);fill:currentColor}starlight-file-tree:where(.astro-3jcnvmve) ul{border-inline-start:1px solid var(--sl-color-gray-5);margin-inline-start:.5rem;padding:0;padding-inline-start:.125rem;list-style:none}starlight-file-tree:where(.astro-3jcnvmve)>ul{border:0;margin:0;padding:0}starlight-file-tree:where(.astro-3jcnvmve) li{margin:var(--y-space) 0;padding:var(--y-pad) 0}starlight-file-tree:where(.astro-3jcnvmve) .file{color:var(--sl-color-white);margin-inline-start:calc(var(--x-space) - .125rem)}starlight-file-tree:where(.astro-3jcnvmve) .tree-entry{flex-wrap:wrap;align-items:flex-start;max-width:calc(100% - 1rem);display:inline-flex}@media (width>=30em){starlight-file-tree:where(.astro-3jcnvmve) .tree-entry{flex-wrap:nowrap}}starlight-file-tree:where(.astro-3jcnvmve) .tree-entry>:first-child{flex-shrink:0}starlight-file-tree:where(.astro-3jcnvmve) .empty{color:var(--sl-color-gray-3);padding-inline-start:.375rem}starlight-file-tree:where(.astro-3jcnvmve) .comment{color:var(--sl-color-gray-3);min-width:12rem;max-width:24rem;padding-inline-start:1.625rem}starlight-file-tree:where(.astro-3jcnvmve) .highlight{color:var(--sl-color-text-invert);background-color:var(--sl-color-text-accent);border-radius:.25rem;padding-inline-end:.5rem;display:inline-block}starlight-file-tree:where(.astro-3jcnvmve) svg{fill:var(--sl-color-gray-3);vertical-align:middle;width:.875rem;height:.875rem;margin-inline:.25rem .375rem;display:inline;overflow:visible}starlight-file-tree:where(.astro-3jcnvmve) .highlight svg.tree-icon{fill:currentColor}}
+@layer starlight.components{.sl-link-button:where(.astro-3djcj2ca){font-size:var(--sl-text-sm);outline-offset:.25rem;border:1px solid #0000;border-radius:999rem;align-items:center;gap:.5em;padding:.4375rem 1.125rem;line-height:1.1875;text-decoration:none;display:inline-flex}.sl-link-button:where(.astro-3djcj2ca).primary{background:var(--sl-color-text-accent);border-color:var(--sl-color-text-accent);color:var(--sl-color-black)}.sl-link-button:where(.astro-3djcj2ca).primary:hover{color:var(--sl-color-black)}.sl-link-button:where(.astro-3djcj2ca).secondary{border-color:inherit;color:var(--sl-color-white)}.sl-link-button:where(.astro-3djcj2ca).minimal{color:var(--sl-color-white);padding-inline:0}.sl-link-button:where(.astro-3djcj2ca) svg{flex-shrink:0}@media (width>=50rem){.sl-link-button:where(.astro-3djcj2ca){font-size:var(--sl-text-base);padding:.9375rem 1.25rem}}.sl-markdown-content .sl-link-button:where(.astro-3djcj2ca){margin-inline-end:1rem}.sl-markdown-content .sl-link-button:where(.astro-3djcj2ca):not(:where(p *)){margin-block:1rem}}
+</style><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-l37l4sch"><a class="sl-skip-link astro-aa2esjsm" href="#_top">Zum Inhalt springen</a><div class="page sl-flex astro-l7dgauyn"><header class="header astro-l7dgauyn"><div class="docs-header docs-header--has-language-menu astro-e55y2gh7"><a href="/de/" class="home astro-e55y2gh7" aria-label="Invoke-Startseite"><svg class="logomark astro-e55y2gh7" width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M29.1951 10.6667H42V2H2V10.6667H14.8049L29.1951 33.3333H42V42H2V33.3333H14.8049" stroke-width="3.6" class="astro-e55y2gh7"></path></svg><span class="wordmark astro-e55y2gh7">Invoke</span></a><nav aria-label="Website" class="astro-65g6sb6o main-nav main-nav--header main-nav--in-drawer-when-narrow"><ul class="docs-segment-tabs docs-segment-tabs--lg astro-65g6sb6o"><li class="astro-65g6sb6o"><a class="docs-segment-tab astro-65g6sb6o" href="/de/start-here/installation/" aria-current="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-text astro-65g6sb6o" aria-hidden="true"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></svg>Dokumentation</a></li><li class="astro-65g6sb6o"><a class="docs-segment-tab astro-65g6sb6o" href="/showcase/"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-images astro-65g6sb6o" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg>Showcase</a></li></ul></nav><div class="search print:hidden astro-e55y2gh7"><docs-search data-i18n="{&quot;topicTitles&quot;:[[&quot;get-started&quot;,&quot;Erste Schritte&quot;],[&quot;guide&quot;,&quot;Leitfaden&quot;],[&quot;models&quot;,&quot;Modelle&quot;],[&quot;configure&quot;,&quot;Konfiguration &amp; Bereitstellung&quot;],[&quot;developers&quot;,&quot;Entwickler&quot;],[&quot;contribute&quot;,&quot;Mitwirken&quot;],[&quot;troubleshooting&quot;,&quot;Fehlerbehebung&quot;],[&quot;releases&quot;,&quot;Releases&quot;]],&quot;otherPages&quot;:&quot;Andere Seiten&quot;,&quot;recent&quot;:&quot;Zuletzt&quot;,&quot;settingsGroup&quot;:&quot;Einstellungen · invokeai.yaml&quot;,&quot;settingDefault&quot;:&quot;Standard {{value}}&quot;,&quot;loadError&quot;:&quot;Die Suche konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.&quot;,&quot;devNotice&quot;:&quot;Die Suche ist nur in Produktions-Builds verfügbar. \nVersuche, die Website zu bauen und in der Vorschau anzusehen, um sie lokal zu testen.&quot;,&quot;searchingIn&quot;:&quot;Suche in {{topic}}&quot;,&quot;searchingAll&quot;:&quot;Suche in der gesamten Dokumentation&quot;,&quot;scopeChangeStatus&quot;:&quot;{{scope}}: {{results}}&quot;,&quot;noResults&quot;:&quot;Keine Ergebnisse für „{{query}}“. Suchen Sie mit weniger oder anderen Wörtern.&quot;,&quot;noResultsInTopic&quot;:&quot;Keine Ergebnisse für „{{query}}“ in {{topic}}.&quot;,&quot;resultCount&quot;:{&quot;one&quot;:&quot;{{count}} Ergebnis&quot;,&quot;other&quot;:&quot;{{count}} Ergebnisse&quot;},&quot;moreInAllDocs&quot;:{&quot;one&quot;:&quot;{{count}} weiteres Ergebnis in der gesamten Dokumentation&quot;,&quot;other&quot;:&quot;{{count}} weitere Ergebnisse in der gesamten Dokumentation&quot;},&quot;showInAllDocs&quot;:{&quot;one&quot;:&quot;{{count}} Ergebnis in der gesamten Dokumentation anzeigen&quot;,&quot;other&quot;:&quot;{{count}} Ergebnisse in der gesamten Dokumentation anzeigen&quot;}}" data-locale="de" class="astro-of4el3ka"><button type="button" class="trigger astro-of4el3ka" aria-label="Dokumentation durchsuchen" aria-haspopup="dialog" aria-keyshortcuts="Control+K /"><svg class="trigger__icon astro-of4el3ka" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" class="astro-of4el3ka"></circle><path d="m20 20-3.5-3.5" class="astro-of4el3ka"></path></svg><span class="trigger__label astro-of4el3ka" aria-hidden="true">Dokumentation durchsuchen</span><kbd class="trigger__shortcut astro-of4el3ka" aria-hidden="true" style="display: none;"><kbd class="astro-of4el3ka">Strg</kbd><kbd class="astro-of4el3ka">K</kbd></kbd></button><dialog class="modal astro-of4el3ka" aria-label="Dokumentation durchsuchen"><div class="field astro-of4el3ka"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="astro-of4el3ka"><circle cx="11" cy="11" r="7" class="astro-of4el3ka"></circle><path d="m20 20-3.5-3.5" class="astro-of4el3ka"></path></svg><input type="text" role="combobox" aria-label="Dokumentation durchsuchen" aria-autocomplete="list" aria-controls="docs-search-results" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Dokumentation, Einstellungen, Tastenkürzel, Modelle durchsuchen…" class="astro-of4el3ka"><kbd class="field__esc astro-of4el3ka" aria-hidden="true">esc</kbd><button type="button" class="field__cancel astro-of4el3ka">Abbrechen</button></div><div class="scopes astro-of4el3ka" role="group" aria-label="Suchbereich"><span class="scopes__label astro-of4el3ka" aria-hidden="true">In</span><div class="docs-segment-tabs astro-of4el3ka"><button type="button" class="chip docs-segment-tab astro-of4el3ka" data-scope="topic" aria-pressed="false" hidden></button><button type="button" class="chip docs-segment-tab astro-of4el3ka" data-scope="all" aria-pressed="true">Gesamte Dokumentation</button></div></div><div class="body astro-of4el3ka"><div class="results astro-of4el3ka" id="docs-search-results" role="listbox" aria-label="Suchergebnisse"></div><p class="notice astro-of4el3ka" hidden></p><button type="button" class="widen astro-of4el3ka" hidden></button></div><div class="hints astro-of4el3ka" aria-hidden="true"><span class="astro-of4el3ka"><kbd class="astro-of4el3ka">↑</kbd><kbd class="astro-of4el3ka">↓</kbd> bewegen</span><span class="astro-of4el3ka"><kbd class="astro-of4el3ka">↵</kbd> öffnen</span><span class="hints__credit astro-of4el3ka">Suche von Pagefind</span></div><p class="sr-only astro-of4el3ka" role="status"></p></dialog></docs-search><script>
+  (() => {
+    const trigger = document.querySelector('docs-search .trigger');
+    const shortcut = trigger?.querySelector('.trigger__shortcut');
+    if (!trigger || !(shortcut instanceof HTMLElement)) return;
+    if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+      shortcut.firstElementChild.textContent = '⌘';
+      trigger.setAttribute('aria-keyshortcuts', 'Meta+K /');
+    }
+    shortcut.style.display = '';
+  })();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.b7bVaS4g.js"></script></div><div class="actions print:hidden astro-e55y2gh7"><div class="language-menu language-menu--in-drawer-when-narrow astro-kuxqnjzw"><docs-link-menu class="link-menu astro-toiea27b"><button type="button" class="trigger docs-button docs-button--secondary docs-button--lg trigger--icon-when-narrow astro-toiea27b" aria-expanded="false" aria-controls="docs-language-menu-header" aria-label="Sprache wählen: DE (Deutsch)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages astro-kuxqnjzw" aria-hidden="true" slot="icon"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><span class="trigger__label astro-toiea27b">DE</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down trigger__chevron astro-toiea27b" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul id="docs-language-menu-header" class="popup docs-popup astro-toiea27b" hidden><li class="astro-toiea27b"><a href="/users-guide/models/model-format-support/" hreflang="en" class="astro-toiea27b"><span class="label astro-toiea27b" lang="en">English</span></a></li><li class="astro-toiea27b"><a href="/de/users-guide/models/model-format-support/" hreflang="de" aria-current="true" class="astro-toiea27b"><span class="label astro-toiea27b" lang="de">Deutsch</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check check astro-toiea27b" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></a></li><li class="astro-toiea27b"><a href="/es/users-guide/models/model-format-support/" hreflang="es" class="astro-toiea27b"><span class="label astro-toiea27b" lang="es">Español</span></a></li><li class="astro-toiea27b"><a href="/hi/users-guide/models/model-format-support/" hreflang="hi" class="astro-toiea27b"><span class="label astro-toiea27b" lang="hi">हिन्दी</span></a></li></ul></docs-link-menu><script type="module" src="/_astro/LinkMenu.astro_astro_type_script_index_0_lang.BPC0xRSt.js"></script></div><div class="version astro-e55y2gh7"><docs-link-menu class="link-menu astro-toiea27b"><button type="button" class="trigger docs-button docs-button--secondary docs-button--lg astro-toiea27b" aria-expanded="false" aria-controls="docs-version-menu-list" aria-label="Version der Dokumentation: v7"><span class="trigger__label astro-toiea27b">v7</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down trigger__chevron astro-toiea27b" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul id="docs-version-menu-list" class="popup docs-popup astro-toiea27b" hidden><li class="astro-toiea27b"><a href="/de/" aria-current="true" class="astro-toiea27b"><span class="label astro-toiea27b">v7</span><span class="note astro-toiea27b">Aktuell</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check check astro-toiea27b" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></a></li><li class="astro-toiea27b"><a href="https://v6.invoke.ai/" class="astro-toiea27b"><span class="label astro-toiea27b">v6</span><span class="note astro-toiea27b">Vorherige Version</span></a></li></ul></docs-link-menu></div><a class="social docs-button docs-button--ghost docs-button--icon docs-button--lg astro-e55y2gh7" href="https://github.com/invoke-ai/InvokeAI" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" class="astro-e55y2gh7 astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 18px;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a class="social docs-button docs-button--ghost docs-button--icon docs-button--lg astro-e55y2gh7" href="https://discord.gg/ZmtBAhwWhy" aria-label="Discord" title="Discord"><svg aria-hidden="true" class="astro-e55y2gh7 astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 18px;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg></a><a class="download docs-button docs-button--primary docs-button--lg astro-e55y2gh7" href="/download/"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download astro-e55y2gh7" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg><span class="download__label astro-e55y2gh7">Download</span></a></div></div></header><nav class="sidebar print:hidden astro-l7dgauyn" aria-label="Hauptnavigation"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-ujhdrwqj"><svg aria-hidden="true" class="open-menu astro-ujhdrwqj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-ujhdrwqj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-ujhdrwqj">Menü</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module" src="/_astro/TopicSwitcher.astro_astro_type_script_index_0_lang.Bsk-2BTn.js"></script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-l7dgauyn"><div class="sidebar-content sl-flex astro-l7dgauyn"><div class="md:sl-hidden astro-3a4ksqe6"><div class="astro-65g6sb6o main-nav main-nav--drawer"><ul class="docs-segment-tabs docs-segment-tabs--lg astro-65g6sb6o"><li class="astro-65g6sb6o"><a class="docs-segment-tab astro-65g6sb6o" href="/de/start-here/installation/" aria-current="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-text astro-65g6sb6o" aria-hidden="true"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></svg>Dokumentation</a></li><li class="astro-65g6sb6o"><a class="docs-segment-tab astro-65g6sb6o" href="/showcase/"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-images astro-65g6sb6o" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg>Showcase</a></li></ul></div></div><docs-topic-switcher class="topic-switcher astro-quf2n7km"><button type="button" class="trigger astro-quf2n7km" aria-expanded="false" aria-controls="docs-topic-switcher-popup" aria-haspopup="dialog" aria-label="Thema: Modelle. Thema wechseln"><span class="tile tile--selected astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box astro-quf2n7km" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Modelle</span><span class="description astro-quf2n7km">Familien, Installation, Anbieter</span></span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down chevrons astro-quf2n7km" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg></button><div id="docs-topic-switcher-popup" class="popup docs-popup astro-quf2n7km" role="dialog" aria-label="Thema der Dokumentation auswählen" hidden><div class="filter astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search astro-quf2n7km" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="text" role="combobox" aria-label="Themen filtern" aria-controls="docs-topic-switcher-list" aria-expanded="true" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Themen filtern" class="astro-quf2n7km"></div><div id="docs-topic-switcher-list" class="list astro-quf2n7km" role="listbox" aria-label="Themen"><div class="group astro-quf2n7km" role="group" aria-labelledby="docs-topic-group-use"><div class="group-label docs-eyebrow astro-quf2n7km" id="docs-topic-group-use">Nutzen</div><a id="docs-topic-option-get-started" class="option astro-quf2n7km" role="option" href="/de/start-here/installation/" tabindex="-1" aria-selected="false" data-filter-text="erste schritte installation, anforderungen, upgrades"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rocket astro-quf2n7km" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"></path><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Erste Schritte</span><span class="description astro-quf2n7km">Installation, Anforderungen, Upgrades</span></span></a><a id="docs-topic-option-guide" class="option astro-quf2n7km" role="option" href="/de/users-guide/workbench/introduction/" tabindex="-1" aria-selected="false" data-filter-text="leitfaden workbench, canvas, galerie, workflows"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open astro-quf2n7km" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Leitfaden</span><span class="description astro-quf2n7km">Workbench, Canvas, Galerie, Workflows</span></span></a><a id="docs-topic-option-models" class="option astro-quf2n7km" role="option" href="/de/users-guide/models/introduction/" tabindex="-1" aria-selected="false" aria-current="page" data-filter-text="modelle familien, installation, anbieter"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box astro-quf2n7km" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Modelle</span><span class="description astro-quf2n7km">Familien, Installation, Anbieter</span></span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check check astro-quf2n7km" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></a></div><div class="group astro-quf2n7km" role="group" aria-labelledby="docs-topic-group-run"><div class="group-label docs-eyebrow astro-quf2n7km" id="docs-topic-group-run">Betreiben</div><a id="docs-topic-option-configure" class="option astro-quf2n7km" role="option" href="/de/configuration/invokeai-yaml/" tabindex="-1" aria-selected="false" data-filter-text="konfiguration &amp; bereitstellung invokeai.yaml, docker, mehrbenutzermodus"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings astro-quf2n7km" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Konfiguration &amp; Bereitstellung</span><span class="description astro-quf2n7km">invokeai.yaml, Docker, Mehrbenutzermodus</span></span></a></div><div class="group astro-quf2n7km" role="group" aria-labelledby="docs-topic-group-build"><div class="group-label docs-eyebrow astro-quf2n7km" id="docs-topic-group-build">Entwickeln</div><a id="docs-topic-option-developers" class="option astro-quf2n7km" role="option" href="/de/development/" tabindex="-1" aria-selected="false" data-filter-text="entwickler architektur, nodes, apis"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml lucide-code-2 astro-quf2n7km" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Entwickler</span><span class="description astro-quf2n7km">Architektur, Nodes, APIs</span></span></a><a id="docs-topic-option-contribute" class="option astro-quf2n7km" role="option" href="/de/contributing/" tabindex="-1" aria-selected="false" data-filter-text="mitwirken code, übersetzungen, prozess"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-pull-request astro-quf2n7km" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Mitwirken</span><span class="description astro-quf2n7km">Code, Übersetzungen, Prozess</span></span></a></div><div class="group astro-quf2n7km" role="group" aria-labelledby="docs-topic-group-help"><div class="group-label docs-eyebrow astro-quf2n7km" id="docs-topic-group-help">Hilfe</div><a id="docs-topic-option-troubleshooting" class="option astro-quf2n7km" role="option" href="/de/troubleshooting/faq/" tabindex="-1" aria-selected="false" data-filter-text="fehlerbehebung faq, bekannte fehler, videos"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-life-buoy astro-quf2n7km" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Fehlerbehebung</span><span class="description astro-quf2n7km">FAQ, bekannte Fehler, Videos</span></span></a><a id="docs-topic-option-releases" class="option astro-quf2n7km" role="option" href="/releases/" tabindex="-1" aria-selected="false" data-filter-text="releases änderungsprotokoll für jede version"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag astro-quf2n7km" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">Releases</span><span class="description astro-quf2n7km">Änderungsprotokoll für jede Version</span></span></a></div></div><p class="empty astro-quf2n7km" role="status" data-empty-text="Keine passenden Themen."></p><div class="hints astro-quf2n7km" aria-hidden="true"><span class="astro-quf2n7km"><kbd class="astro-quf2n7km">↑</kbd><kbd class="astro-quf2n7km">↓</kbd> bewegen</span><span class="astro-quf2n7km"><kbd class="astro-quf2n7km">↵</kbd> öffnen</span><span class="astro-quf2n7km"><kbd class="astro-quf2n7km">esc</kbd> schließen</span></div></div></docs-topic-switcher><docs-sidebar-tree class="astro-3a4ksqe6"><ul class="top-level astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/introduction/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Modelle für die Mediengenerierung verwalten</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/model-families/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Modellformate und -familien</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/model-format-support/" aria-current="page" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Unterstützte Modellformate</span></a></li><li class="astro-sn3mqfrf"><details open data-section="users-guide/models/local-models" class="astro-sn3mqfrf"><summary class="section astro-sn3mqfrf"><span class="section-icon astro-sn3mqfrf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu astro-sn3mqfrf" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg></span><span class="label docs-eyebrow astro-sn3mqfrf">Lokale Modelle</span><svg aria-hidden="true" class="caret astro-sn3mqfrf astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><ul class="astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/anima/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Anima</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/cogview4/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">CogView4</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/ernie-image/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">ERNIE-Image</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/flux-1/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">FLUX.1</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/flux-2/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">FLUX.2</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/flux-3/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">FLUX.3</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/ideogram4/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Ideogram 4</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/krea-2/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Krea-2</span></a></li><li class="astro-sn3mqfrf"><a data-cross-listed href="/de/users-guide/video-generation/ltx-2/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">LTX-2</span></a></li><li class="astro-sn3mqfrf"><a data-cross-listed href="/de/users-guide/video-generation/minimax-h3/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">MiniMax H3</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/moss-image/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">MOSS-Image</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/qwen-image/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Qwen Image</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/qwen-image-2-1/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Qwen-Image-2.1</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/sdxl/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">SDXL</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/stable-diffusion-1-2/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Stable Diffusion 1.5 / 2.x</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/sd-3/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Stable Diffusion 3.5</span></a></li><li class="astro-sn3mqfrf"><a data-cross-listed href="/de/users-guide/video-generation/wan-22/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Wan 2.2</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/local-models/z-image/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Z-Image</span></a></li></ul></details></li><li class="astro-sn3mqfrf"><details open data-section="users-guide/models/external-models" class="astro-sn3mqfrf"><summary class="section astro-sn3mqfrf"><span class="section-icon astro-sn3mqfrf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud astro-sn3mqfrf" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></span><span class="label docs-eyebrow astro-sn3mqfrf">Externe Modelle</span><svg aria-hidden="true" class="caret astro-sn3mqfrf astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><ul class="astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/external-models/introduction/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Externe Modelle verwenden</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/external-models/alibabacloud/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Alibaba Cloud DashScope</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/external-models/gemini/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Google Gemini</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/external-models/openai/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">OpenAI</span></a></li><li class="astro-sn3mqfrf"><a href="/de/users-guide/models/external-models/seedream/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">BytePlus Seedream</span></a></li></ul></details></li></ul></docs-sidebar-tree><script>((tree, key, resolve, scrollTopToKeep) => {
+	const scroller = document.getElementById("starlight__sidebar");
+	/** A section's directory (`SidebarTree.astro`), the same in every locale; state kept under other keys is ignored. */
+	const sectionOf = (details) => details.dataset.section ?? "";
+	/** @type {{ open: Record<string, boolean>, scroll?: number }} */
+	let state = { open: {} };
+	try {
+		const stored = JSON.parse(sessionStorage.getItem(key) || "{}");
+		if (stored && typeof stored.open === "object" && stored.open) state = stored;
+	} catch {}
+	const save = () => {
+		try {
+			sessionStorage.setItem(key, JSON.stringify(state));
+		} catch {}
+	};
+	for (const details of tree.querySelectorAll("details")) details.open = resolve({
+		rendered: details.open,
+		containsCurrent: details.querySelector("[aria-current=\"page\"]") !== null,
+		stored: state.open[sectionOf(details)]
+	});
+	if (scroller && typeof state.scroll === "number") scroller.scrollTop = state.scroll;
+	tree.addEventListener("click", (event) => {
+		const details = event.target instanceof Element ? event.target.closest("summary")?.parentElement : null;
+		if (!(details instanceof HTMLDetailsElement)) return;
+		state.open[sectionOf(details)] = !details.open;
+		save();
+	});
+	addEventListener("pagehide", () => {
+		const scroll = scrollTopToKeep(scroller);
+		if (scroll === void 0) return;
+		state.scroll = scroll;
+		save();
+	});
+})(document.currentScript.previousElementSibling, "docs-sidebar:models", ({ rendered, containsCurrent, stored }) => containsCurrent || (typeof stored === "boolean" ? stored : rendered), (scroller) => scroller && scroller.clientHeight > 0 ? scroller.scrollTop : void 0);</script><div class="md:sl-hidden astro-3a4ksqe6"><div class="mobile-preferences sl-flex astro-icvrynrl"><div class="social-icons astro-icvrynrl"><a href="https://github.com/invoke-ai/InvokeAI" rel="me" class="sl-flex astro-25w7sggc"><span class="sr-only astro-25w7sggc">GitHub</span><svg aria-hidden="true" class="astro-25w7sggc astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="https://discord.gg/ZmtBAhwWhy" rel="me" class="sl-flex astro-25w7sggc"><span class="sr-only astro-25w7sggc">Discord</span><svg aria-hidden="true" class="astro-25w7sggc astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg></a><a href="https://www.youtube.com/@invokeai" rel="me" class="sl-flex astro-25w7sggc"><span class="sr-only astro-25w7sggc">YouTube</span><svg aria-hidden="true" class="astro-25w7sggc astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M23.5 6.2A3 3 0 0 0 21.4 4c-1.9-.5-9.4-.5-9.4-.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3C0 8 0 12 0 12s0 4 .5 5.8A3 3 0 0 0 2.6 20c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2c.5-2 .5-5.9.5-5.9s0-4-.5-5.8zm-14 9.4V8.4l6.3 3.6-6.3 3.6z"/></svg></a></div><div class="language-menu astro-kuxqnjzw"><docs-link-menu class="link-menu astro-toiea27b"><button type="button" class="trigger docs-button docs-button--secondary docs-button--lg astro-toiea27b" aria-expanded="false" aria-controls="docs-language-menu-drawer" aria-label="Sprache wählen: DE (Deutsch)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages astro-kuxqnjzw" aria-hidden="true" slot="icon"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><span class="trigger__label astro-toiea27b">DE</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down trigger__chevron astro-toiea27b" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul id="docs-language-menu-drawer" class="popup docs-popup popup--up astro-toiea27b" hidden><li class="astro-toiea27b"><a href="/users-guide/models/model-format-support/" hreflang="en" class="astro-toiea27b"><span class="label astro-toiea27b" lang="en">English</span></a></li><li class="astro-toiea27b"><a href="/de/users-guide/models/model-format-support/" hreflang="de" aria-current="true" class="astro-toiea27b"><span class="label astro-toiea27b" lang="de">Deutsch</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check check astro-toiea27b" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></a></li><li class="astro-toiea27b"><a href="/es/users-guide/models/model-format-support/" hreflang="es" class="astro-toiea27b"><span class="label astro-toiea27b" lang="es">Español</span></a></li><li class="astro-toiea27b"><a href="/hi/users-guide/models/model-format-support/" hreflang="hi" class="astro-toiea27b"><span class="label astro-toiea27b" lang="hi">हिन्दी</span></a></li></ul></docs-link-menu></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-l7dgauyn"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-equr43et"><aside class="right-sidebar-container print:hidden astro-equr43et"><div class="right-sidebar astro-equr43et"><div class="lg:sl-hidden astro-yybbgk7d"><mobile-starlight-toc data-min-h="2" data-max-h="4" class="astro-5vtxnhib"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-5vtxnhib"><details id="starlight__mobile-toc" class="astro-5vtxnhib"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-5vtxnhib"><span class="toggle sl-flex astro-5vtxnhib">Auf dieser Seite<svg aria-hidden="true" class="caret astro-5vtxnhib astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-5vtxnhib"></span></summary><div class="dropdown astro-5vtxnhib"><ul class="isMobile astro-jxrlbvbn" style="--depth: 0;"><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#_top" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Überblick</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#main-models" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Hauptmodelle</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#text-encoders" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Text-Encoder</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#text-llms" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Text-LLMs</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#vaes" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">VAEs</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#preview-decoders-tiny-autoencoders" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Vorschau-Decoder (Tiny AutoEncoders)</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#loras-and-adapters" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">LoRAs und Adapter</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-yybbgk7d"><div class="sl-container astro-yybbgk7d"><div class="page-tools astro-52a75vey"><docs-page-actions class="page-actions astro-zsnqnkft" data-markdown-href="/de/users-guide/models/model-format-support/index.md" data-i18n="{&quot;copy&quot;:&quot;Seite kopieren&quot;,&quot;copied&quot;:&quot;Kopiert&quot;,&quot;copiedStatus&quot;:&quot;Seite als Markdown kopiert.&quot;,&quot;copyFailed&quot;:&quot;Kopieren fehlgeschlagen&quot;,&quot;copyFailedStatus&quot;:&quot;Die Seite konnte nicht kopiert werden.&quot;}"><div class="buttons astro-zsnqnkft"><button type="button" class="copy docs-button docs-button--secondary astro-zsnqnkft"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy astro-zsnqnkft" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span data-label class="astro-zsnqnkft">Seite kopieren</span></button><button type="button" class="toggle docs-button docs-button--secondary docs-button--icon astro-zsnqnkft" aria-expanded="false" aria-controls="docs-page-actions-menu-rail" aria-label="Weitere Seitenaktionen"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down astro-zsnqnkft" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><ul id="docs-page-actions-menu-rail" class="menu docs-popup astro-zsnqnkft" hidden><li class="astro-zsnqnkft"><a href="/de/users-guide/models/model-format-support/index.md" target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">Als Markdown anzeigen<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li class="astro-zsnqnkft"><a href="https://chatgpt.com/?q=Lies%20https%3A%2F%2Finvoke.ai%2Fde%2Fusers-guide%2Fmodels%2Fmodel-format-support%2F%2C%20damit%20ich%20Fragen%20dazu%20stellen%20kann." target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">In ChatGPT öffnen<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li class="astro-zsnqnkft"><a href="https://claude.ai/new?q=Lies%20https%3A%2F%2Finvoke.ai%2Fde%2Fusers-guide%2Fmodels%2Fmodel-format-support%2F%2C%20damit%20ich%20Fragen%20dazu%20stellen%20kann." target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">In Claude öffnen<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul><span class="sr-only astro-zsnqnkft" role="status"></span></docs-page-actions><script type="module" src="/_astro/PageActions.astro_astro_type_script_index_0_lang.CUtX6U9C.js"></script><starlight-toc data-min-h="2" data-max-h="4"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">Auf dieser Seite</h2><ul class="astro-jxrlbvbn" style="--depth: 0;"><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#_top" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Überblick</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#main-models" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Hauptmodelle</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#text-encoders" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Text-Encoder</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#text-llms" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Text-LLMs</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#vaes" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">VAEs</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#preview-decoders-tiny-autoencoders" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Vorschau-Decoder (Tiny AutoEncoders)</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#loras-and-adapters" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">LoRAs und Adapter</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script><docs-page-feedback class="feedback astro-utxxypyg"><div class="question astro-utxxypyg" role="group" aria-labelledby="docs-feedback-label-rail"><p id="docs-feedback-label-rail" class="astro-utxxypyg">War diese Seite hilfreich?</p><div class="answers astro-utxxypyg"><button type="button" class="docs-button docs-button--secondary astro-utxxypyg" data-helpful="yes"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up astro-utxxypyg" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path><path d="M7 10v12"></path></svg>Ja</button><button type="button" class="docs-button docs-button--secondary astro-utxxypyg" data-helpful="no"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down astro-utxxypyg" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path><path d="M17 14V2"></path></svg>Nein</button></div></div><div class="thanks astro-utxxypyg" tabindex="-1" hidden><p class="astro-utxxypyg">Vielen Dank für Ihr Feedback.</p><p data-unhelpful hidden class="astro-utxxypyg">Sagen Sie uns, was gefehlt hat oder falsch war: <a href="https://github.com/invoke-ai/InvokeAI/issues/new?template=DOCS_ISSUE.yml&amp;title=%5Bdocs%5D%3A+Unterst%C3%BCtzte+Modellformate&amp;page=https%3A%2F%2Finvoke.ai%2Fde%2Fusers-guide%2Fmodels%2Fmodel-format-support%2F" class="astro-utxxypyg">Problem melden</a></p></div></docs-page-feedback><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`.question`),t=this.querySelector(`.thanks`);for(let n of this.querySelectorAll(`button[data-helpful]`))n.addEventListener(`click`,()=>{let r=n.dataset.helpful,{plausible:i}=window;typeof i==`function`&&i(`Docs feedback`,{props:{page:location.pathname,helpful:r}}),e.hidden=!0,t.hidden=!1,t.querySelector(`[data-unhelpful]`).hidden=r!==`no`,t.focus()})}};customElements.define(`docs-page-feedback`,e);</script><div class="meta astro-52a75vey"><div class="page-meta astro-6l7e7ffm"><a href="https://github.com/invoke-ai/InvokeAI/edit/main/docs/src/content/docs/de/Users%20Guide/03.Models/03.model-format-support.mdx" class="print:hidden astro-6l7e7ffm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil astro-6l7e7ffm" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>Seite bearbeiten</a><a href="https://github.com/invoke-ai/InvokeAI/issues/new?template=DOCS_ISSUE.yml&amp;title=%5Bdocs%5D%3A+Unterst%C3%BCtzte+Modellformate&amp;page=https%3A%2F%2Finvoke.ai%2Fde%2Fusers-guide%2Fmodels%2Fmodel-format-support%2F" class="print:hidden astro-6l7e7ffm"><svg aria-hidden="true" class="astro-6l7e7ffm astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 14px;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>Problem melden</a><p class="astro-6l7e7ffm">Aktualisiert am <time datetime="2026-11-18T00:00:00.000Z" class="astro-6l7e7ffm">18.11.2026</time></p></div></div></div></div></div></div></aside><div class="main-pane astro-equr43et"><main data-pagefind-body class="astro-l37l4sch" lang="de" dir="ltr"><div class="content-panel astro-6izjg5h3"><div class="sl-container astro-6izjg5h3"><div class="page-heading astro-tc2xwcnx"><nav aria-label="Brotkrumennavigation" data-pagefind-ignore data-pagefind-filter="topic:models" class="astro-tc2xwcnx"><ol class="astro-tc2xwcnx"><li class="astro-tc2xwcnx"><a href="/de/users-guide/models/introduction/" class="astro-tc2xwcnx">Modelle</a></li><li aria-current="page" class="astro-tc2xwcnx">Unterstützte Modellformate</li></ol></nav><h1 id="_top" class="astro-tc2xwcnx">Unterstützte Modellformate</h1></div></div></div><div class="content-panel astro-6izjg5h3"><div class="sl-container astro-6izjg5h3"><div class="sl-markdown-content" data-table-label="Tabelle"><p>InvokeAI erkennt das Format eines Modells an der Datei selbst, daher installieren Sie jeden Build auf dieselbe Weise. Diese Seite
+listet auf, welche Formate für welches Modell geladen werden. Was jedes Format ist und wie es sich im Speicher verhält, wird unter
+<a href="/de/users-guide/models/model-families/#quantized-formats">Quantisierte Formate</a> erklärt. Größen, Starter-Modelle und gemessene
+Geschwindigkeiten finden Sie auf der Seite der jeweiligen Familie.</p>
+<p><strong>Legende:</strong></p>
+<ul>
+<li>✓ wird geladen</li>
+<li><strong>L</strong> wird installiert, aber das Laden für die Generierung schlägt mit einer Meldung fehl, die den Grund nennt</li>
+<li><strong>R</strong> die Installation schlägt mit einer Meldung fehl, die den Grund nennt</li>
+<li>✗ nicht unterstützt</li>
+<li>– kein solcher Build vorhanden</li>
+</ul>
+<p>Wie eine nicht unterstützte Datei fehlschlägt, hängt von der Datei ab. Manche werden gar nicht erkannt und als unbekanntes Modell installiert, wobei
+der Grund nur im Server-Log steht: das Diffusers-Layout von LTX-2, Diffusers-benannte FLUX.3-Einzeldateien, die keine
+torchao-Exporte sind, die GGUF-Builds von MiniMax H3 und llama.cpp-GGUFs in der Form von Mistral Small 3, die skaliertes RoPE
+oder eine Attention-Temperatur deklarieren, wie Devstral Small 2.
+Andere werden an ihren Schichtnamen erkannt und schlagen erst beim Laden fehl oder verhalten sich dann fehlerhaft.</p>
+<p>Jedes GGUF, gleich welchen Modells, wird in zwei Fällen bei der Installation mit einer Meldung abgelehnt. Ein mehrteiliges GGUF (die
+<code dir="auto">...-00001-of-00003.gguf</code>-Dateien von llama.cpp) muss zuerst mit llama.cpps
+<code dir="auto">llama-gguf-split --merge</code> zu einer Datei zusammengefügt werden, da kein Teil allein geladen werden kann. Ein GGUF, dessen Header nicht gelesen werden kann, wird mit dem
+Fehler des Lesers abgelehnt; ist die Datei unvollständig oder beschädigt, laden Sie sie erneut herunter.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="main-models">Hauptmodelle</h2><a class="sl-anchor-link" href="#main-models"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Abschnitt betitelt „Hauptmodelle“</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Hauptmodelle"><table><thead><tr><th>Familie</th><th>Diffusers</th><th>Einzeldatei (bf16)</th><th>fp8 scaled</th><th>int8</th><th>int4</th><th>nvfp4</th><th>MXFP8</th><th>GGUF</th><th>SDNQ</th><th>NF4</th></tr></thead><tbody><tr><td><a href="/de/users-guide/models/local-models/stable-diffusion-1-2/">SD 1.x / 2.x</a>, <a href="/de/users-guide/models/local-models/sdxl/">SDXL</a></td><td>✓</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>R</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/sd-3/">SD 3</a></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✓ (nur Transformer: T5, CLIP-L, CLIP-G und VAE separat installiert)</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/flux-1/">FLUX.1</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>L</td><td>R</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td><a href="/de/users-guide/models/local-models/flux-2/">FLUX.2</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>L</td><td>R</td><td>✓</td><td>✓</td><td>✓</td><td>im Diffusers-Ordner (FLUX.2 [dev])</td></tr><tr><td><a href="/de/users-guide/models/local-models/flux-3/">FLUX.3</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>R</td><td>✓</td><td>–</td><td>✓</td><td>–</td><td>–</td></tr><tr><td><a href="/de/users-guide/models/local-models/cogview4/">CogView4</a></td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/z-image/">Z-Image</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>L</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/qwen-image/">Qwen-Image</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>R</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/qwen-image-2-1/">Qwen-Image-2.1</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>R</td><td>R</td><td>–</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/anima/">Anima</a></td><td>–</td><td>✓</td><td>✓</td><td>✓</td><td>L</td><td>✗</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/krea-2/">Krea-2</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/ideogram4/">Ideogram 4</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>R</td><td>R</td><td>✓</td><td>✓</td><td>✗</td><td>im Diffusers-Ordner</td></tr><tr><td><a href="/de/users-guide/models/local-models/ernie-image/">ERNIE-Image</a></td><td>✓</td><td>✓</td><td>L</td><td>L</td><td>L</td><td>L</td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/models/local-models/moss-image/">MOSS-Image</a></td><td>✓</td><td>✓</td><td>torchao-Build von unsloth ✓, andere R</td><td>✓</td><td>R</td><td>R</td><td>R</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/video-generation/wan-22/">Wan 2.2</a></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>R</td><td>L</td><td>✓</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/video-generation/ltx-2/">LTX-2</a> (nur 2.5)</td><td>offizielles Layout ✓, Diffusers-Layout ✗</td><td>✓</td><td>L</td><td>✓</td><td>L</td><td>✓</td><td>✗</td><td>✓</td><td>✗</td><td>✗</td></tr><tr><td><a href="/de/users-guide/video-generation/minimax-h3/">MiniMax H3</a></td><td>✓</td><td>✓</td><td>L</td><td>✓</td><td>L</td><td>L</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr></tbody></table></div>
+<ul>
+<li><strong>int8</strong> bezeichnet die <code dir="auto">int8_convrot</code>-Builds (<code dir="auto">int8_tensorwise</code>) von ComfyUI; auf NVIDIA-GPUs führt <a href="/de/configuration/optimization/int8-compute/">int8 Compute</a>
+sie auf den int8-Tensor-Cores aus. <strong>int4</strong> bezeichnet deren gepackte 4-Bit-Gegenstücke, <code dir="auto">convrot_w4a4</code> und
+<code dir="auto">int4_tensorwise</code>, die die meisten Builds mit int8-Schichten mischen. <strong>nvfp4</strong> und <strong>fp8 scaled</strong> bezeichnen die Checkpoint-Layouts
+von ComfyUI; andere Exporte derselben Verfahren (AWQ, ModelOpt) schlagen beim Laden des Modells fehl. FLUX.3 lädt außerdem die eigenen Builds von Black Forest
+Labs: den nvfp4-Export im Layout von NVIDIA ModelOpt und <code dir="auto">fp8r</code> (fp8 mit einer Skala pro Zeile). Es lehnt
+AWQ und nvfp4 anderer Hersteller bei der Installation ab. Für Qwen-Image-2.1, MOSS-Image und FLUX.3 werden die torchao-FP8-Builds von unsloth
+(fp8-Gewichte mit einer Skala pro Ausgabezeile; bei FLUX.3 unter den Schlüsselnamen von diffusers) als fp8 scaled geladen; andere torchao-Layouts,
+etwa fp8 pro Tensor oder blockweise sowie INT8-Builds, werden bei der Installation abgelehnt. Darüber hinaus
+lädt MOSS-Image den int8-Build von Comfy-Org und GGUFs; seine rohen und ComfyUI-skalierten fp8-, nvfp4- und w4a8-Transformer werden bei der
+Installation abgelehnt. Ideogram 4 lehnt die torchao-Exporte ab, die es erkennt; ein Export, der auch die Projektionen quantisiert hat, an denen Ideogram 4
+erkannt wird, wird gar nicht als Ideogram 4 installiert. Die anderen Low-Bit-Layouts von ComfyUI (<code dir="auto">w4a8</code>, <code dir="auto">w6a8</code>, SVDQuant)
+werden nicht unterstützt; Krea-2, Qwen-Image und Wan 2.2 lehnen sie bei der Installation ab.</li>
+<li><strong>GGUF</strong> umfasst die llama.cpp-Typen (Q4_0 bis Q8_0, die K-Quants, BF16). Die Dateien <code dir="auto">Q8_CR</code> (int8) und
+<code dir="auto">Q4_CR</code> (int4) von ComfyUI-GGUF werden nur für Krea-2 geladen; für jedes andere Modell mit GGUF-Unterstützung schlägt die Installation fehl, ebenso
+wie für <code dir="auto">Q4_CR</code>-Dateien der eingestellten W4A16-Art von ComfyUI-GGUF.</li>
+<li><strong>SD 3 GGUF</strong> umfasst die reinen Transformer-Builds von city96 und die Konvertierungen von stable-diffusion.cpp, deren mitgeliefertes VAE
+nicht verwendet wird.</li>
+<li>LTX-2.0/2.3-Dateien, GGUF-Builds eingeschlossen, lassen sich nicht installieren und melden dies. Einzeldateien und GGUFs von Wan 2.1, Wan Animate, S2V, Fun-Control
+und VACE werden nicht als Wan 2.2 erkannt und als unbekannte Modelle installiert; ein Wan-2.1-Diffusers-Ordner
+wird nicht erkannt und ebenfalls nicht unterstützt.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="text-encoders">Text-Encoder</h2><a class="sl-anchor-link" href="#text-encoders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Abschnitt betitelt „Text-Encoder“</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Text-Encoder"><table><thead><tr><th>Encoder</th><th>Verwendet von</th><th>Ordner</th><th>Einzeldatei (bf16)</th><th>fp8 scaled</th><th>int8</th><th>nvfp4</th><th>GGUF</th><th>SDNQ</th></tr></thead><tbody><tr><td>T5-XXL</td><td>FLUX.1, SD 3</td><td>✓</td><td>✓</td><td>✓</td><td>R</td><td>R</td><td>✓</td><td>✓ (und bitsandbytes int8)</td></tr><tr><td>CLIP-L / CLIP-G</td><td>SD, SDXL, FLUX.1, SD 3</td><td>✓</td><td>✓</td><td>R</td><td>R</td><td>–</td><td>✗</td><td>CLIP-L innerhalb einer FLUX.1-SDNQ-Pipeline</td></tr><tr><td>Qwen3 0.6B / 4B / 8B</td><td>Z-Image (4B), FLUX.2 Klein (4B, 8B), Anima (0.6B)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Qwen3-VL 4B / 8B</td><td>Krea-2, FLUX.3, Ideogram 4, Qwen-Image-2.1 (8B)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>Qwen3-VL 32B (gekürzt)</td><td>MiniMax H3</td><td>im Diffusers-Ordner</td><td>✓</td><td>L</td><td>✓</td><td>L</td><td>✗</td><td>✗</td></tr><tr><td>Qwen3.5 4B</td><td>Anima 3.8B</td><td>✗</td><td>✓</td><td>R</td><td>–</td><td>R</td><td>✗</td><td>✗</td></tr><tr><td>Qwen3.5 9B</td><td>MOSS-Image</td><td>im Diffusers-Ordner</td><td>✓</td><td>R</td><td>✓</td><td>R</td><td>✗</td><td>✗</td></tr><tr><td>Qwen2.5-VL</td><td>Qwen-Image</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓ (nur Text)</td><td>✗</td></tr><tr><td>Mistral Small 3</td><td>FLUX.2 dev</td><td>✓</td><td>✓</td><td>✓</td><td>L</td><td>✓</td><td>✓</td><td>✗</td></tr><tr><td>Ministral 3B</td><td>ERNIE-Image</td><td>✓</td><td>✓</td><td>✓</td><td>L</td><td>L</td><td>R</td><td>✗</td></tr><tr><td>Gemma-2 2B</td><td>PiD-Decoder</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td><td>✗</td></tr><tr><td>Gemma-4 12B</td><td>LTX-2</td><td>✓ (bf16 oder int8)</td><td>✗</td><td>L</td><td>im Ordner</td><td>L</td><td>✓ (LTX-2.5-Konvertierungen)</td><td>✗</td></tr><tr><td>UMT5</td><td>Wan 2.2</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td><td>✓</td><td>✗</td></tr></tbody></table></div>
+<p>Die T5-XXL-Einzeldatei-Builds sind <code dir="auto">t5xxl_fp16</code>, <code dir="auto">t5xxl_fp8_e4m3fn</code> und <code dir="auto">t5xxl_fp8_e4m3fn_scaled</code> von ComfyUI. Die
+fp8-Builds behalten ihre Gewichte auf einer GPU, die sie halten kann, in fp8, etwa 4,9 GB statt etwa 9,5 GB. Bevorzugen Sie
+<code dir="auto">t5xxl_fp8_e4m3fn_scaled</code> gegenüber <code dir="auto">t5xxl_fp8_e4m3fn</code>: Der unskalierte Build speichert jeden Tensor in fp8, auch seine Layer-Norms,
+und seine Prompt-Embeddings weichen messbar stärker vom Encoder in voller Präzision ab. Die UMT5-Datei von Wan sieht
+ähnlich aus, ist aber kein T5-XXL und wird nicht als solcher erkannt.</p>
+<p>Ein eigenständiger T5-Encoder (Einzeldatei, Diffusers-Ordner oder GGUF), der auf der CPU läuft (<code dir="auto">cpu_only</code> oder eine Installation ohne
+GPU), wird in float32 gehalten und berechnet: bf16-Matrixmultiplikation auf der CPU stürzt auf manchen Rechnern ab und wird
+langsam emuliert, wo die CPU keine native bf16-Unterstützung hat. Das benötigt etwa 19 GB RAM für einen T5-XXL als Einzeldatei oder im Diffusers-Format.
+Ist der RAM-Cache (<code dir="auto">max_cache_ram_gb</code>) kleiner, erhöhen Sie ihn oder verwenden Sie einen GGUF-T5. Ein GGUF-T5 hält seine quantisierten
+Gewichte gepackt; nur seine dequantisierten Embeddings und die temporären Daten der Dequantisierung pro Schicht liegen in float32.</p>
+<p>Einzeldatei-Encoder für Qwen3 und Qwen2.5-VL (<code dir="auto">qwen_2.5_vl_7b_fp8_scaled</code>) im skalierten fp8-Layout von ComfyUI behalten ebenfalls ihre
+Linear-Schichten in fp8, mit den eigenen Skalen der Datei, auf einer GPU, die fp8 halten kann: etwa 4,4 GB statt etwa 8,0 GB für
+Qwen3 4B, etwa 8,2 GB statt etwa 15,1 GB für Qwen3 8B und etwa 8,3 GB (die Datei ohne ihren ungenutzten LM-Head) statt
+etwa 15,5 GB für Qwen2.5-VL. Sie werden bei jedem Forward-Durchlauf Schicht für Schicht dequantisiert und nie in fp8 multipliziert, unabhängig davon, was
+<code dir="auto">fp8_compute</code> angibt. Token-Embeddings werden immer auf den Compute-Dtype erweitert. Auf einer CPU und für einen Qwen3-Encoder, der
+auf der CPU laufen soll, wird alles auf den Dtype erweitert, in dem der Encoder rechnet. Eine MXFP8-Encoder-Datei, die ihre Schichten
+in ihren Markern oder ihrem Header benennt, wird ebenfalls geladen und nach bf16 dekodiert; MX-Skalen, die nirgends benannt sind, werden abgelehnt, ebenso jede skalierte fp8-Datei,
+deren Skalen eine Schreibweise verwenden, die InvokeAI nicht liest (etwa <code dir="auto">weight_scale_inv</code>), und zwar mit einer Meldung statt eines Ladens
+unskalierter Gewichte.</p>
+<p>Die CLIP-Einzeldatei-Builds sind <code dir="auto">clip_l</code> und <code dir="auto">clip_g</code> von ComfyUI, wie sie von FLUX.1 und SD 3 verwendet werden. SD und SDXL beziehen ihre
+CLIP-Encoder nur aus dem Hauptmodell, daher ändert eine separate CLIP-Datei bei ihnen nichts. Eine CLIP-G-Datei benötigt ihre
+<code dir="auto">text_projection</code> für SD 3 und wird ohne sie abgelehnt, ebenso CLIP-L-Varianten mit erweitertem Kontext wie Long-CLIP.
+FLUX.1 nimmt nur CLIP-L.</p>
+<p>Die GGUF-Encoder für Qwen3-VL und Qwen2.5-VL enthalten nur das Sprachmodell. Die Vision-Datei <code dir="auto">mmproj</code> von Qwen3-VL wird
+als eigenes Modell <strong>Qwen3-VL Vision Tower</strong> installiert, über das Krea-2 (die 4B-Datei) und Qwen-Image-2.1 (die 8B-Datei) bei Bearbeitungen
+Referenzbilder neben einem GGUF-Encoder lesen; eine
+Qwen2.5-VL-<code dir="auto">mmproj</code>-Datei wird abgelehnt. Ohne den Vision Tower kann Qwen-Image Edit mit dem Qwen2.5-VL-GGUF-Encoder keine Referenzbilder lesen und meldet dies
+vor dem Generieren. Ein Qwen2-VL-GGUF, die vorherige Generation unter demselben llama.cpp-Architekturnamen, wird abgelehnt.
+Qwen3-VL-nvfp4-Einzeldateien behalten ihre Schichten gepackt: <code dir="auto">qwen3vl_8b_nvfp4</code> von ComfyUI und Repacks, die ihre
+nvfp4-Schichten auf dieselbe Weise benennen, in <code dir="auto">.comfy_quant</code>-Markern oder im Header <code dir="auto">_quantization_metadata</code>. Ein Repack, der seinen Vision
+Tower auf dieselbe Weise packt, behält ihn gepackt, wenn Krea-2 Edit ihn für Referenzbilder lädt. Eine Einzeldatei mit nvfp4-Schichten, die
+auf keine der beiden Arten benannt sind, mit AWQ-Schichten oder mit gepackten Gewichten ohne das <code dir="auto">weight_scale_2</code> pro Tensor von nvfp4, lässt sich nicht installieren und gibt eine
+Meldung aus; hat nur ihr Vision Tower solche Schichten, wird sie installiert und schlägt mit einer Meldung fehl, wenn Krea-2 Edit den Tower
+für Referenzbilder lädt. Quantisierte Encoder-Ordner (AWQ, ModelOpt, llm-compressor) sind hiervon nicht abgedeckt. Der
+Gemma-4-Encoder wird als Ordner installiert (seine <code dir="auto">config.json</code> und Tokenizer-Dateien neben genau einer Gewichtsdatei, bf16 oder int8) oder als
+GGUF-Konvertierung des LTX-2.5-Encoders, die Tokenizer und Konfiguration mitbringt, etwa die von elix3r oder Rootport.
+Das Standard-Gemma-4-12B-GGUF von Google lässt sich nicht installieren und gibt eine Meldung aus, da LTX-2 die von Lightricks angepassten Gewichte benötigt; seine
+<code dir="auto">mmproj</code>-Datei wird nicht erkannt. Eine eigenständige <code dir="auto">.safetensors</code>-Datei wird nicht erkannt.</p>
+<p>Qwen3.5 4B und 9B werden als derselbe Encoder-Typ installiert, sind aber nicht austauschbar: Anima-3.8B nimmt nur
+den 4B und MOSS-Image nur den 9B, und jedes lehnt den jeweils anderen ab. Eine 9B-Datei muss das gesamte Sprachmodell enthalten:
+Bei einem aufgeteilten Export wird der erste Shard bei der Installation mit einer Meldung abgelehnt, und die anderen werden als unbekannte
+Modelle installiert. Installieren Sie stattdessen den gesamten MOSS-Image-Diffusers-Ordner oder eine zusammengeführte Einzeldatei.</p>
+<p>Der Qwen3.5-9B-Encoder wird auch im <code dir="auto">int8_convrot</code>-Build von ComfyUI installiert. Er behält seine quantisierten Schichten in int8 und
+erweitert das Embedding beim Laden; Vision Tower, LM-Head und Multi-Token-Prediction-Head in der Datei werden nicht gelesen.
+Die Dateien im MOSS-Image-Repository von Comfy-Org (<code dir="auto">text_encoders/</code>) haben dieselben Tensoren wie der FLUX.3-Prompt-Upsampler:
+ein vollständiges Qwen3.5-9B-Vision-Language-Modell. Eine solche Datei wird als <a href="#text-llms">Text-LLM</a> installiert und dient außerdem als
+Qwen3.5-9B-Encoder, unabhängig davon, ob sie von einer URL, einer Repository-ID oder einer lokalen Kopie stammt. Mit dem Starter-Modell <strong>Qwen3.5 9B
+Encoder (int8)</strong> installiert, wird sie als Qwen3.5-Encoder eingeordnet und dient außerdem als Text-LLM. Ein Export ohne
+LM-Head oder Vision Tower, etwa <code dir="auto">moss-image-qwen35.safetensors</code> von ComfyUI, ist nur ein Encoder. Rollen werden erfasst, wenn ein
+Modell installiert oder neu identifiziert wird. w4a8-, fp8-scaled-, nvfp4- und mxfp8-Builds werden bei der Installation mit einer Meldung abgelehnt. Es gibt keinen
+int8-Build des 4B, gegen den getestet werden könnte.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="text-llms">Text-LLMs</h2><a class="sl-anchor-link" href="#text-llms"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Abschnitt betitelt „Text-LLMs“</span></a></div>
+<p>Text-LLMs schreiben Prompts in <a href="/de/users-guide/image-generation/prompt-tools/#expand-prompt">Expand Prompt</a> um und führen die
+Text-LLM-Workflow-Nodes aus.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Text-LLMs"><table><thead><tr><th>Modell</th><th>Ordner</th><th>Einzeldatei (bf16)</th><th>int8</th><th>GGUF</th><th>Andere Quantisierungen</th></tr></thead><tbody><tr><td>Kausale Sprachmodelle (<code dir="auto">…ForCausalLM</code>), Gemma-4</td><td>✓</td><td>✗</td><td>✗</td><td>✗</td><td>✗</td></tr><tr><td>Qwen3.5-Vision-Language-Modelle, etwa der <a href="/de/users-guide/models/local-models/flux-3/#prompt-upsampler-model">FLUX.3-Prompt-Upsampler</a></td><td>✓</td><td>✓ (9B)</td><td>✓ (9B)</td><td>✗</td><td>R (w4a8, fp8 scaled, nvfp4, mxfp8)</td></tr></tbody></table></div>
+<p>Ein Ordner ist ein Hugging-Face-Modellordner mit seinen Tokenizer-Dateien; quantisierte Ordner (bitsandbytes, GPTQ, AWQ) werden nicht
+unterstützt. Gemma-4- und Qwen3.5-Ordner lesen auch ein Bild, wenn der Ordner seine Processor-Dateien enthält. Eine Einzeldatei
+wird als Text-LLM installiert, wenn sie ein vollständiges 9B-Qwen3.5-Vision-Language-Modell mit Vision Tower und LM-Head ist:
+die ComfyUI-Exporte des FLUX.3-Prompt-Upsamplers (bf16 oder <code dir="auto">int8_convrot</code>) oder die eigene <code dir="auto">model.safetensors</code> des Releases.
+InvokeAI liefert Konfiguration, Tokenizer und Processor selbst. Eine solche Datei in w4a8, fp8 scaled, nvfp4 oder mxfp8 wird
+bei der Installation mit einer Meldung abgelehnt, und ein GGUF davon wird nicht erkannt. Dasselbe Layout in der Breite des 4B wird als
+Qwen3.5-Encoder installiert, andere Breiten werden nicht identifiziert.</p>
+<p>Eine Qwen3.5-9B-Datei dient außerdem als Qwen3.5-9B-Encoder von MOSS-Image (siehe oben). Der FLUX.3-Prompt-Upsampler ist ein
+Fine-Tune: MOSS-Image führt ihn auf, wurde aber mit dem Standard-Encoder trainiert.</p>
+<p>Ein vollständiger Qwen3-Ordner für ein kausales Sprachmodell (eine <code dir="auto">config.json</code>, die <code dir="auto">Qwen3ForCausalLM</code> deklariert, Tokenizer-Dateien und Gewichte
+im Stammverzeichnis des Ordners, etwa ein Download von <code dir="auto">Qwen/Qwen3-4B</code>) wird als Text-LLM installiert und dient außerdem als Qwen3-Encoder
+seiner Größe: 0.6B für Anima, 4B für Z-Image und FLUX.2 Klein 4B, 8B für FLUX.2 Klein 9B. Quantisierte Ordner (eine
+<code dir="auto">quantization_config</code> in <code dir="auto">config.json</code> oder SDNQ) und andere Größen erhalten keine Encoder-Rolle. Rollen werden bei der Installation oder bei
+Re-identify erfasst, daher erhält ein früher installierter Ordner die Rolle, wenn er neu identifiziert wird. Ein Ordner, der nur den Text-Encoder enthält (kein
+Tokenizer im Stammverzeichnis), wird weiterhin als Qwen3-Encoder installiert.</p>
+<p>Die Rolle hängt nur von Architektur und Größe ab, daher wird auch jeder Qwen3-Fine-Tune dieser Größe (Chat, abliterated, distilled)
+angeboten, und die Konditionierung folgt seinen Gewichten. Animas eigener Encoder ist Qwen3-0.6B Base (<code dir="auto">qwen_3_06b_base</code>); ein
+nachtrainierter Qwen3-0.6B-Ordner konditioniert anders.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="vaes">VAEs</h2><a class="sl-anchor-link" href="#vaes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Abschnitt betitelt „VAEs“</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="VAEs"><table><thead><tr><th>VAE</th><th>Einzeldatei</th><th>Diffusers</th><th>Verwendet von</th></tr></thead><tbody><tr><td>SD 1.x, SDXL, SD 3, FLUX.1, FLUX.2</td><td>✓</td><td>✓</td><td>der eigenen Familie; das von FLUX.1 auch von Z-Image, das von FLUX.2 auch von FLUX.3, Ideogram 4, ERNIE-Image und MOSS-Image</td></tr><tr><td>SD 2.x</td><td>✓</td><td>✗</td><td>SD 2.x</td></tr><tr><td>Wan (16 und 48 Kanäle)</td><td>✓</td><td>✓</td><td>Wan 2.2; das Wan-2.1-VAE auch von Anima</td></tr><tr><td>Qwen-Image</td><td>✓</td><td>✗</td><td>Qwen-Image, Krea-2</td></tr><tr><td>Qwen-Image-2.1</td><td>✓</td><td>✓</td><td>Qwen-Image-2.1</td></tr><tr><td>CogView4, LTX-2, MiniMax H3</td><td>–</td><td>mitgeliefert</td><td>aus dem eigenen Ordner des Modells übernommen</td></tr></tbody></table></div>
+<p>Ein eigenständiges Einzeldatei-VAE von LTX-2 oder MiniMax H3, für Video oder Audio, wird nicht identifiziert und bleibt Unknown.</p>
+<p>Quantisierte VAE-Dateien (fp8, int8, nvfp4) werden nicht unterstützt; verwenden Sie das unquantisierte VAE. Die VAEs von SD 3, FLUX.2, Qwen-Image,
+Qwen-Image-2.1, Wan, Anima und Ideogram 4 schlagen beim Laden mit einer Meldung fehl. Die Einzeldatei-VAEs von FLUX.1 und SD 1.x / SDXL prüfen
+nicht, daher schlägt eine quantisierte Datei dort mit einem unklaren Fehler fehl oder dekodiert falsch.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="preview-decoders-tiny-autoencoders">Vorschau-Decoder (Tiny AutoEncoders)</h2><a class="sl-anchor-link" href="#preview-decoders-tiny-autoencoders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Abschnitt betitelt „Vorschau-Decoder (Tiny AutoEncoders)“</span></a></div>
+<p>Tiny AutoEncoders rendern <a href="/de/users-guide/image-generation/advanced-topics/tiny-autoencoder-previews/">Live-Vorschauen beim Denoising</a>
+und nichts anderes. Jeder ist eine einzelne Datei, eine <code dir="auto">.safetensors</code>, <code dir="auto">.pth</code> oder <code dir="auto">.pt</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Vorschau-Decoder (Tiny AutoEncoders)"><table><thead><tr><th>Tiny AutoEncoder</th><th>Datei</th><th>Installiert unter</th><th>Vorschauen für</th></tr></thead><tbody><tr><td>TAESD</td><td><code dir="auto">taesd_decoder.safetensors</code></td><td>SD 1.x</td><td>SD 1.x, SD 2.x</td></tr><tr><td>TAESDXL</td><td><code dir="auto">taesdxl_decoder.safetensors</code></td><td>SDXL</td><td>SDXL, SDXL Refiner</td></tr><tr><td>TAESD3</td><td><code dir="auto">diffusion_pytorch_model.safetensors</code> aus <code dir="auto">madebyollin/taesd3</code></td><td>SD 3</td><td>SD 3</td></tr><tr><td>TAEF1</td><td><code dir="auto">diffusion_pytorch_model.safetensors</code> aus <code dir="auto">madebyollin/taef1</code></td><td>FLUX.1</td><td>FLUX.1, Z-Image</td></tr><tr><td>TAEF2</td><td><code dir="auto">taef2.safetensors</code></td><td>FLUX.2</td><td>FLUX.2, FLUX.3, ERNIE-Image, Ideogram 4, MOSS-Image</td></tr><tr><td>TAEQI2.1</td><td><code dir="auto">taeqi2_1.safetensors</code></td><td>Qwen-Image-2.1</td><td>Qwen-Image-2.1</td></tr><tr><td>TAEW2.1</td><td><code dir="auto">taew2_1.safetensors</code></td><td>Wan 2.2</td><td>Wan 2.2 A14B, Qwen-Image, Krea-2, Anima</td></tr><tr><td>TAEW2.2</td><td><code dir="auto">taew2_2.safetensors</code></td><td>Wan 2.2</td><td>Wan 2.2 TI2V-5B</td></tr><tr><td>TAELTX2.3</td><td><code dir="auto">taeltx2_3.safetensors</code></td><td>LTX-2</td><td>LTX-2.5</td></tr></tbody></table></div>
+<p>Die Bild-TAEs (TAESD) werden in beiden veröffentlichten Layouts geladen: die reinen Decoder-Dateien (die oben genannten <code dir="auto">*_decoder.safetensors</code>-Dateien
+und die <code dir="auto">*_decoder.pth</code>-Dateien, die ComfyUI in <code dir="auto">models/vae_approx/</code> ablegt) sowie die Dateien, die Encoder und
+Decoder zusammen enthalten (<code dir="auto">diffusion_pytorch_model.safetensors</code>, <code dir="auto">taef2.safetensors</code>, <code dir="auto">taeqi2_1.safetensors</code>). Die
+Video-TAEs (TAEHV: TAEW2.1, TAEW2.2, TAELTX2.3) werden so geladen, wie sie im <code dir="auto">taehv</code>-Repository von madebyollin veröffentlicht sind, als eine Datei mit
+Encoder und Decoder.</p>
+<p>Manche Netze sind nicht auf ein Modell beschränkt. TAESD und TAESDXL lesen dieselben 4-Kanal-Latents mit demselben
+Netz, ebenso TAESD3 und TAEF1 mit 16 Kanälen. Das Netz von TAEW2.1 ist auch als <code dir="auto">taehv</code>
+(HunyuanVideo) und <code dir="auto">taecvx</code> (CogVideoX) veröffentlicht, das von TAELTX2.3 als <code dir="auto">taeltx_2</code> (LTX-2). Für diese sechs muss der Dateiname, der
+Ordnername oder die Download-Quelle den TAE benennen (<code dir="auto">taesd</code>, <code dir="auto">taesdxl</code>, <code dir="auto">taesd3</code>, <code dir="auto">taef1</code>, <code dir="auto">taew2_1</code> oder
+<code dir="auto">taeltx2_3</code>); eine Datei, die keinen davon nennt, wird abgelehnt (<strong>R</strong>). Eine Installation, die die Basis explizit festlegt, wie es die
+Starter-Modelle tun, braucht keinen Namen. TAEF2, TAEQI2.1 und TAEW2.2 werden allein an ihrem Netz erkannt.</p>
+<ul>
+<li><strong>R:</strong> der „tinier“ TAEQI2.1 (<code dir="auto">taeqi2_1_tinier</code>); die Meldung verlangt stattdessen <code dir="auto">taeqi2_1.safetensors</code>.</li>
+<li><strong>R:</strong> eine Datei namens <code dir="auto">taeltx_2</code>, der TAE für das VAE von LTX-2, auch mit expliziter Basis. Er liefert für LTX-2.5 schlechtere Vorschauen als
+die lineare Vorschau; die Meldung verlangt TAELTX2.3.</li>
+<li><strong>R:</strong> eine Datei namens <code dir="auto">taehv</code> oder <code dir="auto">taecvx</code>, auch mit expliziter Basis. Sie dekodieren HunyuanVideo- und
+CogVideoX-Latents, die InvokeAI nicht ausführt.</li>
+<li><strong>Nicht erkannt:</strong> andere Tiny AutoEncoders, etwa der 32×-Sana-Decoder, <code dir="auto">taeh3</code> (MiniMax H3 verwendet seinen eigenen
+integrierten Vorschau-Decoder), <code dir="auto">taehv1_5</code> und die „super“-TAEHV-Decoder. Sie werden als unbekannte Modelle installiert.</li>
+<li>Ein Diffusers-<code dir="auto">AutoencoderTiny</code>-Ordner (zum Beispiel das <code dir="auto">madebyollin/taesdxl</code>-Repository als Ganzes) wird als
+VAE installiert und nicht für Vorschauen verwendet. Installieren Sie stattdessen die Einzeldatei.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="loras-and-adapters">LoRAs und Adapter</h2><a class="sl-anchor-link" href="#loras-and-adapters"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Abschnitt betitelt „LoRAs und Adapter“</span></a></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="LoRAs und Adapter"><table><thead><tr><th>Familie</th><th>LoRA</th><th>ControlNet</th><th>Andere Adapter</th></tr></thead><tbody><tr><td>SD 1.x / 2.x</td><td>✓ (LyCORIS, Diffusers)</td><td>✓</td><td>IP-Adapter, T2I-Adapter (SD 1.x), Textual Inversion</td></tr><tr><td>SDXL</td><td>✓ (LyCORIS, Diffusers, OMI)</td><td>✓</td><td>IP-Adapter, T2I-Adapter, Textual Inversion</td></tr><tr><td>FLUX.1</td><td>✓ (LyCORIS, Diffusers, OMI)</td><td>✓</td><td>Control LoRA, IP-Adapter, Redux</td></tr><tr><td>FLUX.2, Z-Image</td><td>✓ (LyCORIS, Diffusers)</td><td>FLUX.2 [dev] (Einzeldatei-Checkpoint), Z-Image</td><td></td></tr><tr><td>Qwen-Image, Krea-2, Wan 2.2, Anima</td><td>✓ (LyCORIS/kohya und Diffusers PEFT, einschließlich LoKR, und für Qwen-Image LoHA, wo auf der Familienseite vermerkt)</td><td>Qwen-Image (Einzeldatei-Checkpoint: ControlNet Unions von Fun und InstantX; InstantX Inpainting wird abgelehnt), Anima (ControlNet-LLLite)</td><td>Krea-2 Control LoRA</td></tr><tr><td>Qwen-Image-2.1</td><td>✓ (ComfyUI, diffusers/PEFT und kohya, einschließlich LoKR, LoHA und DoRA wie auf der Familienseite vermerkt)</td><td>✗</td><td></td></tr><tr><td>FLUX.3</td><td>✓ (Dateien von diffusers/PEFT, ComfyUI und ai-toolkit sowie Diffusers-Ordner, einschließlich DoRA, und LoKR und LoHA unter diffusers- oder BFL-Modulnamen; die flachen <code dir="auto">lycoris_…</code>-Namen von LyCORIS werden nicht erkannt, und PEFT-LoKr/LoHa-Adapter mit diffusers-Header sowie Distillation-Extrakte werden abgelehnt, wie auf der Familienseite vermerkt)</td><td>✗</td><td></td></tr><tr><td>LTX-2, MiniMax H3</td><td>✓ (einfaches Low-Rank; LoKR, LoHA und DoRA werden abgelehnt)</td><td>✗</td><td></td></tr><tr><td>ERNIE-Image</td><td>✓ (ai-toolkit/ComfyUI, diffusers/PEFT; auch LoKR und LoHA, DoRA wird abgelehnt)</td><td>✗</td><td></td></tr><tr><td>SD 3 / 3.5</td><td>✓ (diffusers, PEFT, SimpleTuner LyCORIS, kohya; auch CLIP-L/G; DoRA wird abgelehnt; auf Diffusers- und GGUF-Hauptmodellen)</td><td>✗</td><td></td></tr><tr><td>Ideogram 4</td><td>✓ (Dateien von ai-toolkit/ComfyUI, kohya und diffusers sowie Diffusers-Ordner, auch LoKR; DoRA wird abgelehnt, LoHA wird nicht erkannt)</td><td>✗</td><td></td></tr><tr><td>MOSS-Image</td><td>✓ (Dateien von diffusers/PEFT, ComfyUI/ai-toolkit und kohya sowie Diffusers-Ordner; auch LyCORIS LoKr und LoHa sowie DoRA, wie auf der Familienseite vermerkt)</td><td>✗</td><td></td></tr><tr><td>CogView4</td><td>✗</td><td>✗</td><td></td></tr></tbody></table></div>
+<p>FLUX.1 und FLUX.2 akzeptieren außerdem ComfyUI/OneTrainer-PEFT-LoRAs, deren Modulnamen mit <code dir="auto">diffusion_model.</code> beginnen.
+<code dir="auto">.alpha</code>-Werte pro Schicht in diesen <code dir="auto">diffusion_model.</code>-Dateien legen die LoRA-Skala fest.</p>
+<p>kohya-LoRAs für FLUX.1 und FLUX.2 (<code dir="auto">lora_unet_…</code>) dürfen auch die Schichten außerhalb der Transformer-Blöcke trainieren: <code dir="auto">img_in</code>,
+<code dir="auto">txt_in</code>, die Time-, Vector- und Guidance-Embedder (<code dir="auto">time_in</code>, <code dir="auto">vector_in</code>, <code dir="auto">guidance_in</code>), die letzte Schicht
+(<code dir="auto">final_layer_linear</code>, <code dir="auto">final_layer_adaLN_modulation_1</code>) und die gemeinsamen Modulationen von FLUX.2. OneTrainer-LoRAs für FLUX.1
+(<code dir="auto">lora_transformer_…</code>, sein Ausgabeformat LEGACY_LORA) dürfen ebenso <code dir="auto">x_embedder</code>, <code dir="auto">context_embedder</code>, die
+Timestep-, Text- und Guidance-Embedder, <code dir="auto">norm_out</code> und das abschließende <code dir="auto">proj_out</code> trainieren; diese Dateien benötigen außerdem Single-Block-Schichten.
+Eine kohya-Datei, die nur solche Schichten enthält, ohne Transformer-Block oder Text-Encoder-Schichten, wird nicht als FLUX erkannt,
+weil Qwen-Image und SD 3 einige davon gleich benennen. Bei FLUX.2 existiert der Guidance-Embedder nur in FLUX.2 [dev].</p>
+<p>Das LyCORIS-Training von SimpleTuner schreibt seine Schichten mit den eigenen Modulnamen des Modells, abgeflacht hinter einem
+<code dir="auto">lycoris_</code>-Präfix (zum Beispiel <code dir="auto">lycoris_single_transformer_blocks_0_attn_to_k.lokr_w1</code>). Dateien in diesem Layout werden erkannt
+für FLUX.1 (sowohl in der Schreibweise <code dir="auto">lycoris_</code> als auch <code dir="auto">lycoris__</code>), FLUX.2, SDXL, Z-Image und Wan, wie bereits für
+SD 3 / 3.5; die eigenen abgeflachten Namen von FLUX.3 sind ein anderes Layout und werden weiterhin nicht erkannt, wie auf seiner
+Familienseite vermerkt.</p>
+<p>Das Layout wird allein aus den Modulnamen gelesen, wodurch drei Fälle offen bleiben:</p>
+<ul>
+<li><strong>SD 1.x und SD 2.x.</strong> Ihre UNets enthalten in jeder Attention einen einzelnen Transformer-Block, abgeflacht am selben
+Index wie bei SDXL, daher unterscheidet kein Name die beiden Familien. Eine solche Datei wird nicht identifiziert, und ihre Basis auf
+SD 1.x oder SD 2.x zu setzen, bringt sie nicht zum Laden: Diese Basen behalten die abgeflachten <code dir="auto">lycoris_</code>-Namen, während SD-Denoising nur
+<code dir="auto">lora_unet_</code>-Schlüssel anwendet, sodass keine ihrer Schichten angewendet würde.</li>
+<li><strong>Chroma in diffusers-Benennung.</strong> Chroma teilt sich mit FLUX.1 die Namen <code dir="auto">single_transformer_blocks.N.attn.to_q</code> und <code dir="auto">proj_mlp</code>,
+daher wird eine reine Attention-Chroma-Datei in dieser Benennung als FLUX.1 installiert und patcht FLUX.1-Schichten derselben
+Form. Jeder nur bei Chroma vorkommende Name, etwa <code dir="auto">distilled_guidance_layer</code>, hält die Datei fern; Chroma-Dateien in der Benennung von Black Forest
+Labs bleiben unerkannt.</li>
+<li><strong>Wan-Bild-zu-Video-Cross-Attention.</strong> <code dir="auto">attn2.add_k_proj</code> und <code dir="auto">attn2.add_v_proj</code> liegen außerhalb der Modulmengen, die
+sowohl dieses Layout als auch das kohya-Layout abdecken, daher wird eine Datei, die sie trainiert, nicht identifiziert.</li>
+</ul>
+<p>Für SD 1.x / 2.x und FLUX.2 dürfen LyCORIS-LoKr-Dateien jeden der beiden Kronecker-Operanden vollständig oder als
+faktorisiertes <code dir="auto">_a</code>-/<code dir="auto">_b</code>-Paar speichern. FLUX.2 akzeptiert außerdem LoHA-Dateien in denselben BFL- und kohya-Layouts.</p>
+<p>BFL- und kohya-DoRA-Adapter für FLUX.2 auf fusionierten Bild-/Text-QKV-Projektionen unterstützen Magnituden entlang der Eingabe- und der Ausgabeachse.
+DoRA entlang der Ausgabeachse funktioniert auch auf unterstützten FLUX.2-int8-Checkpoints. Die Normalisierung
+entlang der Eingabeachse verwendet alle Q-, K- und V-Zeilen gemeinsam und erfordert gewöhnliche Gleitkommagewichte, einschließlich
+nativer FP8-Speicherung; bei gepackten Modulen und GGUF/SDNQ-Tensor-Unterklassen wird die fusionierte Gruppe mit einer
+Warnung übersprungen, während die übrigen unterstützten Schichten des Adapters angewendet werden. Siehe die
+<a href="/de/users-guide/models/local-models/flux-2/#lora">LoRA-Hinweise zu FLUX.2</a>.</p>
+<p>Qwen-Image-LoRAs sowie LoKR- und LoHA-Dateien werden auch im <code dir="auto">diffusion_model.</code>-Schlüssellayout von ComfyUI, als rohe PEFT-Adapter
+(<code dir="auto">base_model.model.</code>) und in den Layouts LyCORIS <code dir="auto">lycoris_transformer_blocks_…</code> und ai-toolkit
+<code dir="auto">lora_transformer_transformer_blocks_…</code> geladen, wenn sie die Modulations- oder MLP-Schichten der Blöcke trainieren; siehe die
+<a href="/de/users-guide/models/local-models/qwen-image/#lora">Familienseite</a>.</p>
+<p>Krea-2-LoRAs werden auch im <code dir="auto">diffusion_model.</code>-Layout von ComfyUI geladen, einschließlich vollständiger (<code dir="auto">diff</code>) Schichten und
+<code dir="auto">diff_b</code>-Bias-Deltas, sowie im PEFT-Layout des fal-Trainers (<code dir="auto">base_model.model.</code> gefolgt von den nativen Modulnamen); siehe die
+<a href="/de/users-guide/models/local-models/krea-2/#lora">Familienseite</a>.</p>
+<p>Qwen-Image-LoRAs patchen außerdem den Qwen2.5-VL-Encoder, wenn die Datei Text-Encoder-Schichten enthält; siehe dieselbe Seite.</p>
+<p>Eine Krea-2 Control LoRA ist eine <code dir="auto">.safetensors</code>-Datei im Layout von
+<a href="https://github.com/Tanmaypatil123/Krea-2-controlnet">Krea-2-controlnet</a>: native Block-LoRAs, geschrieben als
+<code dir="auto">blocks.N.&#x3C;module>.A</code> / <code dir="auto">.B</code> auf den Attention- und MLP-Linears, plus eine Eingabeprojektion <code dir="auto">first.weight</code> / <code dir="auto">first.bias</code>,
+die 128 Features, die doppelte Latent-Breite von Krea-2, in den 6144 breiten Hidden State von Krea-2 überführt. Sie wird als <strong>Control
+LoRA</strong> für Krea-2 installiert; eine Datei mit einem anderen Schlüssel, einem ungepaarten <code dir="auto">.A</code> oder <code dir="auto">.B</code> oder einer fehlenden oder anders geformten
+Projektion wird nicht als solche erkannt. Siehe die <a href="/de/users-guide/models/local-models/krea-2/#control-lora">Familienseite</a>.</p>
+<p>Bei Z-Image, Qwen-Image, Anima und MOSS-Image wird DoRA im <code dir="auto">lora_A</code>/<code dir="auto">lora_B</code>-Layout (<code dir="auto">dora_scale</code>, PEFT
+<code dir="auto">lora_magnitude_vector</code>, ai-toolkit <code dir="auto">.magnitude</code>) mit seiner Magnitude angewendet. DoRA funktioniert überall, wo das Transformer-Gewicht dequantisiert werden kann (GGUF, SDNQ, int8/int4-convrot, nvfp4, fp8), aber nicht
+auf bitsandbytes-NF4/LLM.int8-Basen.</p>
+<p>Die Diffusers-PEFT-LoRAs von Anima teilen ihre Schichtnamen mit anderen Transformern (LTX-2, LTX-Video, CogView4, PixArt,
+Sana und andere). Eine Datei, deren Attention-Breiten nicht denen von Anima entsprechen, wird nicht als Anima erkannt. Passt keine andere unterstützte
+Modellfamilie, wird sie als unbekanntes Modell installiert. LTX-Video-LoRAs ohne Key- und Value-Schichten der Cross-Attention
+haben die Breiten von Anima und werden trotzdem als Anima installiert; siehe die <a href="/de/users-guide/models/local-models/anima/#lora">Familienseite</a>.</p>
+<p><a href="/de/users-guide/image-generation/advanced-topics/pid-decode/">PiD-Decoder</a> werden für FLUX.1, FLUX.2, SD 3, SDXL und
+Qwen-Image geladen (v1 und v1.5, bf16- und int8-Builds). FLUX.3 und MOSS-Image verwenden die FLUX.2-Decoder.</p></div><script type="module">var e=e=>{if(e.scrollWidth>e.clientWidth){e.tabIndex=0,e.setAttribute(`role`,`region`);let t=e.closest(`[data-table-label]`);e.setAttribute(`aria-label`,e.dataset.label||t.dataset.tableLabel)}else e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`)},t=[...document.querySelectorAll(`.table-scroll`)],n=new ResizeObserver(t=>{for(let n of t)e(n.target.closest(`.table-scroll`))});for(let e of t){n.observe(e);let t=e.querySelector(`table`);t&&n.observe(t)}</script><footer class="docs-footer astro-jcegb7pj"><div class="tools lg:sl-hidden astro-jcegb7pj"><div class="page-tools astro-52a75vey"><docs-page-actions class="page-actions astro-zsnqnkft" data-markdown-href="/de/users-guide/models/model-format-support/index.md" data-i18n="{&quot;copy&quot;:&quot;Seite kopieren&quot;,&quot;copied&quot;:&quot;Kopiert&quot;,&quot;copiedStatus&quot;:&quot;Seite als Markdown kopiert.&quot;,&quot;copyFailed&quot;:&quot;Kopieren fehlgeschlagen&quot;,&quot;copyFailedStatus&quot;:&quot;Die Seite konnte nicht kopiert werden.&quot;}"><div class="buttons astro-zsnqnkft"><button type="button" class="copy docs-button docs-button--secondary astro-zsnqnkft"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy astro-zsnqnkft" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span data-label class="astro-zsnqnkft">Seite kopieren</span></button><button type="button" class="toggle docs-button docs-button--secondary docs-button--icon astro-zsnqnkft" aria-expanded="false" aria-controls="docs-page-actions-menu-footer" aria-label="Weitere Seitenaktionen"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down astro-zsnqnkft" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><ul id="docs-page-actions-menu-footer" class="menu docs-popup astro-zsnqnkft" hidden><li class="astro-zsnqnkft"><a href="/de/users-guide/models/model-format-support/index.md" target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">Als Markdown anzeigen<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li class="astro-zsnqnkft"><a href="https://chatgpt.com/?q=Lies%20https%3A%2F%2Finvoke.ai%2Fde%2Fusers-guide%2Fmodels%2Fmodel-format-support%2F%2C%20damit%20ich%20Fragen%20dazu%20stellen%20kann." target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">In ChatGPT öffnen<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li class="astro-zsnqnkft"><a href="https://claude.ai/new?q=Lies%20https%3A%2F%2Finvoke.ai%2Fde%2Fusers-guide%2Fmodels%2Fmodel-format-support%2F%2C%20damit%20ich%20Fragen%20dazu%20stellen%20kann." target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">In Claude öffnen<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul><span class="sr-only astro-zsnqnkft" role="status"></span></docs-page-actions><docs-page-feedback class="feedback astro-utxxypyg"><div class="question astro-utxxypyg" role="group" aria-labelledby="docs-feedback-label-footer"><p id="docs-feedback-label-footer" class="astro-utxxypyg">War diese Seite hilfreich?</p><div class="answers astro-utxxypyg"><button type="button" class="docs-button docs-button--secondary astro-utxxypyg" data-helpful="yes"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up astro-utxxypyg" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path><path d="M7 10v12"></path></svg>Ja</button><button type="button" class="docs-button docs-button--secondary astro-utxxypyg" data-helpful="no"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down astro-utxxypyg" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path><path d="M17 14V2"></path></svg>Nein</button></div></div><div class="thanks astro-utxxypyg" tabindex="-1" hidden><p class="astro-utxxypyg">Vielen Dank für Ihr Feedback.</p><p data-unhelpful hidden class="astro-utxxypyg">Sagen Sie uns, was gefehlt hat oder falsch war: <a href="https://github.com/invoke-ai/InvokeAI/issues/new?template=DOCS_ISSUE.yml&amp;title=%5Bdocs%5D%3A+Unterst%C3%BCtzte+Modellformate&amp;page=https%3A%2F%2Finvoke.ai%2Fde%2Fusers-guide%2Fmodels%2Fmodel-format-support%2F" class="astro-utxxypyg">Problem melden</a></p></div></docs-page-feedback><div class="meta astro-52a75vey"><div class="page-meta astro-6l7e7ffm"><a href="https://github.com/invoke-ai/InvokeAI/edit/main/docs/src/content/docs/de/Users%20Guide/03.Models/03.model-format-support.mdx" class="print:hidden astro-6l7e7ffm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil astro-6l7e7ffm" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>Seite bearbeiten</a><a href="https://github.com/invoke-ai/InvokeAI/issues/new?template=DOCS_ISSUE.yml&amp;title=%5Bdocs%5D%3A+Unterst%C3%BCtzte+Modellformate&amp;page=https%3A%2F%2Finvoke.ai%2Fde%2Fusers-guide%2Fmodels%2Fmodel-format-support%2F" class="print:hidden astro-6l7e7ffm"><svg aria-hidden="true" class="astro-6l7e7ffm astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 14px;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>Problem melden</a><p class="astro-6l7e7ffm">Aktualisiert am <time datetime="2026-11-18T00:00:00.000Z" class="astro-6l7e7ffm">18.11.2026</time></p></div></div></div></div><div class="pagination-links print:hidden astro-rjvyqigx" dir="ltr"><a class="docs-link-card astro-rjvyqigx" href="/de/users-guide/models/model-families/" rel="prev"><span class="label docs-link-card__description astro-rjvyqigx"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left docs-link-card__icon astro-rjvyqigx" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>Vorherige Seite</span><span class="docs-link-card__title astro-rjvyqigx">Modellformate und -familien</span></a><a class="docs-link-card astro-rjvyqigx" href="/de/users-guide/models/local-models/anima/" rel="next"><span class="label docs-link-card__description astro-rjvyqigx">Nächste Seite<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right docs-link-card__icon astro-rjvyqigx" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><span class="docs-link-card__title astro-rjvyqigx">Anima</span></a></div><div class="bottom astro-jcegb7pj"><p class="astro-jcegb7pj">Diese Website wurde von <a href="https://aetherfox.studio" target="_blank" rel="noreferrer noopener" class="astro-jcegb7pj">Aether Fox Studio</a> gestaltet und entwickelt.</p><ul class="social astro-jcegb7pj"><li class="astro-jcegb7pj"><a href="/showcase/" class="astro-jcegb7pj"><svg aria-hidden="true" class="astro-jcegb7pj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 16px;"><path d="M22 9.67a1 1 0 0 0-.86-.67l-5.69-.83L12.9 3a1 1 0 0 0-1.8 0L8.55 8.16 2.86 9a1 1 0 0 0-.81.68 1 1 0 0 0 .25 1l4.13 4-1 5.68a1 1 0 0 0 1.45 1.07L12 18.76l5.1 2.68c.14.08.3.12.46.12a1 1 0 0 0 .99-1.19l-1-5.68 4.13-4A1 1 0 0 0 22 9.67Zm-6.15 4a1 1 0 0 0-.29.89l.72 4.19-3.76-2a1 1 0 0 0-.94 0l-3.76 2 .72-4.19a1 1 0 0 0-.29-.89l-3-3 4.21-.61a1 1 0 0 0 .76-.55L12 5.7l1.88 3.82a1 1 0 0 0 .76.55l4.21.61-3 2.99Z"/></svg>Showcase</a></li><li class="astro-jcegb7pj"><a href="https://github.com/invoke-ai/InvokeAI" rel="me" class="astro-jcegb7pj"><svg aria-hidden="true" class="astro-jcegb7pj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 16px;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>GitHub</a></li><li class="astro-jcegb7pj"><a href="https://discord.gg/ZmtBAhwWhy" rel="me" class="astro-jcegb7pj"><svg aria-hidden="true" class="astro-jcegb7pj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 16px;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg>Discord</a></li><li class="astro-jcegb7pj"><a href="https://www.youtube.com/@invokeai" rel="me" class="astro-jcegb7pj"><svg aria-hidden="true" class="astro-jcegb7pj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 16px;"><path d="M23.5 6.2A3 3 0 0 0 21.4 4c-1.9-.5-9.4-.5-9.4-.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3C0 8 0 12 0 12s0 4 .5 5.8A3 3 0 0 0 2.6 20c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2c.5-2 .5-5.9.5-5.9s0-4-.5-5.8zm-14 9.4V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a></li></ul></div></footer></div></div></main></div></div></div></div></body></html>
