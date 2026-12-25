@@ -1,0 +1,19 @@
+# Workflows
+
+A workflow stores an editable graph, including node positions, notes and a form. Running it produces a separate graph of executable invocations and the edges that pass outputs to inputs. For a walkthrough of the editor, see [Workflows](/users-guide/workflows/introduction/).
+
+The paths below are relative to `invokeai/frontend/web/src/features/workflow/`.
+
+## Editing a workflow
+
+The editor builds invocation nodes from templates derived from the backend's OpenAPI schema in `data/templates.ts`. The templates describe the input and output fields available on each node.
+
+In `core/document.ts`, `projectGraphReducer` applies edits to the project's graph. The connection checks in `core/validation.ts` use field types and graph structure to decide which handles can connect. When an invocation changes, `getNodeUpdateStatus` compares a saved node to its installed template and `updateWorkflowNodes` updates compatible nodes.
+
+## Loading and saving
+
+`parseWorkflowJson` in `core/workflowJson.ts` validates imported JSON and returns the document and any load warnings. It also handles older workflows, for example by turning a list of exposed fields into form elements. `serializeWorkflowJson` writes the portable workflow format. For the project archive that holds the entire workspace, see [Project Files](/development/front-end/project-files/).
+
+## Running a workflow
+
+In `core/buildGraph.ts`, `getProjectGraphReadiness` reports problems that prevent execution. `compileProjectGraph` builds the invocation graph, and `planWorkflowSubmission` prepares the submission, including seed assignments. The tests beside each module cover the corresponding behavior.
