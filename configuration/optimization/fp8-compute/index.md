@@ -1,0 +1,89 @@
+# FP8 Compute
+
+The per-model [Weight Storage](/configuration/optimization/fp8-storage/) choice controls which representation is
+installed. `fp8_compute` is a separate global setting, defaulting to `false`, that requests FP8 matmul for eligible FP8
+weights already retained by the loader. It does not convert dense weights. On loaders with the Weight Storage selector it
+does not choose what is retained either; on other FP8 loaders it also decides whether a published FP8 checkpoint stays
+packed, as described under
+[Checkpoints that are already FP8](/configuration/optimization/fp8-storage/#checkpoints-that-are-already-fp8).
+
+It applies to supported published FP8 layers and eligible weights stored as scaled FP8. With the switch off, retained
+FP8 weights use the decoded path. With it on, qualified layers can run on FP8 tensor cores. ComfyUI's int8 builds have
+a counterpart of their own,
+[int8 Compute](/configuration/optimization/int8-compute/).
+
+## Requirements
+
+- **A device and build that pass the FP8 matrix-multiplication check.** The supported hardware and runtime combination
+  is verified at use time; unsupported devices take the decoded path.
+- **A model whose weights are stored in fp8**: plain fp8 or scaled fp8. MXFP8 checkpoints are unpacked at load and
+  never run on the FP8 tensor cores.
+
+InvokeAI checks the device by running a small FP8 matrix multiplication rather than relying only on its name. The
+check runs once per device and the answer is cached. On loaders without the Weight Storage selector it runs during the
+model load, and a check that could not be carried out is tried again on the next load. On loaders with the selector it
+first runs at the first FP8 layer call and can delay that first use. A failed check or ineligible layer uses the decoded path. Hardware coverage beyond tested configurations is not implied by a
+passing software check.
+
+## Turning it on
+
+Set it in your [`invokeai.yaml`](/configuration/invokeai-yaml/) and restart InvokeAI:
+
+```yaml
+fp8_compute: true
+```
+
+The model's load line then reports the layers it kept, for example
+`Ideogram 4: kept 208 layer(s) in fp8 (scaled fp8 checkpoint, kept for fp8_compute, so eligible layers can run on the fp8 tensor cores)`.
+When legacy FP8 Storage keeps the weights instead, the reason reads `FP8 Storage, dequantized per forward`. With neither
+switch on, there is no such line: the weights are folded to the compute dtype at load. Loaders with the Weight Storage
+selector give the reason as `<choice> selection preserved published FP8 storage; fp8_compute selects execution
+independently`. FP8 loads log no separate compute report; see [Reading the load log](/configuration/optimization/fp8-storage/#reading-the-load-log).
+
+:::danger[The same seed only reproduces the same image if the model is fully in VRAM]
+FP8 math only happens for the parts of the model that are on the GPU. Anything still in system RAM takes the normal
+path instead, which gives slightly different numbers, and *which* parts that affects depends on how much of the model
+happened to fit at that moment, which changes from run to run.
+
+Measured on a 24GB card with a ~12GB model at 88–95% loaded, two runs with an identical seed and identical settings
+differed in **98.7% of all pixels**. With the model fully loaded, repeated runs came out **identical**.
+
+For repeatable output, check the model's load line in the log for `VRAM: … (100.0%)`. If it is below that, free up
+VRAM (lower the resolution, load fewer models at once, use a smaller text encoder) or set
+`enable_partial_loading: false`.
+:::
+
+Keeping the whole model on the GPU pays off in speed as well: on the same 24GB card, streaming the last 5–12% of the
+model over PCIe cost **47% more time per step** (1.03 → 1.51 s/it at 1024², 8 steps).
+
+Images also differ from those made without `fp8_compute` at the same seed, because the inputs of each layer are
+quantized to FP8 too.
+
+FP8 matmul activation normalization now keeps FP16 and BF16 inputs in FP32 through scaling and clamping. Results from
+plain and scaled FP8 checkpoints may therefore change at the same seed compared with earlier InvokeAI versions,
+especially for very small activations.
+
+Activation scales span the logical input, so other items in a batch can change a sample's result. Calibrated scales do
+not adapt to LoRAs and can clip. See
+[Weight Storage](/configuration/optimization/fp8-storage/) and
+[Scales, adapters, and batches](/configuration/optimization/nvfp4-compute/#scales-adapters-and-batches).
+
+Performance and reproducibility figures on this page describe the specific hardware and model cases stated beside
+them. They are not guarantees for other GPUs, drivers, PyTorch builds, models or batch sizes. FP8 compute with a saved
+scaled FP8 Krea-2 Turbo copy on a GB10 was slower than BF16 in the one measured case; see
+[Measured configurations](/configuration/optimization/fp8-storage/#measured-configurations).
+
+## When the model asks for full precision
+
+Some FP8 checkpoints mark layers that should not use FP8 math (`full_precision_matrix_mult`). InvokeAI follows those
+marks by default, so those layers run the slower way; on a model that marks many layers, that can eat most of the
+speedup. The setting defaults to `true` and affects FP8 only. INT8 and NVFP4 always keep a layer marked
+`full_precision_matrix_mult` on the decoded path.
+
+```yaml
+fp8_compute_full_precision_hints: false
+```
+
+ignores the marks and runs every quantized layer on the FP8 tensor cores. It is faster, but it overrides the model
+author's judgement about which layers are sensitive: compare a few images before keeping it. It has no effect unless
+`fp8_compute` is on.

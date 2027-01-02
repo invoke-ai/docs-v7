@@ -1,0 +1,1004 @@
+<!DOCTYPE html><html lang="hi" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-l37l4sch"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Qualify Triton NVFP4 | InvokeAI Documentation</title><link rel="canonical" href="https://invoke.ai/development/guides/qualify-nvfp4-triton/"/><link rel="sitemap" href="/sitemap-index.xml"/><script async src="https://plausible.tracking.events/js/pa-BHcumuOemKz4XIQeWkTn4.js"></script><script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.2"/><meta name="generator" content="Starlight v0.42.7"/><meta property="og:title" content="Qualify Triton NVFP4"/><meta property="og:type" content="article"/><meta property="og:url" content="https://invoke.ai/hi/development/guides/qualify-nvfp4-triton/"/><meta property="og:locale" content="hi"/><meta property="og:description" content="Compare the experimental Triton native NVFP4 strategy with the protected PyTorch strategy."/><meta property="og:site_name" content="InvokeAI Documentation"/><meta name="description" content="Compare the experimental Triton native NVFP4 strategy with the protected PyTorch strategy."/><meta property="og:image" content="https://invoke.ai/coverimage.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://invoke.ai/coverimage.png"/><meta name="docs-topic" content="developers" data-title="डेवलपर्स"/><script>
+  document.documentElement.dataset.theme = 'dark';
+</script><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/middleware.BrarnIPv.css"><style>@layer starlight.components{:root{--sl-badge-default-border:var(--sl-color-accent);--sl-badge-default-bg:var(--sl-color-accent-low);--sl-badge-default-text:#fff;--sl-badge-note-border:var(--sl-color-blue);--sl-badge-note-bg:var(--sl-color-blue-low);--sl-badge-note-text:#fff;--sl-badge-danger-border:var(--sl-color-red);--sl-badge-danger-bg:var(--sl-color-red-low);--sl-badge-danger-text:#fff;--sl-badge-success-border:var(--sl-color-green);--sl-badge-success-bg:var(--sl-color-green-low);--sl-badge-success-text:#fff;--sl-badge-caution-border:var(--sl-color-orange);--sl-badge-caution-bg:var(--sl-color-orange-low);--sl-badge-caution-text:#fff;--sl-badge-tip-border:var(--sl-color-purple);--sl-badge-tip-bg:var(--sl-color-purple-low);--sl-badge-tip-text:#fff}[data-theme=light]:root{--sl-badge-default-bg:var(--sl-color-accent-high);--sl-badge-note-bg:var(--sl-color-blue-high);--sl-badge-danger-bg:var(--sl-color-red-high);--sl-badge-success-bg:var(--sl-color-green-high);--sl-badge-caution-bg:var(--sl-color-orange-high);--sl-badge-tip-bg:var(--sl-color-purple-high)}.sl-badge:where(.astro-uilfdb55){border:1px solid var(--sl-color-border-badge);font-family:var(--sl-font-system-mono);color:var(--sl-color-text-badge);background-color:var(--sl-color-bg-badge);overflow-wrap:anywhere;border-radius:.25rem;line-height:normal;display:inline-block}.sidebar-content .sl-badge:where(.astro-uilfdb55){line-height:1;font-size:var(--sl-text-xs);padding:.125rem .375rem}.sidebar-content a[aria-current=page]>.sl-badge:where(.astro-uilfdb55){--sl-color-bg-badge:transparent;--sl-color-border-badge:currentColor;color:inherit}.default:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-default-bg);--sl-color-border-badge:var(--sl-badge-default-border);--sl-color-text-badge:var(--sl-badge-default-text)}.note:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-note-bg);--sl-color-border-badge:var(--sl-badge-note-border);--sl-color-text-badge:var(--sl-badge-note-text)}.danger:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-danger-bg);--sl-color-border-badge:var(--sl-badge-danger-border);--sl-color-text-badge:var(--sl-badge-danger-text)}.success:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-success-bg);--sl-color-border-badge:var(--sl-badge-success-border);--sl-color-text-badge:var(--sl-badge-success-text)}.tip:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-tip-bg);--sl-color-border-badge:var(--sl-badge-tip-border);--sl-color-text-badge:var(--sl-badge-tip-text)}.caution:where(.astro-uilfdb55){--sl-color-bg-badge:var(--sl-badge-caution-bg);--sl-color-border-badge:var(--sl-badge-caution-border);--sl-color-text-badge:var(--sl-badge-caution-text)}.small:where(.astro-uilfdb55){font-size:var(--sl-text-xs);padding:.125rem .25rem}.medium:where(.astro-uilfdb55){font-size:var(--sl-text-sm);padding:.175rem .35rem}.large:where(.astro-uilfdb55){font-size:var(--sl-text-base);padding:.225rem .45rem}.sl-markdown-content :is(h1,h2,h3,h4,h5,h6) .sl-badge:where(.astro-uilfdb55){vertical-align:middle}}
+@layer starlight.components{.card:where(.astro-w32babsa){--sl-card-border:var(--sl-color-purple);--sl-card-bg:var(--sl-color-purple-low);border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-black);flex-direction:column;gap:clamp(.5rem,.125rem + 1vw,1rem);padding:clamp(1rem,.125rem + 3vw,2.5rem)}.card:where(.astro-w32babsa):nth-child(4n+1){--sl-card-border:var(--sl-color-orange);--sl-card-bg:var(--sl-color-orange-low)}.card:where(.astro-w32babsa):nth-child(4n+3){--sl-card-border:var(--sl-color-green);--sl-card-bg:var(--sl-color-green-low)}.card:where(.astro-w32babsa):nth-child(4n+4){--sl-card-border:var(--sl-color-red);--sl-card-bg:var(--sl-color-red-low)}.card:where(.astro-w32babsa):nth-child(4n+5){--sl-card-border:var(--sl-color-blue);--sl-card-bg:var(--sl-color-blue-low)}.title:where(.astro-w32babsa){font-weight:600;font-size:var(--sl-text-h4);color:var(--sl-color-white);line-height:var(--sl-line-height-headings);align-items:center;gap:1rem}.card:where(.astro-w32babsa) .icon:where(.astro-w32babsa){border:1px solid var(--sl-card-border);background-color:var(--sl-card-bg);border-radius:.25rem;flex-shrink:0;padding:.2em}.card:where(.astro-w32babsa) .body:where(.astro-w32babsa){font-size:clamp(var(--sl-text-sm), calc(.5rem + 1vw), var(--sl-text-body));margin:0}}
+@layer starlight.components{.card-grid:where(.astro-fxrrbeuv){grid-template-columns:100%;gap:1rem;display:grid}.card-grid:where(.astro-fxrrbeuv)>*{margin-top:0!important}@media (width>=50rem){.card-grid:where(.astro-fxrrbeuv){grid-template-columns:1fr 1fr;gap:1.5rem}.stagger:where(.astro-fxrrbeuv){--stagger-height:5rem;padding-bottom:var(--stagger-height)}.stagger:where(.astro-fxrrbeuv)>:nth-child(2n){transform:translateY(var(--stagger-height))}}}
+@layer starlight.components{svg:where(.astro-h34usyis){color:var(--sl-icon-color);font-size:var(--sl-icon-size,1em);width:1em;height:1em;overflow:visible}}
+@layer starlight.components{starlight-tabs:where(.astro-ehqz4gzw){display:block}.tablist-wrapper:where(.astro-ehqz4gzw){overflow-x:auto}:where(.astro-ehqz4gzw)[role=tablist]{border-bottom:2px solid var(--sl-color-gray-5);padding:0;list-style:none;display:flex}.tab:where(.astro-ehqz4gzw){display:flex}.tab:where(.astro-ehqz4gzw)>:where(.astro-ehqz4gzw)[role=tab]{--sl-tab-color-border:var(--sl-color-gray-5);line-height:var(--sl-line-height-headings);box-shadow:0 2px 0 var(--sl-tab-color-border);color:var(--sl-color-gray-3);outline-offset:var(--sl-outline-offset-inside);overflow-wrap:initial;align-items:center;gap:.5rem;padding:.275rem 1.25rem;text-decoration:none;display:flex}.tab:where(.astro-ehqz4gzw) :where(.astro-ehqz4gzw)[role=tab][aria-selected=true]{--sl-tab-color-border:var(--sl-color-text-accent);color:var(--sl-color-white);font-weight:600}.tablist-wrapper:where(.astro-ehqz4gzw)~[role=tabpanel]{margin-top:1rem}}
+@layer starlight.components{.sl-link-card:where(.astro-ia53jsej){border:1px solid var(--sl-color-gray-5);box-shadow:var(--sl-shadow-sm);border-radius:.5rem;grid-template-columns:1fr auto;gap:.5rem;padding:1rem;display:grid;position:relative}a:where(.astro-ia53jsej){line-height:var(--sl-line-height-headings);text-decoration:none}a:where(.astro-ia53jsej):before{content:"";position:absolute;inset:0}.stack:where(.astro-ia53jsej){flex-direction:column;gap:.5rem}.title:where(.astro-ia53jsej){color:var(--sl-color-white);font-weight:600;font-size:var(--sl-text-lg)}.description:where(.astro-ia53jsej){color:var(--sl-color-gray-3);line-height:1.5}.icon:where(.astro-ia53jsej){color:var(--sl-color-gray-3)}.sl-link-card:where(.astro-ia53jsej):hover{background:var(--sl-color-gray-7,var(--sl-color-gray-6));border-color:var(--sl-color-gray-2)}.sl-link-card:where(.astro-ia53jsej):hover .icon:where(.astro-ia53jsej){color:var(--sl-color-white)}}
+@layer starlight.components{.sl-steps{--bullet-size:calc(var(--sl-line-height) * 1rem);--bullet-margin:.375rem;counter-reset:steps-counter var(--sl-steps-start,0);padding-inline-start:0;list-style:none}.sl-steps>li{counter-increment:steps-counter;padding-inline-start:calc(var(--bullet-size) + 1rem);min-height:calc(var(--bullet-size) + var(--bullet-margin));padding-bottom:1px;position:relative}.sl-steps>li+li{margin-top:0}.sl-steps>li:before{content:counter(steps-counter);top:0;width:var(--bullet-size);height:var(--bullet-size);line-height:var(--bullet-size);font-size:var(--sl-text-xs);text-align:center;color:var(--sl-color-white);background-color:var(--sl-color-gray-6);box-shadow:inset 0 0 0 1px var(--sl-color-gray-5);border-radius:99rem;font-weight:600;position:absolute;inset-inline-start:0}.sl-steps>li:after{--guide-width:1px;content:"";top:calc(var(--bullet-size) + var(--bullet-margin));bottom:var(--bullet-margin);width:var(--guide-width);background-color:var(--sl-color-hairline-light);position:absolute;inset-inline-start:calc((var(--bullet-size) - var(--guide-width)) / 2)}}@layer starlight.content{.sl-steps>li>:first-child{--lh:calc(1em * var(--sl-line-height));--shift-y:calc(.5 * (var(--bullet-size) - var(--lh)));transform:translateY(var(--shift-y));margin-bottom:var(--shift-y)}.sl-steps>li>:first-child:where(h1,h2,h3,h4,h5,h6){--lh:calc(1em * var(--sl-line-height-headings))}@supports (--prop:1lh){.sl-steps>li>:first-child{--lh:1lh}}}
+@layer starlight.components{starlight-file-tree:where(.astro-3jcnvmve){--x-space:1.5rem;--y-space:.125rem;--y-pad:0;border:1px solid var(--sl-color-gray-5);background-color:var(--sl-color-gray-6);font-size:var(--sl-text-xs);font-family:var(--__sl-font-mono);padding:1rem;display:block;overflow-x:auto}starlight-file-tree:where(.astro-3jcnvmve) .directory>details{padding:0;background:0 0;border:0;padding-inline-start:var(--x-space)}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary{padding:var(--y-pad) .625rem;color:var(--sl-color-white);border:0;max-width:100%;margin-inline-start:calc(-1 * var(--x-space));font-weight:400}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary::marker,starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary::-webkit-details-marker{color:var(--sl-color-gray-3)}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary:hover,starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary:hover .tree-icon{cursor:pointer;color:var(--sl-color-text-accent);fill:currentColor}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary:hover~ul{border-color:var(--sl-color-gray-4)}starlight-file-tree:where(.astro-3jcnvmve) .directory>details>summary:hover .highlight .tree-icon{color:var(--sl-color-text-invert);fill:currentColor}starlight-file-tree:where(.astro-3jcnvmve) ul{border-inline-start:1px solid var(--sl-color-gray-5);margin-inline-start:.5rem;padding:0;padding-inline-start:.125rem;list-style:none}starlight-file-tree:where(.astro-3jcnvmve)>ul{border:0;margin:0;padding:0}starlight-file-tree:where(.astro-3jcnvmve) li{margin:var(--y-space) 0;padding:var(--y-pad) 0}starlight-file-tree:where(.astro-3jcnvmve) .file{color:var(--sl-color-white);margin-inline-start:calc(var(--x-space) - .125rem)}starlight-file-tree:where(.astro-3jcnvmve) .tree-entry{flex-wrap:wrap;align-items:flex-start;max-width:calc(100% - 1rem);display:inline-flex}@media (width>=30em){starlight-file-tree:where(.astro-3jcnvmve) .tree-entry{flex-wrap:nowrap}}starlight-file-tree:where(.astro-3jcnvmve) .tree-entry>:first-child{flex-shrink:0}starlight-file-tree:where(.astro-3jcnvmve) .empty{color:var(--sl-color-gray-3);padding-inline-start:.375rem}starlight-file-tree:where(.astro-3jcnvmve) .comment{color:var(--sl-color-gray-3);min-width:12rem;max-width:24rem;padding-inline-start:1.625rem}starlight-file-tree:where(.astro-3jcnvmve) .highlight{color:var(--sl-color-text-invert);background-color:var(--sl-color-text-accent);border-radius:.25rem;padding-inline-end:.5rem;display:inline-block}starlight-file-tree:where(.astro-3jcnvmve) svg{fill:var(--sl-color-gray-3);vertical-align:middle;width:.875rem;height:.875rem;margin-inline:.25rem .375rem;display:inline;overflow:visible}starlight-file-tree:where(.astro-3jcnvmve) .highlight svg.tree-icon{fill:currentColor}}
+@layer starlight.components{.sl-link-button:where(.astro-3djcj2ca){font-size:var(--sl-text-sm);outline-offset:.25rem;border:1px solid #0000;border-radius:999rem;align-items:center;gap:.5em;padding:.4375rem 1.125rem;line-height:1.1875;text-decoration:none;display:inline-flex}.sl-link-button:where(.astro-3djcj2ca).primary{background:var(--sl-color-text-accent);border-color:var(--sl-color-text-accent);color:var(--sl-color-black)}.sl-link-button:where(.astro-3djcj2ca).primary:hover{color:var(--sl-color-black)}.sl-link-button:where(.astro-3djcj2ca).secondary{border-color:inherit;color:var(--sl-color-white)}.sl-link-button:where(.astro-3djcj2ca).minimal{color:var(--sl-color-white);padding-inline:0}.sl-link-button:where(.astro-3djcj2ca) svg{flex-shrink:0}@media (width>=50rem){.sl-link-button:where(.astro-3djcj2ca){font-size:var(--sl-text-base);padding:.9375rem 1.25rem}}.sl-markdown-content .sl-link-button:where(.astro-3djcj2ca){margin-inline-end:1rem}.sl-markdown-content .sl-link-button:where(.astro-3djcj2ca):not(:where(p *)){margin-block:1rem}}
+</style><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-l37l4sch"><a class="sl-skip-link astro-aa2esjsm" href="#_top">इसे छोड़कर कंटेंट पर जाएं</a><div class="page sl-flex astro-l7dgauyn"><header class="header astro-l7dgauyn"><div class="docs-header docs-header--has-language-menu astro-e55y2gh7"><a href="/hi/" class="home astro-e55y2gh7" aria-label="Invoke होम"><svg class="logomark astro-e55y2gh7" width="22" height="22" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M29.1951 10.6667H42V2H2V10.6667H14.8049L29.1951 33.3333H42V42H2V33.3333H14.8049" stroke-width="3.6" class="astro-e55y2gh7"></path></svg><span class="wordmark astro-e55y2gh7">Invoke</span></a><nav aria-label="साइट" class="astro-65g6sb6o main-nav main-nav--header main-nav--in-drawer-when-narrow"><ul class="docs-segment-tabs docs-segment-tabs--lg astro-65g6sb6o"><li class="astro-65g6sb6o"><a class="docs-segment-tab astro-65g6sb6o" href="/hi/start-here/installation/" aria-current="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-text astro-65g6sb6o" aria-hidden="true"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></svg>दस्तावेज़</a></li><li class="astro-65g6sb6o"><a class="docs-segment-tab astro-65g6sb6o" href="/showcase/"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-images astro-65g6sb6o" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg>शोकेस</a></li></ul></nav><div class="search print:hidden astro-e55y2gh7"><docs-search data-i18n="{&quot;topicTitles&quot;:[[&quot;get-started&quot;,&quot;शुरुआत करें&quot;],[&quot;guide&quot;,&quot;गाइड&quot;],[&quot;models&quot;,&quot;मॉडल&quot;],[&quot;configure&quot;,&quot;कॉन्फ़िगर और डिप्लॉय&quot;],[&quot;developers&quot;,&quot;डेवलपर्स&quot;],[&quot;contribute&quot;,&quot;योगदान दें&quot;],[&quot;troubleshooting&quot;,&quot;समस्या निवारण&quot;],[&quot;releases&quot;,&quot;रिलीज़&quot;]],&quot;otherPages&quot;:&quot;अन्य पेज&quot;,&quot;recent&quot;:&quot;हाल की खोजें&quot;,&quot;settingsGroup&quot;:&quot;सेटिंग्स · invokeai.yaml&quot;,&quot;settingDefault&quot;:&quot;डिफ़ॉल्ट {{value}}&quot;,&quot;loadError&quot;:&quot;खोज लोड नहीं हो सकी। अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करें।&quot;,&quot;devNotice&quot;:&quot;खोज केवल उत्पादन बिल्ड में उपलब्ध है। \nस्थानीय स्तर पर परीक्षण करने के लिए साइट बनाए और उसका पूर्वावलोकन करने का प्रयास करें।&quot;,&quot;searchingIn&quot;:&quot;{{topic}} में खोजा जा रहा है&quot;,&quot;searchingAll&quot;:&quot;सभी docs में खोजा जा रहा है&quot;,&quot;scopeChangeStatus&quot;:&quot;{{scope}}: {{results}}&quot;,&quot;noResults&quot;:&quot;“{{query}}” के लिए कोई परिणाम नहीं। कम या अलग शब्द आज़माएँ।&quot;,&quot;noResultsInTopic&quot;:&quot;{{topic}} में “{{query}}” के लिए कोई परिणाम नहीं।&quot;,&quot;resultCount&quot;:{&quot;one&quot;:&quot;{{count}} परिणाम&quot;,&quot;other&quot;:&quot;{{count}} परिणाम&quot;},&quot;moreInAllDocs&quot;:{&quot;one&quot;:&quot;सभी docs में {{count}} और परिणाम&quot;,&quot;other&quot;:&quot;सभी docs में {{count}} और परिणाम&quot;},&quot;showInAllDocs&quot;:{&quot;one&quot;:&quot;सभी docs में {{count}} परिणाम दिखाएँ&quot;,&quot;other&quot;:&quot;सभी docs में {{count}} परिणाम दिखाएँ&quot;}}" data-locale="hi" class="astro-of4el3ka"><button type="button" class="trigger astro-of4el3ka" aria-label="docs में खोजें" aria-haspopup="dialog" aria-keyshortcuts="Control+K /"><svg class="trigger__icon astro-of4el3ka" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" class="astro-of4el3ka"></circle><path d="m20 20-3.5-3.5" class="astro-of4el3ka"></path></svg><span class="trigger__label astro-of4el3ka" aria-hidden="true">docs में खोजें</span><kbd class="trigger__shortcut astro-of4el3ka" aria-hidden="true" style="display: none;"><kbd class="astro-of4el3ka">Ctrl</kbd><kbd class="astro-of4el3ka">K</kbd></kbd></button><dialog class="modal astro-of4el3ka" aria-label="docs में खोजें"><div class="field astro-of4el3ka"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="astro-of4el3ka"><circle cx="11" cy="11" r="7" class="astro-of4el3ka"></circle><path d="m20 20-3.5-3.5" class="astro-of4el3ka"></path></svg><input type="text" role="combobox" aria-label="docs में खोजें" aria-autocomplete="list" aria-controls="docs-search-results" aria-expanded="false" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="docs, सेटिंग्स, hotkeys, models खोजें…" class="astro-of4el3ka"><kbd class="field__esc astro-of4el3ka" aria-hidden="true">esc</kbd><button type="button" class="field__cancel astro-of4el3ka">रद्द करे</button></div><div class="scopes astro-of4el3ka" role="group" aria-label="खोज का दायरा"><span class="scopes__label astro-of4el3ka" aria-hidden="true">इसमें</span><div class="docs-segment-tabs astro-of4el3ka"><button type="button" class="chip docs-segment-tab astro-of4el3ka" data-scope="topic" aria-pressed="false" hidden></button><button type="button" class="chip docs-segment-tab astro-of4el3ka" data-scope="all" aria-pressed="true">सभी docs</button></div></div><div class="body astro-of4el3ka"><div class="results astro-of4el3ka" id="docs-search-results" role="listbox" aria-label="खोज परिणाम"></div><p class="notice astro-of4el3ka" hidden></p><button type="button" class="widen astro-of4el3ka" hidden></button></div><div class="hints astro-of4el3ka" aria-hidden="true"><span class="astro-of4el3ka"><kbd class="astro-of4el3ka">↑</kbd><kbd class="astro-of4el3ka">↓</kbd> खिसकाएँ</span><span class="astro-of4el3ka"><kbd class="astro-of4el3ka">↵</kbd> खोलें</span><span class="hints__credit astro-of4el3ka">Pagefind द्वारा खोज</span></div><p class="sr-only astro-of4el3ka" role="status"></p></dialog></docs-search><script>
+  (() => {
+    const trigger = document.querySelector('docs-search .trigger');
+    const shortcut = trigger?.querySelector('.trigger__shortcut');
+    if (!trigger || !(shortcut instanceof HTMLElement)) return;
+    if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+      shortcut.firstElementChild.textContent = '⌘';
+      trigger.setAttribute('aria-keyshortcuts', 'Meta+K /');
+    }
+    shortcut.style.display = '';
+  })();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.b7bVaS4g.js"></script></div><div class="actions print:hidden astro-e55y2gh7"><div class="language-menu language-menu--in-drawer-when-narrow astro-kuxqnjzw"><docs-link-menu class="link-menu astro-toiea27b"><button type="button" class="trigger docs-button docs-button--secondary docs-button--lg trigger--icon-when-narrow astro-toiea27b" aria-expanded="false" aria-controls="docs-language-menu-header" aria-label="भाषा चुने: HI (हिन्दी)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages astro-kuxqnjzw" aria-hidden="true" slot="icon"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><span class="trigger__label astro-toiea27b">HI</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down trigger__chevron astro-toiea27b" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul id="docs-language-menu-header" class="popup docs-popup astro-toiea27b" hidden><li class="astro-toiea27b"><a href="/development/guides/qualify-nvfp4-triton/" hreflang="en" class="astro-toiea27b"><span class="label astro-toiea27b" lang="en">English</span></a></li><li class="astro-toiea27b"><a href="/de/development/guides/qualify-nvfp4-triton/" hreflang="de" class="astro-toiea27b"><span class="label astro-toiea27b" lang="de">Deutsch</span></a></li><li class="astro-toiea27b"><a href="/es/development/guides/qualify-nvfp4-triton/" hreflang="es" class="astro-toiea27b"><span class="label astro-toiea27b" lang="es">Español</span></a></li><li class="astro-toiea27b"><a href="/hi/development/guides/qualify-nvfp4-triton/" hreflang="hi" aria-current="true" class="astro-toiea27b"><span class="label astro-toiea27b" lang="hi">हिन्दी</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check check astro-toiea27b" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></a></li></ul></docs-link-menu><script type="module" src="/_astro/LinkMenu.astro_astro_type_script_index_0_lang.BPC0xRSt.js"></script></div><div class="version astro-e55y2gh7"><docs-link-menu class="link-menu astro-toiea27b"><button type="button" class="trigger docs-button docs-button--secondary docs-button--lg astro-toiea27b" aria-expanded="false" aria-controls="docs-version-menu-list" aria-label="Docs संस्करण: v7"><span class="trigger__label astro-toiea27b">v7</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down trigger__chevron astro-toiea27b" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul id="docs-version-menu-list" class="popup docs-popup astro-toiea27b" hidden><li class="astro-toiea27b"><a href="/hi/" aria-current="true" class="astro-toiea27b"><span class="label astro-toiea27b">v7</span><span class="note astro-toiea27b">वर्तमान</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check check astro-toiea27b" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></a></li><li class="astro-toiea27b"><a href="https://v6.invoke.ai/" class="astro-toiea27b"><span class="label astro-toiea27b">v6</span><span class="note astro-toiea27b">पिछली रिलीज़</span></a></li></ul></docs-link-menu></div><a class="social docs-button docs-button--ghost docs-button--icon docs-button--lg astro-e55y2gh7" href="https://github.com/invoke-ai/InvokeAI" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" class="astro-e55y2gh7 astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 18px;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a class="social docs-button docs-button--ghost docs-button--icon docs-button--lg astro-e55y2gh7" href="https://discord.gg/ZmtBAhwWhy" aria-label="Discord" title="Discord"><svg aria-hidden="true" class="astro-e55y2gh7 astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 18px;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg></a><a class="download docs-button docs-button--primary docs-button--lg astro-e55y2gh7" href="/download/"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download astro-e55y2gh7" aria-hidden="true"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg><span class="download__label astro-e55y2gh7">डाउनलोड</span></a></div></div></header><nav class="sidebar print:hidden astro-l7dgauyn" aria-label="मुख्य"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-ujhdrwqj"><svg aria-hidden="true" class="open-menu astro-ujhdrwqj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-ujhdrwqj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-ujhdrwqj">मेन्यू</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module" src="/_astro/TopicSwitcher.astro_astro_type_script_index_0_lang.Bsk-2BTn.js"></script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-l7dgauyn"><div class="sidebar-content sl-flex astro-l7dgauyn"><div class="md:sl-hidden astro-3a4ksqe6"><div class="astro-65g6sb6o main-nav main-nav--drawer"><ul class="docs-segment-tabs docs-segment-tabs--lg astro-65g6sb6o"><li class="astro-65g6sb6o"><a class="docs-segment-tab astro-65g6sb6o" href="/hi/start-here/installation/" aria-current="true"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-text astro-65g6sb6o" aria-hidden="true"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></svg>दस्तावेज़</a></li><li class="astro-65g6sb6o"><a class="docs-segment-tab astro-65g6sb6o" href="/showcase/"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-images astro-65g6sb6o" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"></path><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"></path><circle cx="13" cy="7" r="1" fill="currentColor"></circle><rect x="8" y="2" width="14" height="14" rx="2"></rect></svg>शोकेस</a></li></ul></div></div><docs-topic-switcher class="topic-switcher astro-quf2n7km"><button type="button" class="trigger astro-quf2n7km" aria-expanded="false" aria-controls="docs-topic-switcher-popup" aria-haspopup="dialog" aria-label="विषय: डेवलपर्स। विषय बदलें"><span class="tile tile--selected astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml lucide-code-2 astro-quf2n7km" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">डेवलपर्स</span><span class="description astro-quf2n7km">आर्किटेक्चर, nodes, APIs</span></span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down chevrons astro-quf2n7km" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg></button><div id="docs-topic-switcher-popup" class="popup docs-popup astro-quf2n7km" role="dialog" aria-label="docs का कोई विषय चुनें" hidden><div class="filter astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search astro-quf2n7km" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="text" role="combobox" aria-label="विषय फ़िल्टर करें" aria-controls="docs-topic-switcher-list" aria-expanded="true" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="विषय फ़िल्टर करें" class="astro-quf2n7km"></div><div id="docs-topic-switcher-list" class="list astro-quf2n7km" role="listbox" aria-label="विषय"><div class="group astro-quf2n7km" role="group" aria-labelledby="docs-topic-group-use"><div class="group-label docs-eyebrow astro-quf2n7km" id="docs-topic-group-use">उपयोग करें</div><a id="docs-topic-option-get-started" class="option astro-quf2n7km" role="option" href="/hi/start-here/installation/" tabindex="-1" aria-selected="false" data-filter-text="शुरुआत करें इंस्टॉल, आवश्यकताएँ, अपग्रेड"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rocket astro-quf2n7km" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"></path><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">शुरुआत करें</span><span class="description astro-quf2n7km">इंस्टॉल, आवश्यकताएँ, अपग्रेड</span></span></a><a id="docs-topic-option-guide" class="option astro-quf2n7km" role="option" href="/hi/users-guide/workbench/introduction/" tabindex="-1" aria-selected="false" data-filter-text="गाइड workbench, canvas, gallery और workflows"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open astro-quf2n7km" aria-hidden="true"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">गाइड</span><span class="description astro-quf2n7km">Workbench, Canvas, Gallery और Workflows</span></span></a><a id="docs-topic-option-models" class="option astro-quf2n7km" role="option" href="/hi/users-guide/models/introduction/" tabindex="-1" aria-selected="false" data-filter-text="मॉडल मॉडल परिवार, इंस्टॉलेशन और प्रदाता"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-box astro-quf2n7km" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">मॉडल</span><span class="description astro-quf2n7km">मॉडल परिवार, इंस्टॉलेशन और प्रदाता</span></span></a></div><div class="group astro-quf2n7km" role="group" aria-labelledby="docs-topic-group-run"><div class="group-label docs-eyebrow astro-quf2n7km" id="docs-topic-group-run">चलाएँ</div><a id="docs-topic-option-configure" class="option astro-quf2n7km" role="option" href="/hi/configuration/invokeai-yaml/" tabindex="-1" aria-selected="false" data-filter-text="कॉन्फ़िगर और डिप्लॉय invokeai.yaml, docker और मल्टी-यूज़र मोड"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings astro-quf2n7km" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">कॉन्फ़िगर और डिप्लॉय</span><span class="description astro-quf2n7km">invokeai.yaml, Docker और मल्टी-यूज़र मोड</span></span></a></div><div class="group astro-quf2n7km" role="group" aria-labelledby="docs-topic-group-build"><div class="group-label docs-eyebrow astro-quf2n7km" id="docs-topic-group-build">बनाएँ</div><a id="docs-topic-option-developers" class="option astro-quf2n7km" role="option" href="/hi/development/" tabindex="-1" aria-selected="false" aria-current="page" data-filter-text="डेवलपर्स आर्किटेक्चर, nodes, apis"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml lucide-code-2 astro-quf2n7km" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">डेवलपर्स</span><span class="description astro-quf2n7km">आर्किटेक्चर, nodes, APIs</span></span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check check astro-quf2n7km" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></a><a id="docs-topic-option-contribute" class="option astro-quf2n7km" role="option" href="/hi/contributing/" tabindex="-1" aria-selected="false" data-filter-text="योगदान दें कोड, अनुवाद, प्रक्रिया"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-pull-request astro-quf2n7km" aria-hidden="true"><circle cx="18" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><path d="M13 6h3a2 2 0 0 1 2 2v7"></path><line x1="6" x2="6" y1="9" y2="21"></line></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">योगदान दें</span><span class="description astro-quf2n7km">कोड, अनुवाद, प्रक्रिया</span></span></a></div><div class="group astro-quf2n7km" role="group" aria-labelledby="docs-topic-group-help"><div class="group-label docs-eyebrow astro-quf2n7km" id="docs-topic-group-help">मदद</div><a id="docs-topic-option-troubleshooting" class="option astro-quf2n7km" role="option" href="/hi/troubleshooting/faq/" tabindex="-1" aria-selected="false" data-filter-text="समस्या निवारण faq, ज्ञात बग, वीडियो"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-life-buoy astro-quf2n7km" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">समस्या निवारण</span><span class="description astro-quf2n7km">FAQ, ज्ञात बग, वीडियो</span></span></a><a id="docs-topic-option-releases" class="option astro-quf2n7km" role="option" href="/releases/" tabindex="-1" aria-selected="false" data-filter-text="रिलीज़ हर संस्करण का changelog"><span class="tile astro-quf2n7km"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-tag astro-quf2n7km" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span><span class="text astro-quf2n7km"><span class="title astro-quf2n7km">रिलीज़</span><span class="description astro-quf2n7km">हर संस्करण का changelog</span></span></a></div></div><p class="empty astro-quf2n7km" role="status" data-empty-text="कोई विषय मेल नहीं खाता।"></p><div class="hints astro-quf2n7km" aria-hidden="true"><span class="astro-quf2n7km"><kbd class="astro-quf2n7km">↑</kbd><kbd class="astro-quf2n7km">↓</kbd> खिसकाएँ</span><span class="astro-quf2n7km"><kbd class="astro-quf2n7km">↵</kbd> खोलें</span><span class="astro-quf2n7km"><kbd class="astro-quf2n7km">esc</kbd> बंद करें</span></div></div></docs-topic-switcher><docs-sidebar-tree class="astro-3a4ksqe6"><ul class="top-level astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/hi/development/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">InvokeAI Development</span></a></li><li class="astro-sn3mqfrf"><details open data-section="development/architecture" class="astro-sn3mqfrf"><summary class="section astro-sn3mqfrf"><span class="section-icon astro-sn3mqfrf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layers lucide-layers-3 astro-sn3mqfrf" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg></span><span class="label docs-eyebrow astro-sn3mqfrf">आर्किटेक्चर</span><svg aria-hidden="true" class="caret astro-sn3mqfrf astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><ul class="astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/hi/development/architecture/overview/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Overview</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/architecture/invocations/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Invocations</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/architecture/media-metadata/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Media Metadata</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/architecture/model-manager/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Model Manager</span></a></li></ul></details></li><li class="astro-sn3mqfrf"><details open data-section="development/documentation" class="astro-sn3mqfrf"><summary class="section astro-sn3mqfrf"><span class="section-icon astro-sn3mqfrf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text astro-sn3mqfrf" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span><span class="label docs-eyebrow astro-sn3mqfrf">डॉक्यूमेंटेशन</span><svg aria-hidden="true" class="caret astro-sn3mqfrf astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><ul class="astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/hi/development/documentation/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Documentation</span></a></li></ul></details></li><li class="astro-sn3mqfrf"><details open data-section="development/front-end" class="astro-sn3mqfrf"><summary class="section astro-sn3mqfrf"><span class="section-icon astro-sn3mqfrf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-app-window astro-sn3mqfrf" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M10 4v4"></path><path d="M2 8h20"></path><path d="M6 4v4"></path></svg></span><span class="label docs-eyebrow astro-sn3mqfrf">फ़्रंट एंड</span><svg aria-hidden="true" class="caret astro-sn3mqfrf astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><ul class="astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/hi/development/front-end/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Frontend Development</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/front-end/project-files/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Project Files (.invk)</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/front-end/workflows/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Workflows</span></a></li></ul></details></li><li class="astro-sn3mqfrf"><details open data-section="development/guides" class="astro-sn3mqfrf"><summary class="section astro-sn3mqfrf"><span class="section-icon astro-sn3mqfrf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open-text astro-sn3mqfrf" aria-hidden="true"><path d="M12 5v16"></path><path d="M16 13h2"></path><path d="M16 9h2"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path><path d="M6 13h2"></path><path d="M6 9h2"></path></svg></span><span class="label docs-eyebrow astro-sn3mqfrf">गाइड</span><svg aria-hidden="true" class="caret astro-sn3mqfrf astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><ul class="astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/hi/development/guides/api-development/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">API Development</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/creating-node-pack/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Creating Node Packs</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/creating-nodes/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Creating Nodes</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/database-layer/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Database Layer</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/family-e2e/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Family E2E Runs</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/image-manipulation-provenance/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Image manipulation provenance</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/invoke-transfer/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Run and package Invoke Transfer</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/qualify-cuda-weight-conversion/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Qualify CUDA Weight Conversion</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/qualify-nvfp4-triton/" aria-current="page" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Qualify Triton NVFP4</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/recall-api/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Recall Parameters API</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/spark-memory-diagnostics/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Spark Memory Diagnostics</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/sqlite-migrations/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Database Migrations</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/tests/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Writing Tests</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/video-recall-api/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Video Recall API</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/guides/workflow-api/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Workflow Execution API</span></a></li></ul></details></li><li class="astro-sn3mqfrf"><details open data-section="development/process" class="astro-sn3mqfrf"><summary class="section astro-sn3mqfrf"><span class="section-icon astro-sn3mqfrf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch astro-sn3mqfrf" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg></span><span class="label docs-eyebrow astro-sn3mqfrf">प्रक्रिया</span><svg aria-hidden="true" class="caret astro-sn3mqfrf astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><ul class="astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/hi/development/process/pr-merge-policy/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">PR Merge Policy</span></a></li><li class="astro-sn3mqfrf"><a href="/hi/development/process/release-process/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Release Process</span></a></li></ul></details></li><li class="astro-sn3mqfrf"><details open data-section="development/setup" class="astro-sn3mqfrf"><summary class="section astro-sn3mqfrf"><span class="section-icon astro-sn3mqfrf"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench astro-sn3mqfrf" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg></span><span class="label docs-eyebrow astro-sn3mqfrf">सेटअप</span><svg aria-hidden="true" class="caret astro-sn3mqfrf astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><ul class="astro-sn3mqfrf"><li class="astro-sn3mqfrf"><a href="/hi/development/setup/dev-environment/" class="link astro-sn3mqfrf"><span class="astro-sn3mqfrf">Development Environment</span></a></li></ul></details></li></ul></docs-sidebar-tree><script>((tree, key, resolve, scrollTopToKeep) => {
+	const scroller = document.getElementById("starlight__sidebar");
+	/** A section's directory (`SidebarTree.astro`), the same in every locale; state kept under other keys is ignored. */
+	const sectionOf = (details) => details.dataset.section ?? "";
+	/** @type {{ open: Record<string, boolean>, scroll?: number }} */
+	let state = { open: {} };
+	try {
+		const stored = JSON.parse(sessionStorage.getItem(key) || "{}");
+		if (stored && typeof stored.open === "object" && stored.open) state = stored;
+	} catch {}
+	const save = () => {
+		try {
+			sessionStorage.setItem(key, JSON.stringify(state));
+		} catch {}
+	};
+	for (const details of tree.querySelectorAll("details")) details.open = resolve({
+		rendered: details.open,
+		containsCurrent: details.querySelector("[aria-current=\"page\"]") !== null,
+		stored: state.open[sectionOf(details)]
+	});
+	if (scroller && typeof state.scroll === "number") scroller.scrollTop = state.scroll;
+	tree.addEventListener("click", (event) => {
+		const details = event.target instanceof Element ? event.target.closest("summary")?.parentElement : null;
+		if (!(details instanceof HTMLDetailsElement)) return;
+		state.open[sectionOf(details)] = !details.open;
+		save();
+	});
+	addEventListener("pagehide", () => {
+		const scroll = scrollTopToKeep(scroller);
+		if (scroll === void 0) return;
+		state.scroll = scroll;
+		save();
+	});
+})(document.currentScript.previousElementSibling, "docs-sidebar:developers", ({ rendered, containsCurrent, stored }) => containsCurrent || (typeof stored === "boolean" ? stored : rendered), (scroller) => scroller && scroller.clientHeight > 0 ? scroller.scrollTop : void 0);</script><div class="md:sl-hidden astro-3a4ksqe6"><div class="mobile-preferences sl-flex astro-icvrynrl"><div class="social-icons astro-icvrynrl"><a href="https://github.com/invoke-ai/InvokeAI" rel="me" class="sl-flex astro-25w7sggc"><span class="sr-only astro-25w7sggc">GitHub</span><svg aria-hidden="true" class="astro-25w7sggc astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="https://discord.gg/ZmtBAhwWhy" rel="me" class="sl-flex astro-25w7sggc"><span class="sr-only astro-25w7sggc">Discord</span><svg aria-hidden="true" class="astro-25w7sggc astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg></a><a href="https://www.youtube.com/@invokeai" rel="me" class="sl-flex astro-25w7sggc"><span class="sr-only astro-25w7sggc">YouTube</span><svg aria-hidden="true" class="astro-25w7sggc astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M23.5 6.2A3 3 0 0 0 21.4 4c-1.9-.5-9.4-.5-9.4-.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3C0 8 0 12 0 12s0 4 .5 5.8A3 3 0 0 0 2.6 20c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2c.5-2 .5-5.9.5-5.9s0-4-.5-5.8zm-14 9.4V8.4l6.3 3.6-6.3 3.6z"/></svg></a></div><div class="language-menu astro-kuxqnjzw"><docs-link-menu class="link-menu astro-toiea27b"><button type="button" class="trigger docs-button docs-button--secondary docs-button--lg astro-toiea27b" aria-expanded="false" aria-controls="docs-language-menu-drawer" aria-label="भाषा चुने: HI (हिन्दी)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages astro-kuxqnjzw" aria-hidden="true" slot="icon"><path d="m5 8 6 6"></path><path d="m4 14 6-6 2-3"></path><path d="M2 5h12"></path><path d="M7 2h1"></path><path d="m22 22-5-10-5 10"></path><path d="M14 18h6"></path></svg><span class="trigger__label astro-toiea27b">HI</span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down trigger__chevron astro-toiea27b" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><ul id="docs-language-menu-drawer" class="popup docs-popup popup--up astro-toiea27b" hidden><li class="astro-toiea27b"><a href="/development/guides/qualify-nvfp4-triton/" hreflang="en" class="astro-toiea27b"><span class="label astro-toiea27b" lang="en">English</span></a></li><li class="astro-toiea27b"><a href="/de/development/guides/qualify-nvfp4-triton/" hreflang="de" class="astro-toiea27b"><span class="label astro-toiea27b" lang="de">Deutsch</span></a></li><li class="astro-toiea27b"><a href="/es/development/guides/qualify-nvfp4-triton/" hreflang="es" class="astro-toiea27b"><span class="label astro-toiea27b" lang="es">Español</span></a></li><li class="astro-toiea27b"><a href="/hi/development/guides/qualify-nvfp4-triton/" hreflang="hi" aria-current="true" class="astro-toiea27b"><span class="label astro-toiea27b" lang="hi">हिन्दी</span><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check check astro-toiea27b" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></a></li></ul></docs-link-menu></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-l7dgauyn"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-equr43et"><aside class="right-sidebar-container print:hidden astro-equr43et"><div class="right-sidebar astro-equr43et"><div class="lg:sl-hidden astro-yybbgk7d"><mobile-starlight-toc data-min-h="2" data-max-h="4" class="astro-5vtxnhib"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-5vtxnhib"><details id="starlight__mobile-toc" class="astro-5vtxnhib"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-5vtxnhib"><span class="toggle sl-flex astro-5vtxnhib">इस पृष्ठ पर<svg aria-hidden="true" class="caret astro-5vtxnhib astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-5vtxnhib"></span></summary><div class="dropdown astro-5vtxnhib"><ul class="isMobile astro-jxrlbvbn" style="--depth: 0;"><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#_top" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">अवलोकन</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#check-activation-packing-on-cpu" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Check activation packing on CPU</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#run-the-two-seed-sweep" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Run the two-seed sweep</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#measure-the-projection-strategies" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Measure the projection strategies</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#screen-shared-activation-packing" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Screen shared activation packing</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#trace-an-installed-model" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Trace an installed model</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#rtx-50-series-qualification" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">RTX 50-series qualification</span></a><ul class="isMobile astro-jxrlbvbn" style="--depth: 1;"><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#targeted-rtx-50-series-sweep" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Targeted RTX 50-series sweep</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#rtx-50-series-z-image-checkpoint-benchmark" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">RTX 50-series Z-Image checkpoint benchmark</span></a></li></ul></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#preliminary-synthetic-results" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Preliminary synthetic results</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#ltx-25-dev-denoising" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">LTX-2.5 Dev denoising</span></a><ul class="isMobile astro-jxrlbvbn" style="--depth: 1;"><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#windows-n1x" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Windows N1X</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#n1x-bias-rounding" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">N1X bias rounding</span></a></li></ul></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#krea-2-turbo-and-z-image-turbo-transformer-forwards" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Krea-2 Turbo and Z-Image Turbo transformer forwards</span></a><ul class="isMobile astro-jxrlbvbn" style="--depth: 1;"><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#shared-projection-benchmarks" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Shared projection benchmarks</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#eight-step-denoising-with-shared-projections" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Eight-step denoising with shared projections</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#native-activation-conversion-on-gb10" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Native activation conversion on GB10</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#calibrated-z-image-turbo-forwards" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Calibrated Z-Image Turbo forwards</span></a></li></ul></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#checkpoint-specific-eligibility" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Checkpoint-specific eligibility</span></a><ul class="isMobile astro-jxrlbvbn" style="--depth: 1;"><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#qwen-projection-profiles-on-gb10" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Qwen projection profiles on GB10</span></a></li></ul></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#qualify-a-production-profile" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Qualify a production profile</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-yybbgk7d"><div class="sl-container astro-yybbgk7d"><div class="page-tools astro-52a75vey"><docs-page-actions class="page-actions astro-zsnqnkft" data-markdown-href="/development/guides/qualify-nvfp4-triton/index.md" data-i18n="{&quot;copy&quot;:&quot;पेज कॉपी करें&quot;,&quot;copied&quot;:&quot;कॉपी हो गया&quot;,&quot;copiedStatus&quot;:&quot;पेज Markdown के रूप में कॉपी हो गया।&quot;,&quot;copyFailed&quot;:&quot;कॉपी नहीं हुआ&quot;,&quot;copyFailedStatus&quot;:&quot;पेज कॉपी नहीं किया जा सका।&quot;}"><div class="buttons astro-zsnqnkft"><button type="button" class="copy docs-button docs-button--secondary astro-zsnqnkft"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy astro-zsnqnkft" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span data-label class="astro-zsnqnkft">पेज कॉपी करें</span></button><button type="button" class="toggle docs-button docs-button--secondary docs-button--icon astro-zsnqnkft" aria-expanded="false" aria-controls="docs-page-actions-menu-rail" aria-label="पेज के और विकल्प"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down astro-zsnqnkft" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><ul id="docs-page-actions-menu-rail" class="menu docs-popup astro-zsnqnkft" hidden><li class="astro-zsnqnkft"><a href="/development/guides/qualify-nvfp4-triton/index.md" target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">Markdown के रूप में देखें<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li class="astro-zsnqnkft"><a href="https://chatgpt.com/?q=https%3A%2F%2Finvoke.ai%2Fhi%2Fdevelopment%2Fguides%2Fqualify-nvfp4-triton%2F%20%E0%A4%B8%E0%A5%87%20%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A5%87%E0%A4%82%20%E0%A4%A4%E0%A4%BE%E0%A4%95%E0%A4%BF%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%87%E0%A4%B8%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%B2%20%E0%A4%AA%E0%A5%82%E0%A4%9B%20%E0%A4%B8%E0%A4%95%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">ChatGPT में खोलें<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li class="astro-zsnqnkft"><a href="https://claude.ai/new?q=https%3A%2F%2Finvoke.ai%2Fhi%2Fdevelopment%2Fguides%2Fqualify-nvfp4-triton%2F%20%E0%A4%B8%E0%A5%87%20%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A5%87%E0%A4%82%20%E0%A4%A4%E0%A4%BE%E0%A4%95%E0%A4%BF%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%87%E0%A4%B8%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%B2%20%E0%A4%AA%E0%A5%82%E0%A4%9B%20%E0%A4%B8%E0%A4%95%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">Claude में खोलें<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul><span class="sr-only astro-zsnqnkft" role="status"></span></docs-page-actions><script type="module" src="/_astro/PageActions.astro_astro_type_script_index_0_lang.CUtX6U9C.js"></script><starlight-toc data-min-h="2" data-max-h="4"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">इस पृष्ठ पर</h2><ul class="astro-jxrlbvbn" style="--depth: 0;"><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#_top" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">अवलोकन</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#check-activation-packing-on-cpu" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Check activation packing on CPU</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#run-the-two-seed-sweep" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Run the two-seed sweep</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#measure-the-projection-strategies" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Measure the projection strategies</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#screen-shared-activation-packing" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Screen shared activation packing</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#trace-an-installed-model" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Trace an installed model</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#rtx-50-series-qualification" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">RTX 50-series qualification</span></a><ul class="astro-jxrlbvbn" style="--depth: 1;"><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#targeted-rtx-50-series-sweep" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Targeted RTX 50-series sweep</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#rtx-50-series-z-image-checkpoint-benchmark" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">RTX 50-series Z-Image checkpoint benchmark</span></a></li></ul></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#preliminary-synthetic-results" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Preliminary synthetic results</span></a></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#ltx-25-dev-denoising" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">LTX-2.5 Dev denoising</span></a><ul class="astro-jxrlbvbn" style="--depth: 1;"><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#windows-n1x" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Windows N1X</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#n1x-bias-rounding" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">N1X bias rounding</span></a></li></ul></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#krea-2-turbo-and-z-image-turbo-transformer-forwards" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Krea-2 Turbo and Z-Image Turbo transformer forwards</span></a><ul class="astro-jxrlbvbn" style="--depth: 1;"><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#shared-projection-benchmarks" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Shared projection benchmarks</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#eight-step-denoising-with-shared-projections" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Eight-step denoising with shared projections</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#native-activation-conversion-on-gb10" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Native activation conversion on GB10</span></a></li><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#calibrated-z-image-turbo-forwards" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Calibrated Z-Image Turbo forwards</span></a></li></ul></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#checkpoint-specific-eligibility" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Checkpoint-specific eligibility</span></a><ul class="astro-jxrlbvbn" style="--depth: 1;"><li style="--depth: 1;" class="astro-jxrlbvbn"><a href="#qwen-projection-profiles-on-gb10" style="--depth: 1;" class="astro-jxrlbvbn"><span style="--depth: 1;" class="astro-jxrlbvbn">Qwen projection profiles on GB10</span></a></li></ul></li><li style="--depth: 0;" class="astro-jxrlbvbn"><a href="#qualify-a-production-profile" style="--depth: 0;" class="astro-jxrlbvbn"><span style="--depth: 0;" class="astro-jxrlbvbn">Qualify a production profile</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script><docs-page-feedback class="feedback astro-utxxypyg"><div class="question astro-utxxypyg" role="group" aria-labelledby="docs-feedback-label-rail"><p id="docs-feedback-label-rail" class="astro-utxxypyg">क्या यह पेज उपयोगी था?</p><div class="answers astro-utxxypyg"><button type="button" class="docs-button docs-button--secondary astro-utxxypyg" data-helpful="yes"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up astro-utxxypyg" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path><path d="M7 10v12"></path></svg>हाँ</button><button type="button" class="docs-button docs-button--secondary astro-utxxypyg" data-helpful="no"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down astro-utxxypyg" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path><path d="M17 14V2"></path></svg>नहीं</button></div></div><div class="thanks astro-utxxypyg" tabindex="-1" hidden><p class="astro-utxxypyg">आपके फ़ीडबैक के लिए धन्यवाद।</p><p data-unhelpful hidden class="astro-utxxypyg">हमें बताएँ कि क्या छूट गया या गलत था: <a href="https://github.com/invoke-ai/InvokeAI/issues/new?template=DOCS_ISSUE.yml&amp;title=%5Bdocs%5D%3A+Qualify+Triton+NVFP4&amp;page=https%3A%2F%2Finvoke.ai%2Fhi%2Fdevelopment%2Fguides%2Fqualify-nvfp4-triton%2F" class="astro-utxxypyg">समस्या की रिपोर्ट करें</a></p></div></docs-page-feedback><script type="module">var e=class extends HTMLElement{connectedCallback(){let e=this.querySelector(`.question`),t=this.querySelector(`.thanks`);for(let n of this.querySelectorAll(`button[data-helpful]`))n.addEventListener(`click`,()=>{let r=n.dataset.helpful,{plausible:i}=window;typeof i==`function`&&i(`Docs feedback`,{props:{page:location.pathname,helpful:r}}),e.hidden=!0,t.hidden=!1,t.querySelector(`[data-unhelpful]`).hidden=r!==`no`,t.focus()})}};customElements.define(`docs-page-feedback`,e);</script><div class="meta astro-52a75vey"><div class="page-meta astro-6l7e7ffm"><a href="https://github.com/invoke-ai/InvokeAI/edit/main/docs/src/content/docs/development/Guides/qualify-nvfp4-triton.mdx" class="print:hidden astro-6l7e7ffm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil astro-6l7e7ffm" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>पृष्ठ संपादित करें</a><a href="https://github.com/invoke-ai/InvokeAI/issues/new?template=DOCS_ISSUE.yml&amp;title=%5Bdocs%5D%3A+Qualify+Triton+NVFP4&amp;page=https%3A%2F%2Finvoke.ai%2Fhi%2Fdevelopment%2Fguides%2Fqualify-nvfp4-triton%2F" class="print:hidden astro-6l7e7ffm"><svg aria-hidden="true" class="astro-6l7e7ffm astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 14px;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>समस्या की रिपोर्ट करें</a><p class="astro-6l7e7ffm"><time datetime="2026-12-31T00:00:00.000Z" class="astro-6l7e7ffm">31 दिस॰ 2026</time> को अपडेट किया गया</p></div></div></div></div></div></div></aside><div class="main-pane astro-equr43et"><main data-pagefind-body class="astro-l37l4sch" lang="en" dir="ltr"><div class="content-panel astro-6izjg5h3"><div class="sl-container astro-6izjg5h3"><div class="page-heading astro-tc2xwcnx"><nav aria-label="ब्रेडक्रंब" data-pagefind-ignore data-pagefind-filter="topic:developers" class="astro-tc2xwcnx"><ol class="astro-tc2xwcnx"><li class="astro-tc2xwcnx"><a href="/hi/development/" class="astro-tc2xwcnx">डेवलपर्स</a></li><li class="astro-tc2xwcnx">गाइड</li><li aria-current="page" class="astro-tc2xwcnx">Qualify Triton NVFP4</li></ol></nav><h1 id="_top" class="astro-tc2xwcnx">Qualify Triton NVFP4</h1></div><p class="sl-flex astro-2uwiexzq"><svg aria-hidden="true" class="astro-2uwiexzq astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-color: var(--sl-color-orange-high);--sl-icon-size: 1.5em;"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg><span class="astro-2uwiexzq">यह कंटेंट अभी तक आपकी भाषा में उपलब्ध नहीं है।</span></p></div></div><div class="content-panel astro-6izjg5h3"><div class="sl-container astro-6izjg5h3"><div class="sl-markdown-content" data-table-label="तालिका"><p>Run GPU qualification from the repository root on the exact Blackwell device and software stack you want to
+test, with one visible GPU and no competing generation. See <a href="/hi/configuration/optimization/nvfp4-compute/#native-eligibility">NVFP4 native eligibility</a>
+for the required CUDA, PyTorch and driver builds. The projection benchmark uses resident, unpatched
+synthetic weights and BF16 inputs.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="check-activation-packing-on-cpu">Check activation packing on CPU</h2><a class="sl-anchor-link" href="#check-activation-packing-on-cpu"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Check activation packing on CPU”</span></a></div>
+<p>Use the existing locked Linux environment with the <code dir="auto">test</code> and <code dir="auto">cuda</code> extras and <code dir="auto">triton==3.8.0</code>. Run this
+from the repository root in a fresh pytest process to isolate interpreter mode. No GPU is required.
+The <code dir="auto">linux-cpu</code> CI job runs the same check in a dedicated step with the locked CUDA wheels.</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.z37sk.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#C5E478;--1:#3B61B0">CUDA_VISIBLE_DEVICES</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D9F5DD;--1:#111111">''</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#C5E478;--1:#3B61B0">TRITON_INTERPRET</span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#ECC48D;--1:#3B61B0">1</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pytest</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-q</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tests/backend/quantization/nvfp4_interpreter.py</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="CUDA_VISIBLE_DEVICES=&#x27;&#x27; TRITON_INTERPRET=1 uv run --no-sync pytest -q tests/backend/quantization/nvfp4_interpreter.py"><div></div></button></div></figure></div>
+<p>The interpreter tests check status bits for single and grouped scale guards with dynamic and calibrated
+scales. They cover nonfinite inputs, invalid activation and weight scales, and out-of-range FP32 scale
+products. The grouped calibrated cases also check mismatches between scales one ULP apart and between
+positive and negative zero.</p>
+<p>The software packing cases compare packed bytes and the swizzled scale grid with the eager PyTorch
+reference. They cover rounding ties and calibrated E4M3 scale saturation at 448. They check that
+tail stores leave bytes beyond the output untouched and that the packer skips writes after a failed guard.</p>
+<p>The native packing case observes both halves of each pair immediately before the inline GPU conversion.
+It uses zero blocks with global scale <code dir="auto">g</code> immediately below, at, and above <code dir="auto">2^-141</code>.
+At the tie, the FP32 product <code dir="auto">g * (1 / 512)</code> rounds to zero. Below and at the tie, the packer replaces the
+resulting NaNs with signed values of magnitude 6. Above the tie, zeros stay zero. The GPU tests verify PTX
+conversion and native device output.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="run-the-two-seed-sweep">Run the two-seed sweep</h2><a class="sl-anchor-link" href="#run-the-two-seed-sweep"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Run the two-seed sweep”</span></a></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--model-presets</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--shared-presets</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--bias-control</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--fixtures</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--iterations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--top</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--recheck-seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">10728</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">first.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync python -m scripts.benchmark_nvfp4 --model-presets --shared-presets \  --bias-control --fixtures 3 --iterations 4 --top 2 --seed 0 --recheck-seed 10728 --output first.json"><div></div></button></div></figure></div>
+<p>This screens 61 cases across 49 model presets and 12 shared image groups, then rechecks the top timed
+plans. Both passes run in one Python process with fresh random inputs for each seed. The second pass
+shares the warm allocator, qualification caches and health state with the first.</p>
+<p>Choose a fresh <code dir="auto">--output</code> basename in a directory that supports hard links. Both JSON reports (<code dir="auto">first.json</code>
+and <code dir="auto">first-rechecked.json</code>) and both progress files (<code dir="auto">first.partial.jsonl</code> and <code dir="auto">first-rechecked.partial.jsonl</code>)
+must be unused. The runner prints the case name and seed to stderr and records each completed case on a
+separate line in the progress file. When a pass finishes, the runner publishes its report and removes its
+progress file. To restart an interrupted sweep, choose a fresh basename. If the first pass finished, use the
+separate recheck command under <a href="#rtx-50-series-qualification">RTX 50-series qualification</a> to rerun the
+second pass from its saved report.</p>
+<p>The final stderr summary gives <code dir="auto">first_timed_plans</code> and <code dir="auto">recheck_timed_plans</code> for each case. Separate
+commands report <code dir="auto">timed_plans</code>. Positive counts confirm that guarded Triton passed preflight and completed
+timing. A <code dir="auto">selected</code> plan must be more than 2% faster by the median paired ratio and win at least five of
+six pairs. <code dir="auto">rechecked_profile</code> identifies the first pass’s selected plan when it also qualifies on the
+second seed. Read <code dir="auto">rejected</code> entries for failed checks. <code dir="auto">unqualified</code> means the first pass selected no plan
+or its selected plan failed to qualify again. An alternative can still qualify on both seeds. If either pass
+times zero plans, the sweep saves the reports and exits with status 1. Before adding a profile, verify parity
+and performance on a real checkpoint through the normal selector. See
+<a href="#qualify-a-production-profile">Qualify a production profile</a>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="measure-the-projection-strategies">Measure the projection strategies</h2><a class="sl-anchor-link" href="#measure-the-projection-strategies"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Measure the projection strategies”</span></a></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--list</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--case</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">smoke</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--case</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">smoke-group</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--case</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">smoke-cross</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--fixtures</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--iterations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--top</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">nvfp4-smoke.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync python -m scripts.benchmark_nvfp4 --listuv run --no-sync python -m scripts.benchmark_nvfp4 --case smoke --case smoke-group --case smoke-cross \  --fixtures 2 --iterations 2 --top 1 --output nvfp4-smoke.json"><div></div></button></div></figure></div>
+<p>Use <code dir="auto">--case</code> to select individual presets and <code dir="auto">--single</code>, <code dir="auto">--group</code> or <code dir="auto">--cross</code> for a custom shape.
+The runner first compares Triton and PyTorch with identical prepacked operands and checks that Triton
+compiled to native NVFP4 instructions. It checks packed bytes, scales and output against the reference,
+then compares warm projection timings in alternating pairs. The whole projection includes validation,
+packing, multiplication, and normal layout and bias handling. With <code dir="auto">--host-control</code>, both arms run the same
+live scale guard and identical prepacked Triton multiply. Each reads the status on the host once, either
+before or after the multiply.</p>
+<p>The report separates compilation or cache lookup, the first synchronized production sweep for each arm
+and repeated warm timings. The protected arm runs its first sweep before prepacked Triton preflight.
+The candidate runs its first sweep after preflight, which can warm compiler caches.
+Preparation timings break out activation extrema,
+scale checks and packing, including immediate and combined status reads. Warm sweep counts record actual
+status reads, scale checks, packs and multiplies. Compare allocated and reserved memory alongside warm
+timings. Use <code dir="auto">--recheck</code> in a separate command to retest from a saved report.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--recheck</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">nvfp4-smoke.json</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--fixtures</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--iterations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--top</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">1</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">nvfp4-rechecked.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync python -m scripts.benchmark_nvfp4 --recheck nvfp4-smoke.json --seed 1 \  --fixtures 2 --iterations 2 --top 1 --output nvfp4-rechecked.json"><div></div></button></div></figure></div>
+<p>For a single pass, including a separate recheck, <code dir="auto">--output</code> must name a new file in an existing directory.
+Omit <code dir="auto">--output</code> to write the report to standard output. Pass an existing JSON report from the same device
+and software stack to <code dir="auto">--recheck</code>, choose a different seed, and repeat the custom shape arguments for a
+custom case. To run both passes in one command, use <code dir="auto">--recheck-seed</code> with a seed distinct from <code dir="auto">--seed</code>
+and supply <code dir="auto">--output</code>.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="screen-shared-activation-packing">Screen shared activation packing</h2><a class="sl-anchor-link" href="#screen-shared-activation-packing"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Screen shared activation packing”</span></a></div>
+<p><code dir="auto">--shared-presets</code> selects 12 groups from Z-Image Turbo and Krea-2 Turbo. The Z-Image cases cover
+Q/K/V and feed-forward <code dir="auto">w1</code> and <code dir="auto">w3</code> in joint blocks and image refiners at 1024×1024 and 2048×2048,
+plus the 512-token context refiner. The Krea-2 cases cover K/V and feed-forward gate/up in the main
+blocks at 1024×1024 with 512 conditioning tokens.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--shared-presets</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--recheck-seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">10728</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--fixtures</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--iterations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--top</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">nvfp4-shared.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync python -m scripts.benchmark_nvfp4 --shared-presets --seed 0 --recheck-seed 10728 \  --fixtures 3 --iterations 4 --top 2 --output nvfp4-shared.json"><div></div></button></div></figure></div>
+<p>For these dynamic presets, both benchmark arms share activation packing. The protected arm uses
+PyTorch multiplication and the guarded arm uses Triton multiplication. A passing candidate needs exact
+packing and BF16 output, the expected native route and operation counts, and the timing threshold on each
+seed. Benchmark the ungrouped calls separately to determine whether sharing improves on the existing
+selector.</p>
+<p>Use <code dir="auto">--group ROWS N K COUNT --calibrated</code> to screen a group with equal synthetic calibration scales.
+Add <code dir="auto">--no-bias</code> for the measured Z-Image shapes.
+The benchmark checks the guarded group’s packed bytes and BF16 outputs against separate protected
+projections, then times the two routes. For this comparison, <code dir="auto">reference_activation_extrema</code> reports the
+scans for the individual calls. Use a real checkpoint to verify that the measured projections share an
+input and their live scales match.</p>
+<p>In the separate shared-preset screen, 10 of 12 GB10 groups and 9 of 12 N1X groups met the synthetic
+screening criteria on both seeds. The two Z-Image context refiner groups missed the
+threshold on both stacks. The 1024×1024 Z-Image image refiner <code dir="auto">w1</code> and <code dir="auto">w3</code> group also missed it on N1X.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="trace-an-installed-model">Trace an installed model</h2><a class="sl-anchor-link" href="#trace-an-installed-model"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Trace an installed model”</span></a></div>
+<p>Run <code dir="auto">scripts/trace_nvfp4.py</code> through its <code dir="auto">trace_nvfp4</code> context manager in a dedicated Python process.
+From the repository root, warm up the workload with <code dir="auto">nvfp4_compute</code> enabled. Wrap the existing forward
+or denoising call on the thread that submits it, in its usual inference context and on the same CUDA
+stream throughout.</p>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">from</span><span style="--0:#D6DEEB;--1:#403F53"> pathlib </span><span style="--0:#C792EA;--1:#8844AE">import</span><span style="--0:#D6DEEB;--1:#403F53"> Path</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">from</span><span style="--0:#D6DEEB;--1:#403F53"> scripts.trace_nvfp4 </span><span style="--0:#C792EA;--1:#8844AE">import</span><span style="--0:#D6DEEB;--1:#403F53"> trace_nvfp4</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#C792EA;--1:#8844AE">with</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#B2CCD6;--1:#096E72">trace_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">latents.device</span><span style="--0:#D6DEEB;--1:#403F53">) </span><span style="--0:#C792EA;--1:#8844AE">as</span><span style="--0:#D6DEEB;--1:#403F53"> trace:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#D6DEEB;--1:#403F53">    </span></span><span style="--0:#D6DEEB;--1:#403F53">output </span><span style="--0:#C792EA;--1:#8844AE">=</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#B2CCD6;--1:#096E72">model</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#82AAFF;--1:#3B61B0">latents</span><span style="--0:#D9F5DD;--1:#111111">,</span><span style="--0:#82AAFF;--1:#3B61B0"> </span><span style="--0:#7FDBCA;--1:#096E72">**</span><span style="--0:#82AAFF;--1:#3B61B0">conditioning</span><span style="--0:#D6DEEB;--1:#403F53">)</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">trace.</span><span style="--0:#B2CCD6;--1:#096E72">write_report</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#B2CCD6;--1:#096E72">Path</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">nvfp4-trace.json</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">))</span></div></div><div class="ec-line"><div class="code"><span style="--0:#D6DEEB;--1:#403F53">trace.</span><span style="--0:#B2CCD6;--1:#096E72">write_shapes</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#B2CCD6;--1:#096E72">Path</span><span style="--0:#D6DEEB;--1:#403F53">(</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">nvfp4-shapes.json</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53">))</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="from pathlib import Pathfrom scripts.trace_nvfp4 import trace_nvfp4with trace_nvfp4(latents.device) as trace:    output = model(latents, **conditioning)trace.write_report(Path(&#x22;nvfp4-trace.json&#x22;))trace.write_shapes(Path(&#x22;nvfp4-shapes.json&#x22;))"><div></div></button></div></figure></div>
+<p>The report groups observations by the ordered stage signature, weight residency and selected route.
+It records input source slots, bias and calibration flags, rows and widths, and chunk and tail padding.
+Stage <code dir="auto">counts</code> include <code dir="auto">scale_checks</code>, <code dir="auto">status_reads</code>, <code dir="auto">host_reads</code>, <code dir="auto">eager_pack_calls</code>, <code dir="auto">fused_pack_calls</code>,
+<code dir="auto">guarded_pack_launches</code>, <code dir="auto">reference_matmul_launches</code> and <code dir="auto">triton_matmul_launches</code>. These counters include
+provisional work that a retry discards and launches whose device guards skip computation. Native coverage
+uses only published results and divides observed native outputs by the sum of native and decoded outputs.
+Only a returned output tuple records a strategy hit. When a group requests protected replay, the completed
+protected calls count toward coverage and may supply replayable shapes of their own.</p>
+<p>Per-stage <code dir="auto">fallback:*</code> counters record reasons observed in that stage. The top-level <code dir="auto">health_fallback_counts</code>
+is the change in process-wide health counters during the trace and includes cached rejections. CUDA event
+spans include idle time and host dispatch gaps between markers. Use the elapsed time and workload share to
+find expensive stages and measure performance in separate, uninstrumented runs.</p>
+<p>The shape file contains ordered shape metadata for compatible resident native stages. Export requires
+completed native work and at least one compatible stage. The benchmark builds fresh synthetic
+activations and weights for those shapes. It uses one synthetic scale value across the projections of
+a calibrated group. Use the same shape file for both seeds.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--trace-shapes</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">nvfp4-shapes.json</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--bias-control</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--recheck-seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">10728</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">nvfp4-traced.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync python -m scripts.benchmark_nvfp4 --trace-shapes nvfp4-shapes.json \  --bias-control --seed 0 --recheck-seed 10728 --output nvfp4-traced.json"><div></div></button></div></figure></div>
+<p>You can add <code dir="auto">--trace-shapes</code> to the preset sweep to test captured stages alongside the presets. For a
+separate <code dir="auto">--recheck</code>, repeat the original case-selection flags and use the same shape file. Use a real
+checkpoint to test output parity and performance on the workload that produced the trace.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="rtx-50-series-qualification">RTX 50-series qualification</h2><a class="sl-anchor-link" href="#rtx-50-series-qualification"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “RTX 50-series qualification”</span></a></div>
+<p>Use your existing InvokeAI Python and CUDA environment on a system that meets the
+<a href="/hi/configuration/optimization/nvfp4-compute/#native-eligibility">native eligibility requirements</a>.
+The projection benchmark supplies its own synthetic weights and inputs and runs independently of the UI
+and database. The 49 model presets include the original 46 cases plus one Qwen3 8B and Qwen3-VL 8B
+feed-forward shape and two calibrated Qwen-Image shapes. Use the separate commands below for independent
+Python processes on the same hardware and software stack. <code dir="auto">--recheck first.json</code> uses the case list in the
+report, including when that file comes from an earlier preset run.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--model-presets</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--shared-presets</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--bias-control</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--host-control</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--fixtures</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--iterations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--top</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">first.json</span></div></div><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--recheck</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">first.json</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--bias-control</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--fixtures</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--iterations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--top</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">2</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">10728</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">second.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync python -m scripts.benchmark_nvfp4 --model-presets --shared-presets \  --bias-control --host-control --fixtures 3 --iterations 4 --top 2 --seed 0 --output first.jsonuv run --no-sync python -m scripts.benchmark_nvfp4 --recheck first.json \  --bias-control --fixtures 3 --iterations 4 --top 2 --seed 10728 --output second.json"><div></div></button></div></figure></div>
+<p>For each padded GEMM shape with bias, the untimed <code dir="auto">bias_control</code> compares fused and separate
+rounding against protected PyTorch over the logical output rows. It draws bias independently of the
+other inputs, scales it by <code dir="auto">sqrt(K)</code> and casts it to BF16. It also compares Triton and protected PyTorch
+with bias removed, using the same packed operands and Triton tile as the biased probe. The report
+counts bitwise mismatches for each control. Look for <code dir="auto">rechecked_profile</code> for synthetic timing and parity
+candidates. Qualification runs offline, and generation uses the release profile table.</p>
+<p>Keep the run date, InvokeAI revision and OS version alongside both JSON reports. The files record the GPU,
+driver and software builds. Compare different RTX 50-series models on the same OS and builds. For new
+shared profiles, validate the choice on desktop GPUs held out from tuning and qualify Windows and Linux
+separately. The <a href="#rtx-50-series-z-image-checkpoint-benchmark">six shipped Z-Image Turbo profiles</a> are a
+limited exception to the held-out hardware requirement.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="targeted-rtx-50-series-sweep">Targeted RTX 50-series sweep</h3><a class="sl-anchor-link" href="#targeted-rtx-50-series-sweep"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Targeted RTX 50-series sweep”</span></a></div>
+<p>From the repository root, use the same <a href="#run-the-two-seed-sweep">fresh report and progress filenames</a>
+and native eligibility checks as the full sweep. The reports record the local GPU and software fingerprint.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--rtx50-targets</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--bias-control</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">\</span></div></div><div class="ec-line"><div class="code"><span class="indent">  </span><span style="--0:#82AAFF;--1:#3B61B0">--fixtures</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">3</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--iterations</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">4</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">0</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--recheck-seed</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#F78C6C;--1:#AA0982">10728</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">first.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync python -m scripts.benchmark_nvfp4 --rtx50-targets --bias-control \  --fixtures 3 --iterations 4 --seed 0 --recheck-seed 10728 --output first.json"><div></div></button></div></figure></div>
+<p>Each seed independently attempts the same 29 ordered tile plans across 15 cases, covering 14 LTX-2.5
+cases and one Z-Image context refiner case. This includes alternatives regardless of first-pass rank.
+Fixed plans make the results comparable across GPUs that rank tiles differently. Match results by
+case label and ordered tile plan. The label distinguishes cases that run the same projections in different
+orders. The shorter case list generates a different sequence of synthetic inputs and weights than the full
+sweep, even at the same seed.</p>
+<p>In <code dir="auto">first.json</code> and <code dir="auto">first-rechecked.json</code>, inspect each case’s <code dir="auto">stages</code> and verify that all 29 plans
+have <code dir="auto">timings</code> in each report. Compare <code dir="auto">median_ratio</code> and <code dir="auto">wins</code>, and read <code dir="auto">rejected</code> entries for failures.
+The sweep exits with a nonzero status if any plan lacks timings. Slower plans count toward coverage when
+they complete timing, even if the case has no <code dir="auto">selected</code> plan. After an interruption, restart
+<code dir="auto">--rtx50-targets</code> with a fresh <code dir="auto">--output</code> basename. Ordinary <code dir="auto">--recheck</code> can skip plans. Generation uses
+the published release profile table.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="rtx-50-series-z-image-checkpoint-benchmark">RTX 50-series Z-Image checkpoint benchmark</h3><a class="sl-anchor-link" href="#rtx-50-series-z-image-checkpoint-benchmark"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “RTX 50-series Z-Image checkpoint benchmark”</span></a></div>
+<p>The benchmark compares the profiles chosen by the release selector with protected PyTorch on the same
+resident checkpoint. The single-only comparison at 2048 suppresses grouped profiles to measure the
+individual feed-forward profile in isolation.</p>
+<p>Six bias-free Z-Image Turbo profiles with software activation packing passed projection parity and warm
+timing checks on two synthetic seeds on all three stacks below.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="RTX 50-series Z-Image checkpoint benchmark"><table><thead><tr><th>GPU</th><th>Platform</th><th>Driver</th><th>Triton</th><th>Synthetic projection reports</th></tr></thead><tbody><tr><td>RTX 5080</td><td>Linux x86-64</td><td><code dir="auto">620.70.06</code></td><td><code dir="auto">triton==3.8.0</code></td><td><a href="https://github.com/invoke-ai/InvokeAI/issues/10728#issuecomment-8171010770">Linux 5080</a></td></tr><tr><td>RTX 5090</td><td>Linux x86-64</td><td><code dir="auto">620.85.02</code></td><td><code dir="auto">triton==3.8.0</code></td><td><a href="https://github.com/invoke-ai/InvokeAI/issues/10728#issuecomment-8172262243">Linux 5090</a></td></tr><tr><td>RTX 5090</td><td>Windows x64</td><td><code dir="auto">621.47</code></td><td><code dir="auto">triton-windows==3.8.0.post29</code></td><td><a href="https://github.com/invoke-ai/InvokeAI/issues/10728#issuecomment-8187751429">Windows 5090</a></td></tr></tbody></table></div>
+<p>The three rows represent three of the 27 supported GPU model and software combinations. The common
+SM 12.0 instruction set and the same six passing plans across these combinations support extrapolating
+the plans to the remaining 24 combinations. Of those, 21 cover seven desktop models with no measurements
+and three cover measured models on a different OS or driver. Real-checkpoint timings for these plans apply
+only to the Linux RTX 5080 workloads measured below.</p>
+<p>The benchmark and release selector require a <a href="/hi/configuration/optimization/nvfp4-compute/#native-eligibility">listed desktop GeForce RTX 50-series model</a>,
+one of the three exact OS, driver and Triton stacks in the table, CUDA 13.0, PyTorch <code dir="auto">2.14.1+cu130</code> at commit
+<code dir="auto">5c4886908584029761b579af026dcfb627c84070</code>, and NVFP4 layout revision 1. Exact stage checks, first-use
+validation and protected PyTorch fallback still apply.</p>
+<p>From the repository root, use the existing locked InvokeAI CUDA environment with exactly one NVIDIA GPU
+visible to CUDA and close other GPU workloads. Supply a local single-file <code dir="auto">.safetensors</code> checkpoint from a
+Z-Image Turbo release and an unused report path in an existing directory. Check the checkpoint’s source
+because Z-Image Base shares Turbo’s tensor geometry.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">python</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">scripts.benchmark_nvfp4_z_image</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--checkpoint</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#ECC48D;--1:#984E4D">/path/to/z-image-turbo.safetensors</span><span style="--0:#D9F5DD;--1:#111111">"</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--output</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">z-image-1024.json</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync python -m scripts.benchmark_nvfp4_z_image --checkpoint &#x22;/path/to/z-image-turbo.safetensors&#x22; --output z-image-1024.json"><div></div></button></div></figure></div>
+<p>The benchmark detects the checkpoint format. It reads your local file and uses synthetic latents and
+conditioning, so you can run it without downloading other models or changing Invoke settings.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="RTX 50-series Z-Image checkpoint benchmark"><table><thead><tr><th>Local checkpoint</th><th>Size and synthetic text tokens</th><th>Candidate projections</th></tr></thead><tbody><tr><td>Comfy-Org <code dir="auto">z_image_turbo_nvfp4.safetensors</code>, with calibrated activation scales</td><td>1024×1024, 128 tokens</td><td>Joint Q/K/V (<code dir="auto">trace-001</code>) and joint <code dir="auto">w1</code>/<code dir="auto">w3</code> (<code dir="auto">trace-002</code>)</td></tr><tr><td>Original Z-Image Turbo BF16, converted to dynamic NVFP4 for the run</td><td>1024×1024, 512 tokens</td><td>Joint <code dir="auto">w1</code>/<code dir="auto">w3</code></td></tr><tr><td>Original Z-Image Turbo BF16, with <code dir="auto">--size 2048</code></td><td>2048×2048, 512 tokens</td><td>Joint and image refiner <code dir="auto">w1</code>/<code dir="auto">w3</code>, plus a single-only joint <code dir="auto">ff-in</code> diagnostic</td></tr></tbody></table></div>
+<p>By default the benchmark uses three alternating warm pairs and seed 10728. Change these with <code dir="auto">--pairs</code>
+and <code dir="auto">--seed</code>. Each arm runs eight Euler denoising steps through the resident transformer. The benchmark writes
+the report after the eight step predictions and final latent match the protected PyTorch control bit for bit
+and the untimed trace confirms all expected guarded Triton calls, with zero fallbacks or decoded projections.</p>
+<p>Read <code dir="auto">dispatch</code> for the observed routes and per-candidate call counts. In <code dir="auto">comparisons</code>, a median paired
+wall-time ratio below 1 means the candidate was faster in that run. Check the individual pairs and their
+peak allocated and reserved GPU memory. <code dir="auto">first_resident_denoise</code> measures the first call per arm in one
+process with shared caches. Times cover resident denoising and exclude checkpoint loading, text encoding,
+VAE decoding and the rest of generation.</p>
+<p>The earlier benchmark with the same six plans in a temporary profile table exercised all six on a Linux
+RTX 5080 using real checkpoint weights and synthetic conditioning. All eight predictions and final latents
+matched protected PyTorch bit for bit, with zero fallbacks or decoded projections and equal warm peak
+allocated and reserved VRAM. Over three alternating warm pairs per comparison, median paired denoising time
+fell 6.98% for calibrated NVFP4 at 1024×1024, 3.06% for BF16 converted to NVFP4 at 1024×1024, and 1.87% for
+the converted groups at 2048×2048. The single-only comparison fell 0.86%. The RTX 5090 results above cover
+synthetic projections. <a href="https://github.com/invoke-ai/InvokeAI/issues/10728#issuecomment-8243410702">Linux RTX 5080 checkpoint report</a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="preliminary-synthetic-results">Preliminary synthetic results</h2><a class="sl-anchor-link" href="#preliminary-synthetic-results"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Preliminary synthetic results”</span></a></div>
+<p>On Linux aarch64 with an NVIDIA GB10 (SM 12.1), driver 580.178.04, PyTorch 2.14.1+cu130, CUDA 13.0
+and Triton 3.8.0, 21 of 46 synthetic projection stage signatures met the parity and warm timing criteria
+on seeds 0 and 10728. Those signatures covered 11 LTX-2.5, two Krea-2 and eight Z-Image cases.
+On Windows ARM64 with an NVIDIA RTX Spark N1X (SM 12.1), driver 621.47, PyTorch 2.14.0+cu134,
+CUDA 13.4 and <code dir="auto">triton-windows==3.8.0.post29</code>, 19 of 46 signatures qualified on both seeds. Those
+covered 10 LTX-2.5, three Krea-2 and six Z-Image cases.</p>
+<p>Both stacks ran the original 46 model presets with <code dir="auto">--fixtures 3 --iterations 4 --top 2</code> on both seeds and
+<code dir="auto">--host-control</code> on seed 0. Seven joint image and text presets cover projection shapes that depend on text
+token counts. A later GB10 screen combined those 46 cases with the 12 shared groups for 58 cases. The
+N1X group results come from the <a href="#screen-shared-activation-packing">separate shared-preset screen</a>.</p>
+<p>Activation packing matched byte for byte in all 46 cases on each stack. With identical prepacked inputs,
+all 642 tile checks matched on GB10. On N1X, 88 of 642 checks differed. All 11 tested tiles differed for
+each of eight prepacked operand comparisons.</p>
+<p>On GB10, activation extrema in the nine-frame LTX-2.5 audio-to-text cross-attention case took a mean
+13.98 µs on seed 0. The table reports the other measurements for those three fixtures.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Preliminary synthetic results"><table><thead><tr><th>Measurement</th><th align="right">Protected PyTorch</th><th align="right">Guarded Triton</th></tr></thead><tbody><tr><td>Scale checks with immediate or combined status reads, mean</td><td align="right">38.08 µs</td><td align="right">44.38 µs</td></tr><tr><td>Activation packing, mean</td><td align="right">53.44 µs</td><td align="right">47.79 µs</td></tr><tr><td>Prepacked query multiply, median</td><td align="right">17.41 µs</td><td align="right">15.37 µs</td></tr><tr><td>Full warm projection stage, median</td><td align="right">389.96 µs</td><td align="right">337.22 µs</td></tr><tr><td>Host status reads per three-fixture sweep</td><td align="right">6</td><td align="right">3</td></tr></tbody></table></div>
+<p>The separate prepacked query control used the same Triton multiply in both arms. Its median time was
+33.24 µs with the status read before the multiply and 44.46 µs with the read after it.</p>
+<p>Offline compilation with CUDA devices hidden on Linux x86-64 used Triton 3.8.0 and <code dir="auto">ptxas</code> 13.3.33.
+It emitted native NVFP4 PTX in both rounding modes for small, large and tail cases on <code dir="auto">sm_120a</code>
+and <code dir="auto">sm_121a</code>. Runtime measurements here cover SM 12.1.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="ltx-25-dev-denoising">LTX-2.5 Dev denoising</h2><a class="sl-anchor-link" href="#ltx-25-dev-denoising"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “LTX-2.5 Dev denoising”</span></a></div>
+<p>On the same GB10 stack, both strategies ran native NVFP4 on a single resident LTX-2.5 Dev model.
+The loader converted 1,344 layers from the BF16 checkpoint. The run used cached conditioning,
+seed 42, 30 denoising steps and four guidance passes. Timings cover denoising and exclude model
+loading, encoding and decoding. The protected strategy ran first, then automatic selection used the
+profiled routes with shared caches.
+Two warm pairs alternated strategy order. Video and audio latents matched bit for bit and there were
+no fallbacks.</p>
+<p>Peak warm PyTorch allocation and reservation matched between strategies. Separate untimed dispatch
+runs counted the host status reads.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="LTX-2.5 Dev denoising"><table><thead><tr><th>Clip</th><th align="right">Protected first run</th><th align="right">Automatic first run</th><th align="right">Protected warm median</th><th align="right">Automatic warm median</th><th align="right">Peak allocated / reserved</th><th align="right">Host status reads, protected → automatic</th></tr></thead><tbody><tr><td>9 frames, 512×320</td><td align="right">39.80 s</td><td align="right">37.26 s</td><td align="right">37.71 s</td><td align="right">35.93 s</td><td align="right">10.684 / 10.713 GiB</td><td align="right">106,560 → 100,800</td></tr><tr><td>33 frames, 768×512</td><td align="right">128.26 s</td><td align="right">126.72 s</td><td align="right">128.07 s</td><td align="right">125.65 s</td><td align="right">10.909 / 11.041 GiB</td><td align="right">106,560 → 92,160</td></tr></tbody></table></div>
+<p>Automatic selection was faster in both warm pairs for each clip. Its medians were 4.7% lower for
+nine frames and 1.9% lower for 33 frames in the same-process comparison. A separate unchanged
+<code dir="auto">weight-storage-compute</code> build at <code dir="auto">20d608d163</code> took a warm median of 38.32 s for nine frames and
+128.47 s for 33 frames across two runs each. Its video and audio latent digests matched every paired
+run for the corresponding clip. These results are preliminary until the baseline branch merges.</p>
+<p>In an earlier two-step GB10 check, protected PyTorch and automatic selection matched video and audio
+latents bit for bit for the 9-, 33- and 17-frame clips. The 17-frame clip at 544×352 used protected PyTorch
+throughout that check. Each traced forward completed all 1,344 NVFP4 projections on native routes.</p>
+<p>The newer GB10 profiles add native activation conversion for the 33-frame video feed-forward output
+and software guarded packing for the 18-row Q/K/V and 1,024-row K/V groups reached at 17 frames,
+both with input and output widths of 2,048. In separate two-step comparisons against the prior selector,
+median paired denoising times were about 0.7% lower at 33 frames and 0.5% lower at 17 frames. Video
+and audio latents matched bit for bit.</p>
+<p>With seed 43119, the installed release won all three warm pairs at both sizes and matched peak GPU
+memory. Warm medians went from 8.066 s to 8.006 s at 33 frames and from 3.039 s to 3.023 s at 17 frames.
+The separate dispatch runs recorded 384 video feed-forward output calls at 33 frames and 382 Q/K/V
+and 384 K/V calls at 17 frames through the new profiles, with zero fallbacks.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="windows-n1x">Windows N1X</h3><a class="sl-anchor-link" href="#windows-n1x"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Windows N1X”</span></a></div>
+<p>The measured bias rounding map made all 510 prepacked LTX checks on seed 0 and all 91 rechecks
+on seed 10728 bitwise exact. The initial 30-step clip runs still differed in both video and audio latents
+with the standalone 9×2048×2048 and 34×2048×2048 audio output projections active. Two-step replay
+with identical inputs found 138 and 194 differing calls, respectively. Of those, 81 and 131 still
+differed with bias removed. Standalone audio output projections use protected PyTorch.</p>
+<p>A cross-stack replay of one captured 9×2048×2048 standalone multiply used the same packed inputs,
+tile and Triton code. Its 18,432 BF16 outputs matched across GB10 and N1X separately with fused bias,
+separate rounding and no bias. Protected <code dir="auto">aten._scaled_mm_v2</code> outputs differed across the two systems
+at three values with bias and two without. On GB10, protected PyTorch matched fused Triton with bias
+and matched Triton in the no-bias control. On N1X, protected PyTorch differed from both biased
+variants and the no-bias control. The underlying cause remains undetermined.</p>
+<p>With standalone audio projections protected on the nine-frame schedule, an audio self-attention key
+differed by one BF16 value at step five in one of 5,730 grouped calls. This group uses protected
+PyTorch on N1X.</p>
+<p>With those projections protected, eight signatures qualified on the N1X stack above. The nine-frame
+clip qualified three perturbed cross-attention signatures and one 320×4096×16384 video feed-forward
+output without bias. The 33-frame clip qualified three perturbed cross-attention signatures and one
+grouped signature. The tests followed the GB10 paired methodology and used fixed cached conditioning
+generated on Windows. Both strategies produced bit-identical video and audio latents in every run,
+with zero fallback. Separate untimed dispatch runs counted host status reads.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Windows N1X"><table><thead><tr><th>Clip</th><th align="right">Protected first run</th><th align="right">Automatic first run</th><th align="right">Protected warm median</th><th align="right">Automatic warm median</th><th align="right">Peak warm allocated / reserved, both arms</th><th align="right">Host status reads, protected → automatic</th></tr></thead><tbody><tr><td>9 frames, 512×320</td><td align="right">64.110 s</td><td align="right">60.393 s</td><td align="right">61.598 s</td><td align="right">60.539 s</td><td align="right">10.684 / 10.713 GiB</td><td align="right">106,560 → 92,160</td></tr><tr><td>33 frames, 768×512</td><td align="right">145.576 s</td><td align="right">139.140 s</td><td align="right">143.048 s</td><td align="right">138.026 s</td><td align="right">10.912 / 11.025 GiB</td><td align="right">106,560 → 92,160</td></tr></tbody></table></div>
+<p>Automatic selection was faster in both warm pairs for each clip. The medians were 1.72% lower for
+nine frames and 3.5% lower for 33 frames.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="n1x-bias-rounding">N1X bias rounding</h3><a class="sl-anchor-link" href="#n1x-bias-rounding"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “N1X bias rounding”</span></a></div>
+<p>A synthetic replay reused identical prepacked operands and compared BF16 outputs with protected PyTorch.
+PTX inspection confirmed native NVFP4 MMA in each variant and verified the fused FP32 multiply-add
+(<code dir="auto">fma.rn.f32</code>) or separately rounded product and addition (<code dir="auto">mul.rn.f32</code>, <code dir="auto">add.rn.f32</code>). A second
+separate control disabled compiler fusion and produced the same mismatch counts. Across seeds 0 and
+10728, always fusing differed at 33 of 861,474,816 biased values. Separately rounding differed at 396.
+Both variants matched all 4,755,886,080 values in the no-bias controls.</p>
+<p>The stress replay scaled a standard-normal FP32 draw by <code dir="auto">sqrt(K) × i</code> before casting the bias to BF16,
+where <code dir="auto">i</code> is the one-based projection index. It used three fixtures per seed and an independent bias RNG
+seeded at the replay seed plus 1,000,003. On seeds 0 and 10728, the fixed offline map used separate
+rounding for 10 padded GEMM shapes and fused rounding for six. For example, the 912×2048×2048
+chunk matched with fused rounding, while the 112-row tail at the same widths matched with separate
+rounding.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="N1X bias rounding"><table><thead><tr><th align="right">N</th><th align="right">K</th><th align="right">Padded M, separate</th><th align="right">Padded M, fused</th></tr></thead><tbody><tr><td align="right">2048</td><td align="right">2048</td><td align="right">16, 48, 112</td><td align="right">912</td></tr><tr><td align="right">2048</td><td align="right">4096</td><td align="right">160, 320</td><td align="right">1760</td></tr><tr><td align="right">2048</td><td align="right">8192</td><td align="right">16, 48</td><td align="right">—</td></tr><tr><td align="right">4096</td><td align="right">2048</td><td align="right">—</td><td align="right">320, 1920</td></tr><tr><td align="right">4096</td><td align="right">4096</td><td align="right">320</td><td align="right">1024, 1920</td></tr><tr><td align="right">8192</td><td align="right">2048</td><td align="right">16, 48</td><td align="right">—</td></tr></tbody></table></div>
+<p>On fresh seeds 20391 and 20392 with four fixtures each, always fusing differed at 3,812 of
+1,148,633,088 biased values and always rounding separately differed at 28,557. Selecting between the
+two recorded outputs offline by the fixed padded GEMM shape map matched every value in that synthetic
+replay.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="krea-2-turbo-and-z-image-turbo-transformer-forwards">Krea-2 Turbo and Z-Image Turbo transformer forwards</h2><a class="sl-anchor-link" href="#krea-2-turbo-and-z-image-turbo-transformer-forwards"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Krea-2 Turbo and Z-Image Turbo transformer forwards”</span></a></div>
+<p>On the GB10 stack, both strategies ran one transformer forward per trial using real resident weights, a
+synthetic latent and 512-token conditioning generated with seed 10729, batch size one and no adapters.
+The first forwards shared caches. Automatic selection won all six alternating warm pairs in each case,
+with bit-identical output and zero fallback.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Krea-2 Turbo and Z-Image Turbo transformer forwards"><table><thead><tr><th>Model and size</th><th align="right">Protected first forward</th><th align="right">Automatic first forward</th><th align="right">Protected warm median</th><th align="right">Automatic warm median</th><th align="right">Peak warm allocated / reserved, both arms</th></tr></thead><tbody><tr><td>Krea-2 Turbo, 1024×1024</td><td align="right">3.151 s</td><td align="right">2.187 s</td><td align="right">1.651 s</td><td align="right">1.526 s</td><td align="right">7.864 / 8.607 GiB</td></tr><tr><td>Z-Image Turbo, 1024×1024</td><td align="right">2.648 s</td><td align="right">2.427 s</td><td align="right">1.279 s</td><td align="right">1.212 s</td><td align="right">3.988 / 4.828 GiB</td></tr><tr><td>Z-Image Turbo, 2048×2048</td><td align="right">6.070 s</td><td align="right">5.744 s</td><td align="right">5.788 s</td><td align="right">5.465 s</td><td align="right">5.377 / 8.656 GiB</td></tr></tbody></table></div>
+<p>These single-projection routes kept one host status read per projection. The untimed counts were
+256 per forward on Krea-2 and 238 at either resolution on Z-Image.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="shared-projection-benchmarks">Shared projection benchmarks</h3><a class="sl-anchor-link" href="#shared-projection-benchmarks"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Shared projection benchmarks”</span></a></div>
+<p>The grouped trials used resident NVFP4 weights converted from BF16 checkpoints, synthetic latents
+and 512-token conditioning. Runs used seed 10729, batch size one and no adapters or reference images.
+The control used the automatic single-projection routes from <code dir="auto">05bcb4448c</code>. Each grouped configuration won
+all six alternating warm pairs and matched the protected PyTorch output bit for bit with zero fallbacks. Peak
+allocated and reserved GPU memory and native multiply counts matched the control. Dispatch counts come
+from separate untimed forwards.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Shared projection benchmarks"><table><thead><tr><th>System</th><th>Model and grouping</th><th align="right">Control warm median</th><th align="right">Grouped warm median</th><th align="right">Host status reads</th><th align="right">Activation packs</th></tr></thead><tbody><tr><td>GB10</td><td>Z-Image Turbo, 1024×1024</td><td align="right">1.214 s</td><td align="right">1.159 s</td><td align="right">238 → 142</td><td align="right">458 → 268</td></tr><tr><td>GB10</td><td>Z-Image Turbo, 2048×2048</td><td align="right">5.483 s</td><td align="right">5.315 s</td><td align="right">238 → 142</td><td align="right">1,258 → 716</td></tr><tr><td>N1X</td><td>Z-Image Turbo, 1024×1024</td><td align="right">1.218 s</td><td align="right">1.103 s</td><td align="right">238 → 144</td><td align="right">458 → 270</td></tr><tr><td>N1X</td><td>Z-Image Turbo, 2048×2048</td><td align="right">5.671 s</td><td align="right">5.274 s</td><td align="right">238 → 142</td><td align="right">1,258 → 716</td></tr><tr><td>GB10</td><td>Krea-2 Turbo, 1024×1024, K/V only</td><td align="right">1.534 s</td><td align="right">1.514 s</td><td align="right">256 → 228</td><td align="right">602 → 518</td></tr><tr><td>GB10</td><td>Krea-2 Turbo, 1024×1024, gate/up only</td><td align="right">1.540 s</td><td align="right">1.515 s</td><td align="right">256 → 228</td><td align="right">602 → 546</td></tr><tr><td>GB10</td><td>Krea-2 Turbo, 1024×1024, both groups</td><td align="right">1.545 s</td><td align="right">1.494 s</td><td align="right">256 → 200</td><td align="right">602 → 462</td></tr></tbody></table></div>
+<p>Z-Image shared Q/K/V and feed-forward <code dir="auto">w1</code> and <code dir="auto">w3</code> in the joint blocks and eligible image refiners.
+The context refiner used separate calls on both stacks, as did <code dir="auto">w1</code> and <code dir="auto">w3</code> in the 1024×1024 image
+refiner on N1X. The Krea-2 ablation measured K/V and gate/up independently before combining them
+in the 28 main blocks.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="eight-step-denoising-with-shared-projections">Eight-step denoising with shared projections</h3><a class="sl-anchor-link" href="#eight-step-denoising-with-shared-projections"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Eight-step denoising with shared projections”</span></a></div>
+<p>Separate trials ran eight Euler steps with the resident Turbo checkpoints converted to NVFP4, seed 19173
+and precomputed 512-token synthetic conditioning. The control used the automatic single-projection routes
+from <code dir="auto">05bcb4448c</code>. GB10 used the release group selector with software guarded packing. N1X ran the
+exact group profiles through a temporary profile table before their inclusion in the release table.</p>
+<p>Every grouped run won both alternating warm pairs. Untimed checks matched protected PyTorch latents
+bit for bit at every step, with zero fallbacks. Allocated and reserved GPU memory peaks and native multiply
+counts matched between arms. Timings cover denoising with the model already loaded.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Eight-step denoising with shared projections"><table><thead><tr><th>System</th><th>Model and size</th><th align="right">Control warm median</th><th align="right">Grouped warm median</th><th align="right">Host status reads</th><th align="right">Activation packs</th></tr></thead><tbody><tr><td>GB10</td><td>Krea-2 Turbo, 1024×1024</td><td align="right">12.535 s</td><td align="right">12.189 s</td><td align="right">2,048 → 1,600</td><td align="right">4,816 → 3,696</td></tr><tr><td>GB10</td><td>Z-Image Turbo, 1024×1024</td><td align="right">9.536 s</td><td align="right">9.121 s</td><td align="right">1,904 → 1,136</td><td align="right">3,664 → 2,144</td></tr><tr><td>N1X</td><td>Krea-2 Turbo, 1024×1024</td><td align="right">13.131 s</td><td align="right">12.268 s</td><td align="right">2,048 → 1,600</td><td align="right">4,816 → 3,696</td></tr><tr><td>N1X</td><td>Z-Image Turbo, 1024×1024</td><td align="right">9.741 s</td><td align="right">8.838 s</td><td align="right">1,904 → 1,152</td><td align="right">3,664 → 2,160</td></tr><tr><td>N1X</td><td>Z-Image Turbo, 2048×2048</td><td align="right">45.416 s</td><td align="right">42.188 s</td><td align="right">1,904 → 1,136</td><td align="right">10,064 → 5,728</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="native-activation-conversion-on-gb10">Native activation conversion on GB10</h3><a class="sl-anchor-link" href="#native-activation-conversion-on-gb10"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Native activation conversion on GB10”</span></a></div>
+<p>On the exact Linux GB10 stack above, the native packing screen compared hardware FP8 and FP4
+conversion with software guarded packing at the same stage shape, chunk partition and multiply tiles.
+Twelve of 20 image stage signatures met the output parity and warm timing criteria on both seeds
+0 and 10728. The grouped model forwards used 10 of those signatures. The other two qualifying signatures
+were individual Z-Image feed-forward inputs handled by shared packing in the model forward.</p>
+<p>Native conversion requires an exact release match for the ordered stage and multiply tile plan and
+BF16 activation that meets the packer’s four-byte alignment requirement. The offline tile screen uses
+software conversion. Both packers share layout revision 1, with the same packed and scale-grid buffers
+and chunk partition. First-use validation checks each conversion mode separately, with the usual scale
+checks and recovery.</p>
+<p>The model comparison used identical release profiles in both arms and switched only the packing conversion.
+With seed 10730, real resident weights and 512-token synthetic conditioning, native conversion won all six
+warm pairs for each single forward. Outputs were bit-identical, allocation and reservation peaks matched,
+and there were no fallbacks. The table reports native conversion launches from separate untimed forwards.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Native activation conversion on GB10"><table><thead><tr><th>GB10 model and size</th><th align="right">Software warm median</th><th align="right">Native warm median</th><th align="right">Median paired improvement</th><th align="right">Native pack launches</th></tr></thead><tbody><tr><td>Krea-2 Turbo, 1024×1024</td><td align="right">1.570 s</td><td align="right">1.543 s</td><td align="right">1.69%</td><td align="right">252</td></tr><tr><td>Z-Image Turbo, 1024×1024</td><td align="right">1.107 s</td><td align="right">1.100 s</td><td align="right">0.70%</td><td align="right">120</td></tr><tr><td>Z-Image Turbo, 2048×2048</td><td align="right">5.148 s</td><td align="right">5.132 s</td><td align="right">0.45%</td><td align="right">684</td></tr></tbody></table></div>
+<p>GB10 Krea-2 K/V missed the 2% software packing threshold in the 58-case screen. With native
+conversion enabled, the release group matched output bit for bit and won all six warm pairs on each of
+three seeds. The median paired time fell by 10.01%–11.42% against protected grouping and 39.83%–39.95%
+against automatic single projections.</p>
+<p>With fresh seed 32716 and 512-token conditioning, the release selector combined shared projections and
+native conversion and won all six warm pairs against automatic single projections with software packing.
+Single-forward medians went from 1.551 s to 1.501 s for Krea-2 Turbo at 1024×1024, from 1.167 s
+to 1.108 s for Z-Image Turbo at 1024×1024, and from 5.428 s to 5.219 s for Z-Image Turbo at
+2048×2048. Outputs and peak GPU memory matched in each pair, with zero fallbacks.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="calibrated-z-image-turbo-forwards">Calibrated Z-Image Turbo forwards</h3><a class="sl-anchor-link" href="#calibrated-z-image-turbo-forwards"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Calibrated Z-Image Turbo forwards”</span></a></div>
+<p>The benchmark used the published Comfy-Org Z-Image Turbo NVFP4 checkpoint, seed 32719 and 128-token
+synthetic conditioning. The control ran the same build with the new calibrated Z-Image profiles disabled.
+The release selector won all six alternating warm pairs at each size on both stacks. Outputs matched bit for
+bit, peak allocated and reserved GPU memory matched, and there were zero fallbacks. Dispatch counts come from
+separate untimed forwards.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Calibrated Z-Image Turbo forwards"><table><thead><tr><th>System</th><th>Size</th><th align="right">Control warm median</th><th align="right">Release warm median</th><th align="right">Median paired improvement</th><th align="right">Host status reads</th><th align="right">Activation packs</th></tr></thead><tbody><tr><td>GB10</td><td>1024×1024</td><td align="right">1.172 s</td><td align="right">1.043 s</td><td align="right">10.91%</td><td align="right">240 → 150</td><td align="right">450 → 270</td></tr><tr><td>GB10</td><td>1024×768</td><td align="right">0.834 s</td><td align="right">0.771 s</td><td align="right">7.51%</td><td align="right">240 → 150</td><td align="right">360 → 210</td></tr><tr><td>N1X</td><td>1024×1024</td><td align="right">1.122 s</td><td align="right">0.999 s</td><td align="right">10.58%</td><td align="right">240 → 150</td><td align="right">450 → 270</td></tr><tr><td>N1X</td><td>1024×768</td><td align="right">0.850 s</td><td align="right">0.783 s</td><td align="right">8.21%</td><td align="right">240 → 150</td><td align="right">360 → 210</td></tr></tbody></table></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="checkpoint-specific-eligibility">Checkpoint-specific eligibility</h2><a class="sl-anchor-link" href="#checkpoint-specific-eligibility"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Checkpoint-specific eligibility”</span></a></div>
+<p>Trace the installed checkpoint before evaluating shared packing. Projections can read the same input and
+use different calibrated scales. A qualified calibrated group checks the live FP32 scales for exact equality
+on the GPU before using a shared pack. A mismatch or mixed calibration modes leaves the original individual
+projections in place. Text and vision layers can also use different weight formats.</p>
+<p>On GB10, the same Qwen-Image generation checkpoint ran at 1024×1024 and at 1024×768 with a
+512×512 reference. It had calibrated scales in 359 of 360 packed layers. The tested Qwen2.5-VL 7B
+checkpoint had calibrated scales in all 196 packed layers. The tested Qwen2.5-VL 7B and Qwen3-VL 8B
+checkpoints had no packed vision layers.
+Earlier protected PyTorch controls for the published calibrated Z-Image Turbo checkpoint covered 1024×1024
+and 1024×768 forwards at 128 tokens. These workloads supply the matching joint-block shapes for calibrated
+Q/K/V and <code dir="auto">w1</code>/<code dir="auto">w3</code> groups on GB10 and N1X.</p>
+<p>Qwen3 4B and 8B, Qwen3-VL 8B and Mistral Small 3 used dynamic scaling in the tested checkpoints.
+The tested Qwen3 4B and Mistral Small 3 prefill calls used protected PyTorch at 128 and 512 tokens
+and matched bit for bit under automatic selection. Qwen2.5-VL also matched on protected routes.</p>
+<p>For FLUX.3, qualify on actual NVFP4 checkpoint files and verify the packed weight and scale layouts
+of Q/K/V after the loader splits fused projections.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="qwen-projection-profiles-on-gb10">Qwen projection profiles on GB10</h3><a class="sl-anchor-link" href="#qwen-projection-profiles-on-gb10"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Qwen projection profiles on GB10”</span></a></div>
+<p>A separate two-seed screen tested 46 single-projection signatures traced from Qwen and Mistral
+checkpoints. The three signatures that qualified on both seeds are included in <code dir="auto">--model-presets</code>. The
+512×12288×4096 signature (rows × output width × input width) matched individual feed-forward gate
+and up projections in the tested Qwen3 8B and Qwen3-VL 8B checkpoints. Both models reached it through
+their normal module calls. The tested 128-token calls and single-row cached decode used the protected route.</p>
+<p>At 512 tokens, the compared hidden states matched bit for bit and the Qwen3-VL first token ID matched.
+Peak allocated and reserved GPU memory matched across the six alternating warm pairs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Qwen projection profiles on GB10"><table><thead><tr><th>GB10 workload</th><th align="right">Prior selector warm median</th><th align="right">Profile warm median</th><th align="right">Pairs won</th><th align="right">Profile calls</th></tr></thead><tbody><tr><td>Qwen3 8B prefill</td><td align="right">241.479 ms</td><td align="right">231.609 ms</td><td align="right">5 of 6</td><td align="right">30</td></tr><tr><td>Qwen3-VL 8B prefill</td><td align="right">114.871 ms</td><td align="right">87.752 ms</td><td align="right">6 of 6</td><td align="right">72</td></tr><tr><td>Qwen3-VL 8B first token</td><td align="right">123.652 ms</td><td align="right">97.060 ms</td><td align="right">6 of 6</td><td align="right">72</td></tr></tbody></table></div>
+<p>A repeat at seed 147517 matched outputs exactly and won all six 512-token prefill pairs for each
+model. Median paired time fell by 4.53% on Qwen3 8B and 23.41% on Qwen3-VL 8B.</p>
+<p>Earlier Qwen-Image trials qualified two calibrated single-projection signatures at 4096×3072×3072 and
+4096×12288×3072. Each forward completed 240 calls of the first shape and 60 of the second. The
+profiles won all six warm pairs for each case with bit-identical output. The warm median fell from
+2.081 s to 1.996 s at 1024×1024 with 512 conditioning tokens, and from 1.842 s to 1.749 s at
+1024×768 with 128 tokens and a 512×512 reference. Peak reserved memory matched and peak allocated
+memory fell by 0.75 MiB in both cases.</p>
+<p>The GB10 grouped profile covers the built-in Qwen-Image processor’s bias-bearing image-attention
+<code dir="auto">to_q</code>, <code dir="auto">to_k</code> and <code dir="auto">to_v</code> at batch size one, 4,096 image rows and widths of 3,072, with 2,144 rows per
+chunk. All three use 128×128×128 multiply tiles with four warps, three stages and native activation conversion.
+The image group requires equal live calibration scales. Text projections and custom processors keep their
+original calls.</p>
+<p>With the same checkpoint and seed 43777, the installed selector completed 60 image groups and 120 native
+group packs per forward at both sizes. It won all six alternating warm pairs against the same build with
+the grouped profile disabled. Outputs matched bit for bit, peak GPU memory matched, and there were zero
+fallbacks. With 512 tokens at 1024×1024, the warm median fell from 2.001 s to 1.952 s and the paired median
+improved by 2.45%. With 128 tokens and a 512×512 reference at 1024×768, it fell from 1.786 s to 1.742 s
+and the paired median improved by 2.51%.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="qualify-a-production-profile">Qualify a production profile</h2><a class="sl-anchor-link" href="#qualify-a-production-profile"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Qualify a production profile”</span></a></div>
+<p>The release profile counts are per matching GPU and software stack.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" data-label="Qualify a production profile"><table><thead><tr><th>Stack</th><th align="right">LTX-2.5 Dev</th><th align="right">Krea-2 Turbo</th><th align="right">Z-Image Turbo</th><th align="right">Qwen-Image</th><th align="right">Qwen3 and Qwen3-VL</th><th align="right">Total</th></tr></thead><tbody><tr><td>Linux aarch64 GB10</td><td align="right">10</td><td align="right">4</td><td align="right">26</td><td align="right">3</td><td align="right">1</td><td align="right">44</td></tr><tr><td>Windows ARM64 N1X</td><td align="right">8</td><td align="right">2</td><td align="right">16</td><td align="right">0</td><td align="right">0</td><td align="right">26</td></tr><tr><td>Linux x86-64 and Windows x64 desktop RTX 50-series</td><td align="right">0</td><td align="right">0</td><td align="right">6</td><td align="right">0</td><td align="right">0</td><td align="right">6</td></tr></tbody></table></div>
+<p>The calibrated Z-Image profiles include four groups per ARM64 stack and six individual signatures on GB10
+or five on N1X. Native activation conversion is enabled for 22 GB10 signatures and nine N1X signatures.
+The <a href="#rtx-50-series-z-image-checkpoint-benchmark">desktop profiles</a> all use software activation packing.
+The runtime checks device identity and the exact software fingerprint, including the driver and PyTorch commit.</p>
+<p>On the exact supported device and build, run this opt-in parity check from the repository root.</p>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="sh"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">uv</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">run</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">--no-sync</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">pytest</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-m</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">slow</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tests/backend/quantization/test_nvfp4_tuning.py</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-k</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">shipped_profiles</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="uv run --no-sync pytest -m slow tests/backend/quantization/test_nvfp4_tuning.py -k shipped_profiles"><div></div></button></div></figure></div>
+<p>Adding a profile requires review and a source change. InvokeAI selects Triton only when a profile matches
+the GPU, software stack, layout revision and ordered projection shape, including grouping, chunk sizes
+and tails. A native conversion qualification also fixes the multiply tile plan and checks the packed bytes,
+scale grid and BF16 output against the software packer. Requalify affected profiles when the kernels,
+packing rules, layout or workspace partition change.</p>
+<p>For a shared image profile, compare the parent build, the current automatic selector, separate protected
+calls and the proposed shared route on identical weights, conditioning, seed and residency. Measure attention
+and feed-forward groups independently before combining them. Alternate order, repeat in fresh processes and
+include held-out inputs such as another resolution, prompt length or seed. Record cold compilation, warm
+median and spread, total generation time, fallback counts, peak allocated and reserved GPU memory, host
+memory and evictions. Require bit-identical outputs on the same device, a repeatable end-to-end win over
+the current selector, zero unexpected fallbacks and preserved memory savings. Verify that the normal
+selector ran the proposed route. Use the
+<a href="/hi/development/guides/family-e2e/">family E2E runner</a> for the relevant configured families.</p>
+<p>For small timing differences on heterogeneous CPUs, record which cores run the host thread that submits
+GPU work. As a diagnostic, rerun the comparison with that thread on the same core for both builds. Reverse
+the model loading order in fresh workers. Compare counts of grouped calls and activation packs in untimed
+traces to check whether dispatch changed.</p>
+<p>Check default-off and decoded runs separately. Test unsupported shapes, streamed weights, adapters,
+hooks and custom processors through the original module calls. For Krea-2, override the attention processor
+after loading the model and verify that the normal attention call forwards the keywords the override accepts.
+A shareable group uses resident, unmodified NVFP4 projections with compatible layouts and the same input.
+A calibrated group also needs an exact profile and live scale equality. Check equal and unequal scales and
+mixed calibration modes. Verify that the group can run again after the equal scales are restored.</p>
+<p>Check all input values and scales, including tail rows. On first use, verify the deferred Triton scale
+verdict against an independent FP32 calculation, including dynamic scales at the scale product boundary.
+Invalid data stops execution. Unsafe FP32 scale products use the decoded path for the affected input, and
+the next valid input can still use native multiplication.</p>
+<p>Inject recoverable failures in the first, middle and final chunks. For grouped Triton execution, verify that
+provisional outputs are discarded and the original projections replay once in order through the protected
+path. Check eager packing after packer retirement, independent retirement of each strategy and fresh status
+on the next call. Exercise concurrent calls and stream changes. Verify that cancellation, out-of-memory errors
+and fatal backend faults propagate.</p></div><script type="module">var e=e=>{if(e.scrollWidth>e.clientWidth){e.tabIndex=0,e.setAttribute(`role`,`region`);let t=e.closest(`[data-table-label]`);e.setAttribute(`aria-label`,e.dataset.label||t.dataset.tableLabel)}else e.removeAttribute(`tabindex`),e.removeAttribute(`role`),e.removeAttribute(`aria-label`)},t=[...document.querySelectorAll(`.table-scroll`)],n=new ResizeObserver(t=>{for(let n of t)e(n.target.closest(`.table-scroll`))});for(let e of t){n.observe(e);let t=e.querySelector(`table`);t&&n.observe(t)}</script><footer class="docs-footer astro-jcegb7pj"><div class="tools lg:sl-hidden astro-jcegb7pj"><div class="page-tools astro-52a75vey"><docs-page-actions class="page-actions astro-zsnqnkft" data-markdown-href="/development/guides/qualify-nvfp4-triton/index.md" data-i18n="{&quot;copy&quot;:&quot;पेज कॉपी करें&quot;,&quot;copied&quot;:&quot;कॉपी हो गया&quot;,&quot;copiedStatus&quot;:&quot;पेज Markdown के रूप में कॉपी हो गया।&quot;,&quot;copyFailed&quot;:&quot;कॉपी नहीं हुआ&quot;,&quot;copyFailedStatus&quot;:&quot;पेज कॉपी नहीं किया जा सका।&quot;}"><div class="buttons astro-zsnqnkft"><button type="button" class="copy docs-button docs-button--secondary astro-zsnqnkft"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy astro-zsnqnkft" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><span data-label class="astro-zsnqnkft">पेज कॉपी करें</span></button><button type="button" class="toggle docs-button docs-button--secondary docs-button--icon astro-zsnqnkft" aria-expanded="false" aria-controls="docs-page-actions-menu-footer" aria-label="पेज के और विकल्प"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down astro-zsnqnkft" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div><ul id="docs-page-actions-menu-footer" class="menu docs-popup astro-zsnqnkft" hidden><li class="astro-zsnqnkft"><a href="/development/guides/qualify-nvfp4-triton/index.md" target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">Markdown के रूप में देखें<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li class="astro-zsnqnkft"><a href="https://chatgpt.com/?q=https%3A%2F%2Finvoke.ai%2Fhi%2Fdevelopment%2Fguides%2Fqualify-nvfp4-triton%2F%20%E0%A4%B8%E0%A5%87%20%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A5%87%E0%A4%82%20%E0%A4%A4%E0%A4%BE%E0%A4%95%E0%A4%BF%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%87%E0%A4%B8%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%B2%20%E0%A4%AA%E0%A5%82%E0%A4%9B%20%E0%A4%B8%E0%A4%95%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">ChatGPT में खोलें<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li><li class="astro-zsnqnkft"><a href="https://claude.ai/new?q=https%3A%2F%2Finvoke.ai%2Fhi%2Fdevelopment%2Fguides%2Fqualify-nvfp4-triton%2F%20%E0%A4%B8%E0%A5%87%20%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A5%87%E0%A4%82%20%E0%A4%A4%E0%A4%BE%E0%A4%95%E0%A4%BF%20%E0%A4%AE%E0%A5%88%E0%A4%82%20%E0%A4%87%E0%A4%B8%E0%A4%95%E0%A5%87%20%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%B2%20%E0%A4%AA%E0%A5%82%E0%A4%9B%20%E0%A4%B8%E0%A4%95%E0%A5%82%E0%A4%81%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="astro-zsnqnkft">Claude में खोलें<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right astro-zsnqnkft" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></li></ul><span class="sr-only astro-zsnqnkft" role="status"></span></docs-page-actions><docs-page-feedback class="feedback astro-utxxypyg"><div class="question astro-utxxypyg" role="group" aria-labelledby="docs-feedback-label-footer"><p id="docs-feedback-label-footer" class="astro-utxxypyg">क्या यह पेज उपयोगी था?</p><div class="answers astro-utxxypyg"><button type="button" class="docs-button docs-button--secondary astro-utxxypyg" data-helpful="yes"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up astro-utxxypyg" aria-hidden="true"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"></path><path d="M7 10v12"></path></svg>हाँ</button><button type="button" class="docs-button docs-button--secondary astro-utxxypyg" data-helpful="no"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down astro-utxxypyg" aria-hidden="true"><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"></path><path d="M17 14V2"></path></svg>नहीं</button></div></div><div class="thanks astro-utxxypyg" tabindex="-1" hidden><p class="astro-utxxypyg">आपके फ़ीडबैक के लिए धन्यवाद।</p><p data-unhelpful hidden class="astro-utxxypyg">हमें बताएँ कि क्या छूट गया या गलत था: <a href="https://github.com/invoke-ai/InvokeAI/issues/new?template=DOCS_ISSUE.yml&amp;title=%5Bdocs%5D%3A+Qualify+Triton+NVFP4&amp;page=https%3A%2F%2Finvoke.ai%2Fhi%2Fdevelopment%2Fguides%2Fqualify-nvfp4-triton%2F" class="astro-utxxypyg">समस्या की रिपोर्ट करें</a></p></div></docs-page-feedback><div class="meta astro-52a75vey"><div class="page-meta astro-6l7e7ffm"><a href="https://github.com/invoke-ai/InvokeAI/edit/main/docs/src/content/docs/development/Guides/qualify-nvfp4-triton.mdx" class="print:hidden astro-6l7e7ffm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil astro-6l7e7ffm" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>पृष्ठ संपादित करें</a><a href="https://github.com/invoke-ai/InvokeAI/issues/new?template=DOCS_ISSUE.yml&amp;title=%5Bdocs%5D%3A+Qualify+Triton+NVFP4&amp;page=https%3A%2F%2Finvoke.ai%2Fhi%2Fdevelopment%2Fguides%2Fqualify-nvfp4-triton%2F" class="print:hidden astro-6l7e7ffm"><svg aria-hidden="true" class="astro-6l7e7ffm astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 14px;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>समस्या की रिपोर्ट करें</a><p class="astro-6l7e7ffm"><time datetime="2026-12-31T00:00:00.000Z" class="astro-6l7e7ffm">31 दिस॰ 2026</time> को अपडेट किया गया</p></div></div></div></div><div class="pagination-links print:hidden astro-rjvyqigx" dir="ltr"><a class="docs-link-card astro-rjvyqigx" href="/hi/development/guides/qualify-cuda-weight-conversion/" rel="prev"><span class="label docs-link-card__description astro-rjvyqigx"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left docs-link-card__icon astro-rjvyqigx" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>पिछला</span><span class="docs-link-card__title astro-rjvyqigx">Qualify CUDA Weight Conversion</span></a><a class="docs-link-card astro-rjvyqigx" href="/hi/development/guides/recall-api/" rel="next"><span class="label docs-link-card__description astro-rjvyqigx">अगला<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right docs-link-card__icon astro-rjvyqigx" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><span class="docs-link-card__title astro-rjvyqigx">Recall Parameters API</span></a></div><div class="bottom astro-jcegb7pj"><p class="astro-jcegb7pj">इस साइट को <a href="https://aetherfox.studio" target="_blank" rel="noreferrer noopener" class="astro-jcegb7pj">Aether Fox Studio</a> ने डिज़ाइन और विकसित किया है।</p><ul class="social astro-jcegb7pj"><li class="astro-jcegb7pj"><a href="/showcase/" class="astro-jcegb7pj"><svg aria-hidden="true" class="astro-jcegb7pj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 16px;"><path d="M22 9.67a1 1 0 0 0-.86-.67l-5.69-.83L12.9 3a1 1 0 0 0-1.8 0L8.55 8.16 2.86 9a1 1 0 0 0-.81.68 1 1 0 0 0 .25 1l4.13 4-1 5.68a1 1 0 0 0 1.45 1.07L12 18.76l5.1 2.68c.14.08.3.12.46.12a1 1 0 0 0 .99-1.19l-1-5.68 4.13-4A1 1 0 0 0 22 9.67Zm-6.15 4a1 1 0 0 0-.29.89l.72 4.19-3.76-2a1 1 0 0 0-.94 0l-3.76 2 .72-4.19a1 1 0 0 0-.29-.89l-3-3 4.21-.61a1 1 0 0 0 .76-.55L12 5.7l1.88 3.82a1 1 0 0 0 .76.55l4.21.61-3 2.99Z"/></svg>शोकेस</a></li><li class="astro-jcegb7pj"><a href="https://github.com/invoke-ai/InvokeAI" rel="me" class="astro-jcegb7pj"><svg aria-hidden="true" class="astro-jcegb7pj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 16px;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg>GitHub</a></li><li class="astro-jcegb7pj"><a href="https://discord.gg/ZmtBAhwWhy" rel="me" class="astro-jcegb7pj"><svg aria-hidden="true" class="astro-jcegb7pj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 16px;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg>Discord</a></li><li class="astro-jcegb7pj"><a href="https://www.youtube.com/@invokeai" rel="me" class="astro-jcegb7pj"><svg aria-hidden="true" class="astro-jcegb7pj astro-h34usyis" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 16px;"><path d="M23.5 6.2A3 3 0 0 0 21.4 4c-1.9-.5-9.4-.5-9.4-.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3C0 8 0 12 0 12s0 4 .5 5.8A3 3 0 0 0 2.6 20c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2c.5-2 .5-5.9.5-5.9s0-4-.5-5.8zm-14 9.4V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube</a></li></ul></div></footer></div></div></main></div></div></div></div></body></html>

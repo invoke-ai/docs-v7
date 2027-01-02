@@ -1,0 +1,268 @@
+# Weight Storage
+
+The Model Manager's per-model **Weight Storage** choice controls which representation is installed when a supported
+model loads. It is independent of global compute switches, which choose how eligible installed weights execute.
+**Default** is the normal choice and keeps dense weights dense while preserving supported published quantized weights.
+
+On Blackwell or another NVFP4-capable GPU, see [which NVFP4 option to choose](/configuration/optimization/nvfp4-compute/#for-best-results-on-blackwell-or-other-nvfp4-capable-gpus).
+
+| Choice | Behavior |
+| --- | --- |
+| **Default** | Keep dense weights dense and preserve supported published quantized weights. |
+| **Dense** | Decode supported published FP8, INT8 or NVFP4 weights once at load. This can use substantially more memory. |
+| **FP8** | Encode eligible dense transformer linears as scaled E4M3FN FP8. Existing quantized weights stay in their published format. |
+| **INT8** | Use rotated INT8 storage for eligible dense linears where the loader supports it. |
+| **NVFP4** | Use packed NVFP4 storage for eligible dense linears where the loader supports it. |
+
+FP8 conversion and retention require the load target to support float8 storage, copying float8 weights from CPU, and
+casting them to the compute dtype. If that device probe fails, InvokeAI uses a full-width representation. Native FP8
+matmul support is checked separately.
+
+Choose **FP8** (scaled) or **INT8** under **Weight Storage** to convert eligible BF16 transformer weights at load.
+InvokeAI automatically uses a qualified GPU for conversion when compute precision is BF16:
+
+- Windows ARM64 with an integrated NVIDIA N1X GPU (compute capability 12.1), PyTorch 2.14.0+cu134 (CUDA 13.4).
+- Linux aarch64 with an integrated NVIDIA GB10 GPU (SM 12.1), PyTorch 2.14.1+cu130 (CUDA 13.0).
+- Linux x86-64 (including WSL2) or Windows x64, with PyTorch 2.14.1+cu130 (CUDA 13.0) and a discrete
+  NVIDIA GPU with known properties, native BF16 (SM 8.0 or later), and compatible compiled CUDA kernels.
+
+On N1X and GB10, rotated INT8 conversion supports the projection widths used by LTX-2.5 Dev and nine
+additional weight shapes used by Krea-2 Turbo and Z-Image Turbo. Tests used driver 621.47 on Windows
+N1X and 580.178.04 on Linux GB10.
+
+InvokeAI checks live host headroom for integrated CUDA because the CPU and GPU share memory. The discrete
+conversion planner estimates the source weights and packed results in host RAM separately from its live free
+VRAM check for copies and temporary work. The model cache applies its usual size policy on discrete GPUs.
+
+For discrete CUDA, InvokeAI compares packed weights and scales from a small CPU and GPU conversion and
+caches the result for each format. It selects CPU conversion if eligibility is unknown or the comparison fails.
+Scaled FP8 chooses the device for each weight. A discrete GPU can convert a BF16 source weight larger than
+2 MiB if it fits the staging budget.
+
+Rotated INT8 requires supported dimensions and chunk sizes for every eligible layer, enough memory for the
+largest planned allocation, and full-precision FP32 cuBLAS with TF32 disabled. On discrete CUDA, it also
+requires a recognized CPU rotation order. See [CUDA conversion qualification](/development/guides/qualify-cuda-weight-conversion/)
+for test results and benchmark commands.
+
+When the GPU or its memory budget is unsuitable, InvokeAI uses the CPU subject to the model cache's usual
+admission policy. For INT8, the fallback applies to the whole conversion and is chosen before encoding
+starts. If a qualified discrete CUDA GPU encounters a recognized unsupported operation during FP8 or INT8
+conversion, InvokeAI discards the partial results and retries the whole read once on the CPU under the same
+admission policy. Out-of-memory and unexpected errors stop the load. The source file and protected layers are
+preserved. Already quantized weights follow the loader's retention policy.
+
+The conversion runs on a cold load. Subsequent generations reuse the loaded weights until the model is
+evicted. The conversion device is independent of native compute settings. **Save quantized copy** runs on
+the CPU.
+
+**Weight storage for BF16 models.** Try conversion on load first to check memory use and output quality.
+
+For regular use, choose a compatible quantized file and leave **Weight Storage** on **Default**. This skips conversion each time InvokeAI reloads the model from disk. For eligible Krea-2, Z-Image and LTX-2.5 models, [**Save quantized copy**](/users-guide/models/introduction/#save-a-quantized-copy) creates a reusable FP8 (scaled), INT8 or NVFP4 file. LTX-2.5 saves an independent single-file transformer that preserves Dev or Distilled. Components are not saved. Keep the BF16 original for quality comparison or fallback if disk space allows. Weight storage is separate from native compute, and neither conversion nor a saved copy guarantees a particular inference speed or quality.
+
+Existing records labelled **FP8 (legacy)** keep the earlier unscaled FP8 cast and its exclusions. InvokeAI does not
+silently convert them to scaled FP8. Choose FP8 explicitly to switch to scaled storage. For a published FP8 checkpoint,
+Default keeps the published weights, while Dense decodes them once at load. Storage changes do not alter the file on
+disk. Compute switches do not change the selected storage representation. **FP8 (legacy)** is an on-load choice and cannot be saved as a quantized copy.
+
+## By file format
+
+This table describes the migrated selectors where they are available. Other loaders can keep their legacy behavior,
+described under [Legacy storage on other loaders](#legacy-storage-on-other-loaders).
+
+| Checkpoint contents | Default | Dense | FP8, INT8 or NVFP4 |
+| --- | --- | --- | --- |
+| Dense FP16/BF16 transformer | Keep dense | Keep dense | Convert eligible linears only where that loader and target are supported. |
+| Published scaled FP8 | Keep the published weights and scales | Decode once at load where supported | Keep the published representation; a different low-precision choice does not recast it. |
+| Published INT8 or NVFP4 | Keep the published representation | Decode once where supported | Keep the published representation; no second quantization is applied. |
+| Mixed or unsupported formats | Follow the loader's policy | Available only when every applicable quantized layer can be decoded safely | Protected layers stay in their source or dense representation. |
+
+MXFP8 checkpoints use the loader's existing handling and are expanded to BF16; Weight Storage does not preserve
+their block scales. For **Install all** from a repository or folder scan, a selected **Weight Storage** choice is a
+preference applied after identification only when the loader supports it. Otherwise Invoke keeps the model's ordinary
+defaults and the install queue reports that the choice was skipped. An explicit choice for one model is validated and
+rejected if its loader does not offer it. Do not infer storage behavior from a filename. Availability is determined by
+the identified model and its loader.
+
+Previewing a model's identification leaves its storage settings unchanged. Re-identifying the model keeps your
+storage choice if the new loader supports it. Otherwise InvokeAI uses the new loader's default.
+
+:::caution[MXFP8 and FP8 (legacy)]
+A checkpoint whose FP8 weights are all MXFP8 is not converted to scaled FP8. **FP8 (legacy)** re-encodes the decoded BF16 weights without the MXFP8 block scales; values in blocks with small scales can underflow to zero and reduce quality. Wan 2.2 is the exception: its loader keeps unpacked MXFP8 layers at compute precision, so FP8 Storage does not recast those layers. See [By file format](#by-file-format).
+:::
+
+## Checkpoints that are already FP8
+
+On migrated loaders, **Default retains supported published FP8 weights and their checkpoint scales when the load
+target passes the FP8 storage probe**. Otherwise the weights load in a full-width representation. With
+`fp8_compute` off, eligible layers use the decoded path per forward. With `fp8_compute` on, qualified eligible layers
+can use native FP8 matmul. **Dense** explicitly expands supported published FP8 weights once at load and can use
+substantially more memory. The model's checkpoint file remains unchanged.
+
+For Krea-2 and Z-Image published scaled FP8, an absent, `null` or `false` `fp8_storage` setting uses Default: the weights and scales stay packed even when `fp8_compute` is off, and eligible layers decode per forward. **Dense** expands them once at load. `fp8_compute` controls execution only; it never selects storage. An explicit `weight_storage` choice takes precedence over `fp8_storage`; without that selector, `fp8_storage: true` keeps its legacy unscaled-cast meaning for eligible dense weights.
+
+On loaders without the selector, such as FLUX, Ideogram 4 and Wan, `fp8_compute` also decides what stays packed. A
+published FP8 checkpoint stays FP8 if `fp8_compute` is on and the device passes the FP8 matmul check, or if the legacy
+**FP8 storage** toggle is on and supported. With neither, InvokeAI folds the weights to the compute dtype at load, which
+takes about twice the memory.
+
+FP8 compute and storage are separate choices. Enabling FP8 compute does not cause dense weights to be converted. The
+legacy `fp8` selection remains the earlier unscaled cast, with its existing exclusions, and is not a synonym for
+scaled `fp8_invokeai` storage. See [FP8 Compute](/configuration/optimization/fp8-compute/) for activation, residency
+and reproducibility considerations.
+
+## Coverage and compatibility
+
+Choices are offered only where the loader can perform the conversion safely. Dense is available when every applicable
+published quantized layer can be decoded. Unsupported requests fail with an explanation rather than partially changing
+the model. NVFP4 conversion at load applies to the main transformer in Krea-2 and Z-Image single files. For [LTX-2.5](/users-guide/video-generation/ltx-2/) Dev and Distilled, conversion applies to eligible BF16 transformer layers in a single `.safetensors` file or an official-layout folder containing a transformer. Save quantized copy writes an independent single-file transformer and preserves the variant. These conversions do not apply to component-only folders or GGUF files. The text encoder and other components keep their own settings. Published INT8 and NVFP4 builds retain their original weights. Native compute switches are separate and off by default.
+
+FP8 and NVFP4 activation scales can depend on the complete logical input. For those formats, changing the other samples
+in a batch can change an otherwise unchanged sample's result. INT8 activation scaling is per token. LoRAs are applied
+in the compute dtype and are not included in packed stored weights. A fixed activation scale supplied by a checkpoint
+does not adapt to a LoRA, which can cause clipping; see
+[Scales, adapters, and batches](/configuration/optimization/nvfp4-compute/#scales-adapters-and-batches).
+
+With `nvfp4_compute: false`, InvokeAI decodes packed NVFP4 weights to the input precision on each call.
+
+On NVIDIA GPUs older than Ampere (RTX 20 series and earlier), Krea-2 uses FP16 to avoid emulated BF16 math.
+This applies to its transformer (including GGUF builds) and its Qwen3-VL text encoder and vision tower, whether
+bundled or standalone. The GTX 1650 and 1660 keep the usual BF16 policy. Devices or model families that use
+different compute precisions for these weights cache separate copies in RAM.
+
+With partial loading, the FP8 compute path depends on which weights fit on the GPU, so FP8 results are repeatable only
+when the model is fully resident. Native NVFP4 and INT8 compute use the same math for streamed and resident weights. See [FP8 Compute](/configuration/optimization/fp8-compute/),
+[INT8 Compute](/configuration/optimization/int8-compute/) and
+[NVFP4 Compute](/configuration/optimization/nvfp4-compute/) for execution details.
+
+## Measured configurations
+
+These are measurements on the stated hardware, not guarantees for other systems, models or settings. Native NVFP4 is limited to the platform and software stacks under [Native eligibility](/configuration/optimization/nvfp4-compute/#native-eligibility), including their minimum driver versions. Other configurations use decoded weights.
+
+**Z-Image Turbo on Windows 11 x64 with an RTX 5090.** The test used saved quantized copies, driver 621.47, PyTorch 2.14.1+cu130 and nine Euler steps per image. The table compares warm graph execution times for the dog prompt at both resolutions. PSNR measures pixel similarity to the BF16 image at the same seed. The teapot prompt used a different fixed seed and was tested at 1024×1024. [Community benchmark](https://github.com/invoke-ai/InvokeAI/pull/10670#issuecomment-8130089110)
+
+| Mode | 1024×1024 time | Dog PSNR at 1024×1024 | 2048×2048 time | Dog PSNR at 2048×2048 | Teapot PSNR | Disk savings vs BF16 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BF16 | 3.88–4.13 s | Reference | 21.55–24.77 s | Reference | Reference | — |
+| Scaled FP8, decoded | 4.06–4.09 s | 26.48 dB | 20.01–21.38 s (one run at 37.82 s) | 20.56 dB | 32.55 dB | 48.9% |
+| Scaled FP8, native | 3.79–3.86 s | 20.41 dB | 18.69–18.77 s | 19.97 dB | 20.40 dB | 48.9% |
+| INT8, native | 2.57–2.61 s | 28.43 dB | 14.30–14.43 s | 27.53 dB | 31.93 dB | 48.8% |
+| NVFP4, decoded | 4.72–4.90 s | 20.55 dB | — | — | — | 70.3% |
+| NVFP4, native | 4.12–4.45 s | 18.59 dB | 15.26–15.66 s | 15.90 dB | 15.58 dB | 70.3% |
+
+For the dog prompt, native INT8 had the shortest warm times in the table at both resolutions. Its first runs took 32.52 s at 1024×1024 and 23.33 s at 2048×2048 with Triton tuning. The NVFP4 copy saved the most disk space. At 2048×2048, BF16 evicted models from GPU memory and reloaded the text encoder on each run. Native NVFP4 avoided both costs.
+
+For the teapot prompt, decoded scaled FP8 and native INT8 were closer to BF16 by PSNR than native scaled FP8 and native NVFP4. Use the timings and PSNR as a starting point, then compare images and speed with your own prompts and settings.
+
+Decoded INT8 took 4.78–4.84 s including queue overhead and reached 29.86 dB on the dog prompt at 1024×1024.
+
+**Z-Image Turbo on ARM64 Spark systems.** This test used 1024x1024, nine Euler steps, seed 42 and one fixed prompt. Times are the median of five warm denoises on one GPU. Text encoding, model loading and VAE work are excluded. Peak allocated memory is the PyTorch allocation during resident denoising.
+
+| Variant | Linux GB10 | Windows N1X | Peak allocated GiB |
+| --- | ---: | ---: | ---: |
+| BF16 | 11.57 s | 12.06 s | 12.07 |
+| Published NVFP4, decoded | 14.93 s | 20.17 s | 4.72 |
+| Published NVFP4, native compute | 10.61 s | 10.34 s | 4.72 |
+| Converted from BF16 at load, native compute | 10.46 s | 10.10 s | 3.94 |
+
+Both native NVFP4 variants preserved the requested objects but changed their shape and the background. Both fell short of the 20 dB image-similarity target (PSNR) against BF16 on both systems. One prompt cannot predict quality for other images. Conversion applies only to eligible layers. Use the original BF16 model for a baseline. For repeated use, save a converted copy to avoid converting at each load.
+
+Krea-2 Turbo on Linux aarch64 with an NVIDIA GB10, 1024x1024, 8 steps, batch size 1, median of five warm images. Times exclude loading that the first image includes. Peak memory is sampled GPU process memory. Each saved copy ran with its own compute switch on.
+
+| Checkpoint | Compute switch | Time | Peak GPU process memory |
+| --- | --- | ---: | ---: |
+| BF16 original | none | 16.86 s | 37.25 GiB |
+| Saved scaled FP8 | `fp8_compute` | 20.66 s | 25.68 GiB |
+| Saved INT8 | `int8_compute` | 13.59 s | 25.68 GiB |
+| Saved NVFP4 | `nvfp4_compute` | 12.12 s | 20.50 GiB |
+
+On this hardware the scaled FP8 copy was slower than BF16, while the INT8 and NVFP4 copies were faster. All three copies used less sampled GPU process memory than BF16. For LTX-2.5 results, see [NVFP4 Compute](/configuration/optimization/nvfp4-compute/#measured-results). INT8 timings on an RTX 4090 are under [INT8 Compute](/configuration/optimization/int8-compute/).
+
+To compare upgrade choices, we loaded each published scaled FP8 checkpoint once with Default and once with Dense on Linux GB10 with PyTorch 2.14.1+cu130. `fp8_compute` was off and batch size was 1. Krea-2 used 1024x1024 for 8 steps. Z-Image used 1024x1024 for 9 steps. The table shows median time per step across five warm images after one warm-up. The memory value is the median of sampled GPU process peaks across those images. These local results describe this setup and do not compare software versions.
+
+| Model | Steps | Weight Storage | Median time per step | Median peak GPU process memory |
+| --- | ---: | --- | ---: | ---: |
+| Krea-2 Turbo | 8 | Default (`fp8_storage: false`) | 2.330 s | 25.68 GiB |
+| Krea-2 Turbo | 8 | Dense (restores the previous expansion behavior) | 1.908 s | 37.25 GiB |
+| Z-Image Turbo | 9 | Default (`fp8_storage: false`) | 1.478 s | 18.17 GiB |
+| Z-Image Turbo | 9 | Dense (restores the previous expansion behavior) | 1.281 s | 23.93 GiB |
+
+Separately, for the Krea-2 workload, converting BF16 weights to Invoke FP8 in memory measured 2.455 s per step and 25.66 GiB median peak GPU process memory.
+
+## Reading the load log
+
+A load logs two kinds of line. The storage line says what Invoke installed: what it kept, converted or decoded, and
+why. For example, `Krea-2: kept 380 of 400 marked int8/int4 layer(s) packed (int8_tensorwise checkpoint; 0 int4, 380
+int8); decoded 20 to bfloat16 (protected module paths).` For packed NVFP4 and INT8 layers the storage line makes no claim about compute.
+
+For packed NVFP4, INT8 and INT4 layers, a cold load from disk, or another GPU adopting already loaded weights, also logs a compute report (not a cache hit), `<load name>: <sentence>`, one sentence
+per packed format. It says what the compute switch requested, whether the device passes the static checks, and how many
+layers are eligible and why the others are not. INT4 layers always decode, because INT4 has no native compute path.
+The report states eligibility only. A first-use validation can still refuse a layer, and only the runtime messages
+confirm that native code ran. See [NVFP4 Compute](/configuration/optimization/nvfp4-compute/#first-use-and-fallback)
+and [INT8 Compute](/configuration/optimization/int8-compute/#turning-it-on).
+
+## Legacy storage on other loaders
+
+**Legacy FP8 storage** is the per-model toggle on supported loaders without the **Weight Storage** selector. It
+stores eligible dense weights in unscaled `float8_e4m3fn` and casts them up to FP16 or BF16 for each layer's forward
+pass. This roughly halves the space those weights take in VRAM and can slow inference. On an RTX 4090, Wan 2.2
+TI2V-5B's FP16 transformer went from 9.5 to 4.9 GB in VRAM and from 18.4 to 21.4 s per video (512², 20 steps).
+[Low-VRAM mode](/configuration/optimization/low-vram-mode/) can also stream the smaller layers between RAM and VRAM.
+
+In Model Manager, select the model, enable **Legacy FP8 storage** under **Default Settings**, and click **Save Defaults**.
+The change applies on the next load. If the model is in use, InvokeAI waits for the generation to finish before evicting it.
+
+### By model
+
+The toggle is available for supported full-precision checkpoints or folders in these families:
+
+- **Main models:** SD1, SD2, SDXL and SDXL Refiner, SD3 (Diffusers), CogView4, FLUX.1, FLUX.2, FLUX.3, Wan, Anima,
+  ERNIE-Image, MOSS-Image, Qwen-Image and Qwen-Image-2.1. It is also available for single-file Ideogram 4
+  transformers, Krea-2 and Z-Image Diffusers models, and older LTX-2 transformers.
+- **Adapters:** SD1, SD2 and SDXL ControlNet, and T2I-Adapter. FLUX.1, FLUX.2, Z-Image and Qwen-Image ControlNet
+  and Anima ControlNet-LLLite are excluded.
+
+The legacy cast skips normalization layers, position and patch embeddings, top-level `proj_in` and `proj_out`,
+and layers matched by the model's own exclusion patterns. VAEs, text encoders, tokenizers, LoRAs and ControlLoRAs are excluded from the cast. Supported scaled-FP8
+encoders can retain their published weights and scales on a GPU that passes the FP8 storage probe, independently of
+the toggle. A CPU-only encoder decodes them to its compute dtype, which can use substantially more system RAM.
+
+### By GPU
+
+NVIDIA CUDA GPUs, including RTX 20 and 30, can use the toggle without FP8 tensor cores. RTX 40, RTX 50 and Hopper
+use the same storage path. For native FP8 math on compatible checkpoints and GPUs, see
+[FP8 Compute](/configuration/optimization/fp8-compute/).
+
+AMD GPUs with ROCm and Intel GPUs with XPU can use it when the device, driver and PyTorch build pass the FP8 storage
+probe. InvokeAI probes the host-to-GPU copy and casts back to FP16 and BF16. If the probe fails, InvokeAI skips the legacy FP8 cast. CPU-only and Apple silicon loads do not use the toggle. Checkpoints with FP8 weights decode using
+the device's dtype policy, typically BF16 or FP32 if BF16 is unavailable on those devices.
+
+### When installing
+
+InvokeAI reads the denoiser's weight types to set the legacy default. An FP8 filename, an FP8 text encoder shipped
+alongside dense denoiser weights, or FP8 scales on their own cannot activate the toggle. Where the install form offers
+**Legacy FP8 storage**, you can request it for eligible models. Unsupported loaders drop the request.
+When it enables the toggle automatically, the install log reports `denoiser weights are stored in float8`.
+
+| File on a legacy loader | Default and effect of the toggle |
+| --- | --- |
+| Full precision (FP16, BF16 or FP32) | Off by default. Enable to store eligible weights in unscaled FP8. |
+| Published FP8 or scaled FP8 | On automatically. Compatible weights stay packed with their published scales. With storage and compute both off, they decode at load. |
+| FP8 weights all in MXFP8 blocks | Off by default. Turning it on can zero small weights when re-encoding without the block scales. Wan 2.2 leaves the unpacked layers at compute precision and enables the toggle automatically for the other eligible weights. |
+| Mixed MXFP8 and scaled FP8 | On automatically. Scaled weights stay packed on compatible devices. The unpacked MXFP8 layers stay at compute precision. |
+| INT8 or INT4 single files | The control can appear, but the loader keeps the quantized weights and the precision of the other layers as published. |
+| NVFP4 single files | Off unless the denoiser also contains FP8 weights, as in the mixed NVFP4 and scaled-FP8 Qwen-Image file. On supported loaders, enabling it can cast eligible dense layers to FP8. FLUX.3 and LTX-2 NVFP4 ignore it. |
+| GGUF, NF4 or [SDNQ](/configuration/optimization/sdnq-quantization/) | Already quantized. The toggle is unavailable. |
+
+### Troubleshooting
+
+- **VRAM did not drop.** Start a new generation after the previous one finishes. Look for
+  `FP8 layerwise casting enabled` or a line about retaining published FP8 weights. A skip can indicate a model
+  already stored in FP8 or a quantized build that ignores the setting.
+- **`FP8 storage probe failed`.** The device or build failed the storage check. InvokeAI skipped the legacy FP8 cast.
+- **Quality changed.** Compare at the same seed with the toggle off. Keeping published FP8 weights retains their
+  scales, but the unscaled cast of dense weights rounds small values and can affect sensitive LoRAs.
+
+When [reporting an issue](https://github.com/invoke-ai/InvokeAI/issues/new/choose), include the exact model file and
+format, storage and compute settings, any adapters, GPU, driver and OS, and the relevant load log. For a quality
+regression, include images at the same seed with the toggle on and off.
